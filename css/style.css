@@ -1031,3 +1031,20 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 
 /* Keep original-resolution video comfortable and clear in the article. */
 .snl-article .article-content .week5-video { width:min(100%,420px); }
+
+/* Week 6: approved full-frame media below the reserved top-left yellow label. */
+.story.week6,.story.week6 .story-illustration {background:#06192b;}
+.story.week6 .story-illustration,.story.week6:hover .story-illustration {inset:38px 0 0;transform:none;overflow:hidden;}
+.story.week6 > .story-tag {top:12px;left:12px;}
+.story.week6 .story-illustration img.week6-cover,.story.week6 .story-illustration video.week6-preview {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;transform:none;
+}
+.story.week6 .story-illustration img.week6-cover-fallback {object-fit:cover;}
+.story.week6 .story-illustration video.week6-preview {opacity:0;background:#06192b;pointer-events:none;}
+.story.week6.week6-playing .story-illustration video.week6-preview {opacity:1;}
+.snl-article .article-content .week6-video {width:min(100%,420px);margin:25px auto 30px;}
+.snl-article .article-content .week6-video video {object-fit:contain;background:#04111f;}
+.week6-standings-wrap {overflow-x:auto;margin:16px 0;}
+.week6-midseason {width:100%;border-collapse:collapse;}
+.week6-midseason th,.week6-midseason td {padding:9px 12px;}
+.week6-midseason th:not(:first-child),.week6-midseason td:not(:first-child) {text-align:center;}

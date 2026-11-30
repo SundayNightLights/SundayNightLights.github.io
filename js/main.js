@@ -401,7 +401,7 @@
 
   function leaders(){return `<div class="leader-cards">${[['Batting Average','AVG'],['Home Runs','HR'],['Runs Batted In','RBI'],['Hits','H']].map(([t,s])=>`<div class="leader-card"><b>${t.toUpperCase()}</b><small>${s}</small><strong>—</strong><span>Awaiting verified player statistics</span></div>`).join('')}</div>`;}
  function storyArt(s){if(s.id==='opener')return `${im('raccoons','one','')}${im('buffaloes','two','')}`;if(s.id==='expansion')return `${im('morsl','one','')}${im('iht','two','')}${im('maul','three','')}`;if(s.id==='trade')return `${im('maul','one','')}${im('iht','two','')}`;return ''}
- function stories(){return `<div class="stories-viewport"><button type="button" class="story-arrow story-arrow-prev" data-story-step="-1" aria-label="Previous featured stories"><span aria-hidden="true">‹</span></button><div class="stories" aria-label="Featured story carousel">${D.stories.map(s=>`<a class="story ${s.id}" href="article.html?id=${s.id}" aria-label="Read ${s.title}"><div class="story-illustration">${s.id==='week5'?`<img class="story-poster week5-cover" src="assets/SNL_Week5_Carousel_Approved.webp?v=20261123" alt="" fetchpriority="high"><video class="story-video week5-preview" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/SNL_Week5_Under_the_Dome_HQ.mp4?v=20261123-hq" type="video/mp4"></video>`:(s.id==='week3'||s.id==='week4')?`<video class="story-poster story-video" muted loop playsinline preload="metadata" poster="${s.id==='week4'?'assets/SNL_Week3_Approved_Video_Poster.webp':'assets/story-week3.webp'}" aria-hidden="true" tabindex="-1"><source src="${s.id==='week4'?'assets/SNL_Week_3_Highlights_FIXED_Web.mp4':'assets/week3-highlight.mp4'}" type="video/mp4"></video>`:s.id==='fridaylights'?`<img class="story-poster" src="assets/story-fridaylights.webp?v=snl-fnl-composition-20261119" alt="Baseline Sports Friday Night Lights poster: Friday nights, 9:00 PM–11:00 PM, November 20, 2026 through April 2027; holidays excluded" loading="lazy">`:`<img class="story-poster" src="${s.id==='week4'?'assets/snl-dome-banner.webp':`assets/story-${s.id}.webp${s.id==='week2'?'?v=snl-week2-rob-magzz-lowered-20261108':''}`}" alt="" loading="lazy">`}</div><span class="story-tag">${s.tag}</span><div class="story-bottom"><h3>${s.title}</h3><small>${s.id==='fridaylights'?'SNL NEWS · COMMUNITY':'SNL NEWS · FEATURE'}</small></div></a>`).join('')}</div><button type="button" class="story-arrow story-arrow-next" data-story-step="1" aria-label="Next featured stories"><span aria-hidden="true">›</span></button></div>`;}
+ function stories(){return `<div class="stories-viewport"><button type="button" class="story-arrow story-arrow-prev" data-story-step="-1" aria-label="Previous featured stories"><span aria-hidden="true">‹</span></button><div class="stories" aria-label="Featured story carousel">${D.stories.map(s=>`<a class="story ${s.id}" href="article.html?id=${s.id}" aria-label="Read ${s.title}"><div class="story-illustration">${s.id==='week6'?`<img class="story-poster week6-cover" src="assets/SNL_Week6_Halfway_Home_Cover.webp" alt="" fetchpriority="high" onerror="this.onerror=null;this.src='assets/snl-dome-banner.webp';this.classList.add('week6-cover-fallback')"><video class="story-video week6-preview" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-start-time="3"><source src="assets/SNL_Week6_Halfway_Home_Final.mp4" type="video/mp4"></video>`:s.id==='week5'?`<img class="story-poster week5-cover" src="assets/SNL_Week5_Carousel_Approved.webp?v=20261123" alt="" fetchpriority="high"><video class="story-video week5-preview" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/SNL_Week5_Under_the_Dome_HQ.mp4?v=20261123-hq" type="video/mp4"></video>`:(s.id==='week3'||s.id==='week4')?`<video class="story-poster story-video" muted loop playsinline preload="metadata" poster="${s.id==='week4'?'assets/SNL_Week3_Approved_Video_Poster.webp':'assets/story-week3.webp'}" aria-hidden="true" tabindex="-1"><source src="${s.id==='week4'?'assets/SNL_Week_3_Highlights_FIXED_Web.mp4':'assets/week3-highlight.mp4'}" type="video/mp4"></video>`:s.id==='fridaylights'?`<img class="story-poster" src="assets/story-fridaylights.webp?v=snl-fnl-composition-20261119" alt="Baseline Sports Friday Night Lights poster: Friday nights, 9:00 PM–11:00 PM, November 20, 2026 through April 2027; holidays excluded" loading="lazy">`:`<img class="story-poster" src="${s.id==='week4'?'assets/snl-dome-banner.webp':`assets/story-${s.id}.webp${s.id==='week2'?'?v=snl-week2-rob-magzz-lowered-20261108':''}`}" alt="" loading="lazy">`}</div><span class="story-tag">${s.tag}</span><div class="story-bottom"><h3>${s.title}</h3><small>${s.id==='fridaylights'?'SNL NEWS · COMMUNITY':'SNL NEWS · FEATURE'}</small></div></a>`).join('')}</div><button type="button" class="story-arrow story-arrow-next" data-story-step="1" aria-label="Next featured stories"><span aria-hidden="true">›</span></button></div>`;}
  function initFeaturedVideoPlayback(){
    document.querySelectorAll('.stories-viewport').forEach(viewport=>{
      const track=viewport.querySelector('.stories');
@@ -414,39 +414,41 @@
      const reduced=typeof window.matchMedia==='function'&&
        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
      videos.forEach(video=>{video.muted=true;video.pause();});
-     // Week 5 uses an independent cover, never a transient video poster.
-     const week5=track.querySelector('.story.week5');
-     const preview=week5?.querySelector('video.week5-preview');
-     let coverTimer=null;
-     let week5Active=false;
-     const rewind=()=>{
-       if(!preview)return;
-       preview.pause();
-       try{preview.currentTime=0;}catch(_){}
-       week5.classList.remove('week5-playing');
-     };
-     const stopWeek5=()=>{
-       if(coverTimer!==null){window.clearTimeout(coverTimer);coverTimer=null;}
-       week5Active=false;
-       rewind();
-     };
-     const showWeek5Cover=()=>{
-       rewind();
-       if(!week5Active||!preview)return;
-       if(coverTimer!==null)window.clearTimeout(coverTimer);
-       coverTimer=window.setTimeout(()=>{
-         coverTimer=null;
-         if(!week5Active||document.hidden)return;
-         preview.play().catch(()=>week5.classList.remove('week5-playing'));
-       },3000);
-     };
-     if(preview){
+     // Each cover-first card has independent state, while only the leading card can play.
+     const previews=new Map();
+     for(const preview of track.querySelectorAll('video.week5-preview,video.week6-preview')){
+       const card=preview.closest('.story');
+       const playingClass=card.classList.contains('week6')?'week6-playing':'week5-playing';
+       const state={active:false,timer:null};
+       const rewind=()=>{
+         preview.pause();
+         try{preview.currentTime=Number(preview.dataset.startTime||0);}catch(_){}
+         card.classList.remove(playingClass);
+       };
+       const stop=()=>{
+         if(state.timer!==null){window.clearTimeout(state.timer);state.timer=null;}
+         state.active=false;
+         rewind();
+       };
+       const showCover=()=>{
+         rewind();
+         if(!state.active)return;
+         if(state.timer!==null)window.clearTimeout(state.timer);
+         state.timer=window.setTimeout(()=>{
+           state.timer=null;
+           if(!state.active||document.hidden)return;
+           preview.play().catch(()=>card.classList.remove(playingClass));
+         },3000);
+       };
        preview.addEventListener('playing',()=>{
-         if(week5Active&&!document.hidden)week5.classList.add('week5-playing');
+         if(state.active&&!document.hidden)card.classList.add(playingClass);
          else rewind();
        });
-       preview.addEventListener('ended',showWeek5Cover);
-       preview.addEventListener('error',()=>week5.classList.remove('week5-playing'));
+       preview.addEventListener('ended',showCover);
+       const hideFailed=()=>card.classList.remove(playingClass);
+       preview.addEventListener('error',hideFailed);
+       preview.querySelector('source')?.addEventListener('error',hideFailed);
+       previews.set(preview,{state,stop,showCover});
      }
      let activeIndex=-1;
      let scheduled=false;
@@ -465,13 +467,13 @@
        activeIndex=index;
        const current=cards[index]?.querySelector('video.story-video')||null;
        const eligible=!reduced&&!document.hidden&&visible&&!!current;
-       if(preview){
+       for(const [preview,controller] of previews){
          if(eligible&&current===preview){
-           if(!week5Active){week5Active=true;showWeek5Cover();}
-         }else if(week5Active)stopWeek5();
+           if(!controller.state.active){controller.state.active=true;controller.showCover();}
+         }else if(controller.state.active)controller.stop();
        }
        videos.forEach(video=>{if(video!==current&&!video.paused)video.pause();});
-       if(current===preview)return;
+       if(previews.has(current))return;
        if(switched&&current){
          current.pause();
          try{current.currentTime=0;}catch(_){}
@@ -561,7 +563,7 @@ ${D.teams.filter(op=>op.id!==t.id).sort((a,b)=>a.name.localeCompare(b.name)).map
    <p class="snl-live-note">Live scores may appear before results are reflected in league standings.</p>`;
  }
  function highlightsPage(){return `${pageHero('SNL','HIGHLIGHTS','Featured stories, league news and season developments')}${sectionHead('FEATURED','STORIES')}<section class="section story-archive">${stories()}</section><section class="flat-card league-news-panel" id="league-news"><h2>LEAGUE NEWS · QUICK UPDATES</h2><div class="news-item"><time datetime="2026-11-02">NOV 2, 2026</time><span>Time slots changed for Weeks 2, 8 &amp; 9.</span><a href="schedule.html">VIEW SCHEDULE ›</a></div></section>`;}
- function articlePage(){const id=new URLSearchParams(location.search).get('id')||'opener',s=D.stories.find(s=>s.id===id)||D.stories[0],a=window.SNL_ARTICLES?.[s.id];document.title=s.title+' | Sunday Night Lights';return `<article class="article snl-article"><a href="highlights.html" class="feature-link">← ALL FEATURED STORIES</a><div class="article-head"><span class="article-tag">${a?.category||s.tag}</span><time datetime="${s.id==='fridaylights'?'2026-11-18':s.id==='week5'?'2026-11-23':s.id==='week4'?'2026-11-16':s.id==='week3'?'2026-11-09':s.id==='week2'?'2026-11-08':s.id==='opener'?'2026-11-01':s.id==='trade'?'2026-09-30':s.id==='batbros'?'2026-09-27':'2026-09-25'}">${a?.date||'2026'}</time></div><h1>${s.title}</h1><div class="article-content">${a?.body||`<p>${s.dek}</p>`}</div><a class="neutral-link article-back" href="highlights.html">← BACK TO ALL STORIES</a></article>`;}
+ function articlePage(){const id=new URLSearchParams(location.search).get('id')||'opener',s=D.stories.find(s=>s.id===id)||D.stories[0],a=window.SNL_ARTICLES?.[s.id];document.title=s.title+' | Sunday Night Lights';return `<article class="article snl-article"><a href="highlights.html" class="feature-link">← ALL FEATURED STORIES</a><div class="article-head"><span class="article-tag">${a?.category||s.tag}</span><time datetime="${s.id==='week6'?'2026-11-30':s.id==='fridaylights'?'2026-11-18':s.id==='week5'?'2026-11-23':s.id==='week4'?'2026-11-16':s.id==='week3'?'2026-11-09':s.id==='week2'?'2026-11-08':s.id==='opener'?'2026-11-01':s.id==='trade'?'2026-09-30':s.id==='batbros'?'2026-09-27':'2026-09-25'}">${a?.date||'2026'}</time></div><h1>${s.title}</h1><div class="article-content">${a?.body||`<p>${s.dek}</p>`}</div><a class="neutral-link article-back" href="highlights.html">← BACK TO ALL STORIES</a></article>`;}
  function rulesPage(){return `${pageHero('LEAGUE','RULES','League rules · Markham Sports Dome')}<div class="rules-intro"><p>Review the rules below or open the official one-page PDF.</p><a class="rules-download" href="assets/SNL-Rules-2026-27.pdf?v=ground-rule2-20261118" target="_blank" rel="noopener noreferrer" download>↓ DOWNLOAD OFFICIAL RULES (PDF)</a></div>
 
 <section class="rules-section" id="league-format"><h2>League Format · 2026–27 Fall</h2>
@@ -641,6 +643,18 @@ function joinPage(){return `${pageHero('JOIN','SNL','Interested in playing Sunda
          '<source src="'+week3VideoPath+'" type="video/mp4">Your browser does not support this video.</video>'+
          '<figcaption>Week 3 highlights · Markham Sports Dome · November 15, 2026</figcaption></figure>';
        week3VideoSlot.hidden=false;
+     }).catch(()=>{});
+   }
+   // Reveal the Week 6 video only when both approved assets have been published.
+   const week6Slot=document.getElementById('snl-week6-video-slot');
+   if(week6Slot){
+     const cover='assets/SNL_Week6_Halfway_Home_Cover.webp';
+     const video='assets/SNL_Week6_Halfway_Home_Final.mp4';
+     Promise.all([cover,video].map(url=>fetch(url,{method:'HEAD',cache:'no-store'}))).then(responses=>{
+       if(!responses.every(r=>r.ok))return;
+       week6Slot.innerHTML='<h2>Under the Dome</h2><p>Before we turn our attention to the second half of the season, here\'s a look back at some of the action from Week 5 at the Markham Sports Dome.</p>'+
+         '<figure class="article-video week3-video week6-video"><video controls playsinline preload="metadata" poster="'+cover+'" aria-label="SNL Week 5 game action"><source src="'+video+'" type="video/mp4">Your browser does not support this video.</video><figcaption>Markham Sports Dome · November 29, 2026</figcaption></figure>';
+       week6Slot.hidden=false;
      }).catch(()=>{});
    }
    initFeaturedVideoPlayback();
