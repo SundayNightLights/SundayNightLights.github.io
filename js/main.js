@@ -114,6 +114,12 @@
    return `<a href="live.html" class="gamecenter live-status-card is-upcoming" aria-label="Next SNL games start ${escapeHtml(date)} at ${escapeHtml(time)} Eastern Time"><span class="live-card-kicker">UPCOMING</span><strong>LIVE GAME CENTRE</strong><span class="live-card-detail">${escapeHtml(date)} · ${escapeHtml(time)}</span><small>Games start at · ET</small></a>`;
  };
  function syncScoreboardGameWindow(){
+   const syncStatus=document.getElementById('snlScoreFeedStatus');
+   if(syncStatus){
+     syncStatus.hidden=!selectedFall();
+     const text=scoreFeedStatusText();
+     if(syncStatus.textContent!==text)syncStatus.textContent=text;
+   }
    if(!selectedFall())return;
    const title=document.querySelector('#siteHeader .scorehead h2');
    const track=document.getElementById('scoreTrack');
@@ -149,8 +155,12 @@
        feedWasCached=result.cached;
        syncScoreboardGameWindow();
        refreshMatchupPanels();
+     }else if(result.cached){
+       // Retain a newer verified feed already in memory if the live request failed.
+       feedWasCached=true;
+       syncScoreboardGameWindow();
      }
-   }catch(error){console.warn('SNL ticker refresh unavailable',error);}
+   }catch(error){feedWasCached=true;syncScoreboardGameWindow();console.warn('SNL ticker refresh unavailable',error);}
  }
  function refreshMatchupPanels(){
    if(!feed||!selectedFall())return;
@@ -158,6 +168,16 @@
    if(homeRoot){
      const html=gamesPanel(false);
      if(homeRoot.innerHTML!==html)homeRoot.innerHTML=html;
+   }
+   const homeStandings=document.getElementById('snlHomeStandingsPanel');
+   if(homeStandings){
+     const html=standingsTable(true);
+     if(homeStandings.innerHTML!==html)homeStandings.innerHTML=html;
+   }
+   const fullStandings=document.querySelector('.snl-standings-page');
+   if(fullStandings){
+     const html=expandedStandingsTable();
+     if(fullStandings.innerHTML!==html)fullStandings.innerHTML=html;
    }
    const scheduleRoot=document.getElementById('scheduleArea');
    if(scheduleRoot){
@@ -186,6 +206,13 @@
      .sort((a,b)=>a.week-b.week)[0]?.week||10;
  }
  const requestedWeek=()=>{const w=Number(new URLSearchParams(location.search).get('week'));return Number.isInteger(w)&&w>=1&&w<=10?w:upcomingWeek()};
+ function scoreFeedStatusText(){
+   const stamp=Date.parse(feed?.generatedAt||'');
+   if(!Number.isFinite(stamp))return 'Score feed: update time unavailable';
+   const formatted=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(stamp));
+   const delayed=Date.now()-stamp>45*60*1000;
+   return 'Scores last synced: '+formatted+' ET'+(feedWasCached?' · Backup / retained data':delayed?' · Update delayed':'');
+ }
  const feedNotice=()=>!feed?'<div class="notice">Schedule and standings are temporarily unavailable. Please check back shortly.</div>':feedWasCached?'<div class="notice">Showing the last verified SNL Master snapshot while live data is unavailable.</div>':'';
  const validatedFeed=data=>data&&data.schemaVersion===1&&Array.isArray(data.regularSeason)&&data.regularSeason.length===60&&Array.isArray(data.standings)&&data.standings.length===6&&Array.isArray(data.playoffs)&&data.playoffs.length===15&&data.regularSeason.every(g=>teamMap[g.away]&&teamMap[g.home]&&Number.isInteger(g.week)&&g.week>=1&&g.week<=10);
  // Verified local snapshot prevents blank schedules when the Calendar Hub request fails.
@@ -236,7 +263,7 @@
  function header(){return `<header id="top">
   <div class="utility"><div class="wrap utility-in"><nav class="utility-links" aria-label="League participation"><a class="utility-link${navActive('registration')?' active':''}" href="registration.html"${page==='registration'?' aria-current="page"':''}>Register</a><a class="utility-link utility-link-join${navActive('join')?' active':''}" href="join.html"${page==='join'?' aria-current="page"':''}>Join SNL</a></nav><span class="venue">MARKHAM SPORTS DOME · ONTARIO</span><div class="socials"><a class="social-pill instagram-follow" href="https://www.instagram.com/snl_416/" target="_blank" rel="noopener noreferrer" aria-label="Follow @snl_416 on Instagram" title="Follow @snl_416 on Instagram">${insta}<span class="instagram-follow-text">Follow<span class="instagram-follow-handle"> @snl_416</span></span></a><span class="utility-divider"></span><a class="calendar-pill" href="${cal}" target="_blank" rel="noopener noreferrer">${calendarIcon}<span>Subscribe to Calendar</span></a></div></div></div>
  <div class="masthead"><div class="wrap masthead-in"><a href="index.html" class="brand" aria-label="Sunday Night Lights home"><span class="brand-mark">S<i>N</i>L</span><span class="brand-divider"></span><span class="brand-txt"><b>SUNDAY NIGHT<br>LIGHTS</b><small>OFFICIAL LEAGUE HUB</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">☰</button><nav class="nav" id="siteNav" aria-label="Main navigation">${navMarkup()}</nav></div></div>
- <div class="scoreboard"><div class="wrap"><div class="scorehead"><h2>${tickerGameTimeAlert()?`<span class="scoreboard-live-dot" aria-hidden="true"></span>`:''}<span class="brand-mark scoreboard-label-snl">S<i>N</i>L</span> <span class="scoreboard-label-score">SCOREBOARD</span></h2><span class="right-text">${tickerHeading()}</span></div><div class="score-viewport"><button type="button" class="scorebtn ticker-arrow ticker-arrow-prev" data-score-step="-1" aria-label="Scroll scoreboard left" aria-controls="scoreTrack"><span aria-hidden="true">‹</span></button><div class="scoretrack" id="scoreTrack">${tickerMarkup()}</div><button type="button" class="scorebtn ticker-arrow ticker-arrow-next" data-score-step="1" aria-label="Scroll scoreboard right" aria-controls="scoreTrack"><span aria-hidden="true">›</span></button></div></div></div>
+ <div class="scoreboard"><div class="wrap"><div class="scorehead"><h2>${tickerGameTimeAlert()?`<span class="scoreboard-live-dot" aria-hidden="true"></span>`:''}<span class="brand-mark scoreboard-label-snl">S<i>N</i>L</span> <span class="scoreboard-label-score">SCOREBOARD</span></h2><span class="right-text">${tickerHeading()}</span></div><div class="score-viewport"><button type="button" class="scorebtn ticker-arrow ticker-arrow-prev" data-score-step="-1" aria-label="Scroll scoreboard left" aria-controls="scoreTrack"><span aria-hidden="true">‹</span></button><div class="scoretrack" id="scoreTrack">${tickerMarkup()}</div><button type="button" class="scorebtn ticker-arrow ticker-arrow-next" data-score-step="1" aria-label="Scroll scoreboard right" aria-controls="scoreTrack"><span aria-hidden="true">›</span></button></div><p id="snlScoreFeedStatus" class="section-note" style="font-size:11px;margin:4px 0 0;padding-bottom:5px"${selectedFall()?'':' hidden'}>${escapeHtml(scoreFeedStatusText())}</p></div></div>
  </header>`;}
  function footer(){return `<footer class="footer snl-footer" aria-label="SNL footer">
    <div class="snl-footer-main">
@@ -475,7 +502,7 @@
      schedule();
    });
  }
- function home(){return `${hero()}<section class="section" id="featured">${sectionHead('FEATURED','STORIES','VIEW ALL STORIES ›','highlights.html')}${stories()}<div class="newsline"><b>LEAGUE NEWS</b><span class="news-updates"><span><strong>NOV 2</strong> Time slots changed for Weeks 2, 8 &amp; 9. <a class="news-inline-link" href="schedule.html">Check schedule ›</a></span></span><a href="highlights.html#league-news">VIEW ALL NEWS ›</a></div></section><section class="split"><div><div class="section-top"><div><h2>UPCOMING <em>GAMES</em></h2><div class="section-rule"></div></div><a href="schedule.html">VIEW FULL SCHEDULE ›</a></div><div id="snlHomeGamesPanel">${gamesPanel(false)}</div></div><div><div class="section-top"><div><h2>LEAGUE <em>STANDINGS</em></h2><div class="section-rule"></div></div><a href="standings.html">FULL TABLE ›</a></div>${standingsTable(true)}</div></section><section class="section">${sectionHead('LEAGUE','LEADERS','VIEW ALL STATS ›','stats.html')}<p class="hint" style="margin:0 0 13px">Batting leaderboard preview · GameChanger figures may be inaccurate</p>${leaders()}</section><section class="join-home-prompt"><div><strong>INTERESTED IN JOINING SNL?</strong><p>Bring a team or join as a free agent. Explore your options for future sessions.</p></div><a class="join-home-action" href="join.html">JOIN SNL ›</a></section><section class="flat-card" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><b style="color:var(--yellow);font-size:13px">PLAYER REGISTRATION &amp; WAIVERS</b><p class="section-note" style="margin:6px 0 0">Roster registration and league waivers are being prepared.</p></div><a class="neutral-link" href="registration.html">HOW IT WILL WORK ›</a></section>`;}
+ function home(){return `${hero()}<section class="section" id="featured">${sectionHead('FEATURED','STORIES','VIEW ALL STORIES ›','highlights.html')}${stories()}<div class="newsline"><b>LEAGUE NEWS</b><span class="news-updates"><span><strong>NOV 2</strong> Time slots changed for Weeks 2, 8 &amp; 9. <a class="news-inline-link" href="schedule.html">Check schedule ›</a></span></span><a href="highlights.html#league-news">VIEW ALL NEWS ›</a></div></section><section class="split"><div><div class="section-top"><div><h2>UPCOMING <em>GAMES</em></h2><div class="section-rule"></div></div><a href="schedule.html">VIEW FULL SCHEDULE ›</a></div><div id="snlHomeGamesPanel">${gamesPanel(false)}</div></div><div><div class="section-top"><div><h2>LEAGUE <em>STANDINGS</em></h2><div class="section-rule"></div></div><a href="standings.html">FULL TABLE ›</a></div><div id="snlHomeStandingsPanel">${standingsTable(true)}</div></div></section><section class="section">${sectionHead('LEAGUE','LEADERS','VIEW ALL STATS ›','stats.html')}<p class="hint" style="margin:0 0 13px">Batting leaderboard preview · GameChanger figures may be inaccurate</p>${leaders()}</section><section class="join-home-prompt"><div><strong>INTERESTED IN JOINING SNL?</strong><p>Bring a team or join as a free agent. Explore your options for future sessions.</p></div><a class="join-home-action" href="join.html">JOIN SNL ›</a></section><section class="flat-card" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><b style="color:var(--yellow);font-size:13px">PLAYER REGISTRATION &amp; WAIVERS</b><p class="section-note" style="margin:6px 0 0">Roster registration and league waivers are being prepared.</p></div><a class="neutral-link" href="registration.html">HOW IT WILL WORK ›</a></section>`;}
  const pageHero=(a,b,sub='',action='')=>`<div class="page-hero"><div><h1>${a} <em>${b}</em></h1><p>${sub}</p></div>${action}</div>`;
  function schedule(){const active=requestedWeek();return `${pageHero('SNL','SCHEDULE','2026-27 Fall · Markham Sports Dome')}<div class="filters"><button class="filterbtn" data-week="all">All</button>${Array.from({length:10},(_,i)=>i+1).map(w=>`<button class="filterbtn ${w===active?'active':''}" data-week="${w}">Week ${w}</button>`).join('')}</div><div id="scheduleArea">${gamesPanel(true,active)}</div>${feedNotice()}<div class="notice">Ten playing Sundays · Holiday break December 27, 2026. Times and diamonds may change. Check back for the latest schedule.</div>`;}
 
