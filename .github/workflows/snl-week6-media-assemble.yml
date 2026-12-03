@@ -1,0 +1,39 @@
+name: Assemble verified Week 6 reel (staging only)
+on:
+  push:
+    branches: [snl-week6-media-20261203]
+    paths:
+      - '.github/workflows/snl-week6-media-assemble.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and assemble compressed original
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, hashlib
+          root=pathlib.Path('.snl-week6-transfer')
+          parts=sorted(root.glob('part*.bin'))
+          assert len(parts)==26, len(parts)
+          raw=b''.join(p.read_bytes() for p in parts)
+          assert len(raw)==11479995, len(raw)
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest=='9a70077bd21d1e0a377f4ca4c743b6dd82bbb9ccaaab40528f3e366f4287ff1b', digest
+          cover=pathlib.Path('assets/SNL_Week6_Halfway_Home_Cover.webp')
+          assert hashlib.sha256(cover.read_bytes()).hexdigest()=='d94ab7ba3b170f8c350315a72b753ae288dfbdecfb7f195afab49b5164472238'
+          dest=pathlib.Path('assets/SNL_Week6_Halfway_Home_Final.mp4')
+          dest.write_bytes(raw)
+          print('Validated MP4:',len(raw),digest)
+          PY
+      - name: Commit verified media to staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r .snl-week6-transfer
+          git add assets/SNL_Week6_Halfway_Home_Final.mp4
+          git commit -m "Assemble checksum-verified compressed Week 6 reel"
+          git push origin HEAD:snl-week6-media-20261203
