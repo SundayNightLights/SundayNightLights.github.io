@@ -283,8 +283,38 @@
        <span class="snl-footer-instagram-arrow" aria-hidden="true">↗</span>
      </a>
    </div>
-   <div class="snl-footer-bottom">© ${new Date().getFullYear()} Sunday Night Lights</div>
+   <div class="snl-footer-bottom"><div id="snlVisitCounter" hidden style="margin:3px 0 9px;text-align:center"><strong id="snlVisitTotal" style="display:block;color:#ffde19;font-size:22px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums"></strong><span style="display:block;color:#a9bfd2;font-size:10px;letter-spacing:.12em;font-weight:800;margin-top:3px">TOTAL WEBSITE VISITS</span></div>© ${new Date().getFullYear()} Sunday Night Lights</div>
  </footer>`;}
+
+ async function readVisitCount(storage,request){
+  const key='snl-site-visit-counted-v1';
+  const namespace='sundaynightlights.github.io';
+  const counter='site-visits-20261207';
+  let action='get';
+  try{
+    if(storage && !storage.getItem(key)){
+      // Reserve the session before requesting the hit to avoid duplicate refreshes.
+      storage.setItem(key,'1');
+      action='hit';
+    }
+  }catch(_){/* Storage unavailable: read only; never inflate the count. */}
+  const response=await request('https://abacus.jasoncameron.dev/'+action+'/'+namespace+'/'+counter,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw new Error('Visit counter unavailable');
+  const data=await response.json();
+  if(!Number.isSafeInteger(data.value)||data.value<0)throw new Error('Invalid visit count');
+  return data.value;
+}
+ async function initVisitCounter(){
+   const box=document.getElementById('snlVisitCounter'),total=document.getElementById('snlVisitTotal');
+   if(!box||!total)return;
+   let storage=null;
+   try{storage=window.sessionStorage;}catch(_){}
+   try{
+     const value=await readVisitCount(storage,fetch.bind(window));
+     total.textContent=new Intl.NumberFormat('en-CA').format(value);
+     box.hidden=false;
+   }catch(_){/* Counter outages must not affect the rest of the website. */}
+ }
  const ribbon=()=>`<div class="logo-ribbon" aria-label="SNL team logos">${['buffaloes','outcasts','morsl','iht','maul','raccoons'].map(id=>`<a class="logo-team ${id}" href="team.html?team=${id}" title="${teamMap[id].name}">${im(id,'',teamMap[id].name)}</a>`).join('')}</div>`;
  const hero=()=>`<section class="hero" aria-label="Sunday Night Lights dome banner and team logos"><div class="hero-banner"><img src="assets/snl-dome-banner.webp" alt="Sunday Night Lights logo over the Markham Sports Dome" fetchpriority="high"></div>${ribbon()}</section>`;
  const positions={buffaloes:'buffaloes',maul:'maul',raccoons:'raccoons',iht:'iht',morsl:'morsl',outcasts:'outcasts'};
@@ -628,6 +658,7 @@ function joinPage(){return `${pageHero('JOIN','SNL','Interested in playing Sunda
    window.setInterval(refreshMatchupPanels,30000);
    const body={home, schedule,live:livePage,standings:standingsPage,playoffs:playoffsPage,teams:teamsPage,team:teamPage,stats:statsPage,highlights:highlightsPage,article:articlePage,rules:rulesPage,tournaments:tournamentsPage,about:aboutPage,join:joinPage,registration:registrationPage}[page]||home;
    document.getElementById('app').innerHTML=`<div class="wrap">${body()}${footer()}</div>`;
+   void initVisitCounter();
    if(page==='registration' && window.SNLRegistrationPreview?.init)window.SNLRegistrationPreview.init();
    // Show the approved Week 3 reel only after its actual MP4 exists on the website.
    // The former Week 2 highlights video must never be substituted.
