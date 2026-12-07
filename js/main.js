@@ -16,17 +16,16 @@
  const diamondCode=g=>`Diamond ${g.diamond} • ${g.diamond===1?'Near':'Far'}`;
  const gameCard=g=>({a:g.away,h:g.home,time:gameStart(g),d:`DIAMOND ${g.diamond} • ${g.diamond===1?'NEAR':'FAR'}`,field:diamondCode(g)});
  const latestResultsWeek=()=>[...new Set(regular().filter(g=>g.status==='Final').map(g=>g.week))].sort((a,b)=>b-a)[0]||null;
- // Game-day ticker: current matchups first, with last completed week retained.
- const tickerTodayGames=()=>selectedFall()?allScheduledGames()
-   .filter(g=>g.date===torontoToday()&&g.status!=='Not Necessary'&&teamMap[g.away]&&teamMap[g.home])
-   .sort((a,b)=>String(a.timeStart||'').localeCompare(String(b.timeStart||''))||
-     (a.slot||0)-(b.slot||0)||(a.diamond||0)-(b.diamond||0)):[];
- const tickerPreviousWeek=()=>{
-   const results=regular().filter(g=>g.status==='Final'&&g.date<torontoToday());
-   return results.length?Math.max(...results.map(g=>g.week)):null;
- };
+ function selectTickerGames(games,now,isTeam){
+  const eligible=games.filter(g=>typeof g.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(g.date)&&g.status!=='Not Necessary'&&isTeam(g.away)&&isTeam(g.home));
+  // The current game night remains selected until the next scheduled game night begins.
+  const activeDate=eligible.reduce((date,g)=>now>=g.date+'T22:00'&&g.date>date?g.date:date,'');
+  return eligible.filter(g=>g.date===activeDate).sort((a,b)=>String(a.timeStart||'').localeCompare(String(b.timeStart||''))||(a.slot||0)-(b.slot||0)||(a.diamond||0)-(b.diamond||0));
+}
+ const tickerTodayGames=()=>selectedFall()?selectTickerGames(allScheduledGames(),torontoNowMinute(),id=>Boolean(teamMap[id])):[];
  const tickerPastResults=()=>{
-   const week=tickerTodayGames().length?tickerPreviousWeek():latestResultsWeek();
+   if(tickerTodayGames().length)return [];
+   const week=latestResultsWeek();
    return week===null?[]:weekGames(week).filter(g=>g.status==='Final');
  };
  const tickerGameWindow=g=>{
@@ -41,7 +40,7 @@
    feed.liveScoring.activeGameIds.includes(g.id)&&g.status!=='Final';
  const tickerGameCard=(g,today=false)=>{
    const final=g.status==='Final'&&Number.isInteger(g.awayScore)&&Number.isInteger(g.homeScore);
-   const label=final?'FINAL':tickerConfirmedGame(g)?'LIVE':today?'TODAY':'PENDING';
+   const label=final?'FINAL':tickerConfirmedGame(g)?'LIVE':g.date+'T'+(g.timeStart||'22:00')>torontoNowMinute()?'SCHEDULED':'PENDING';
    const time=gameStart(g);
    const field=diamondCode(g);
    const klass=today?' snl-ticker-today':' snl-ticker-result';
@@ -53,7 +52,7 @@
  };
  const tickerHeading=()=>{
    const today=tickerTodayGames();
-   if(today.length)return `TODAY · WEEK ${today[0].week||'—'} · MATCHUPS + RESULTS`;
+   if(today.length){const allFinal=today.every(g=>g.status==='Final'&&Number.isInteger(g.awayScore)&&Number.isInteger(g.homeScore));return `WEEK ${today[0].week||'—'} · ${dateLabel(today[0].date)} · ${allFinal?'RESULTS':'MATCHUPS + RESULTS'}`;}
    const previous=latestResultsWeek();
    return previous?`WEEK ${previous} · ${dateLabel(weekGames(previous)[0].date)} · RESULTS`:'SCHEDULE & RESULTS';
  };
@@ -138,7 +137,7 @@
    if(heading)heading.textContent=tickerHeading();
    const markup=tickerMarkup();
    if(track.dataset.snlTickerMarkup===markup)return;
-   const day=torontoToday();
+   const day=tickerTodayGames()[0]?.date||torontoToday();
    const scroll=track.dataset.snlTickerDay===day?track.scrollLeft:0;
    track.innerHTML=markup;
    track.dataset.snlTickerMarkup=markup;
