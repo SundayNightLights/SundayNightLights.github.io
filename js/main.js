@@ -57,7 +57,7 @@
    return previous?`WEEK ${previous} · ${dateLabel(weekGames(previous)[0].date)} · RESULTS`:'SCHEDULE & RESULTS';
  };
 
- // The Live Game Centre shows schedule-driven LIVE NOW from 10:10 PM on game nights.
+ // The Live Game Centre shows schedule-driven LIVE NOW from 10:00 PM on game nights.
  // It does not confirm GameChanger live scoring; game-level LIVE remains feed-verified.
  const allScheduledGames=()=>[...regular(),...(Array.isArray(feed?.playoffs)?feed.playoffs:[])];
  const hasConfirmedLiveScoring=()=>{
@@ -83,14 +83,14 @@
    if(!selectedFall())return false;
    const now=torontoNowMinute();
    // The red Live Game Centre tile is a fixed game-night indicator, not a
-   // GameChanger live-scoring claim. Sunday 10:10 PM through Monday 12:24 AM.
+   // GameChanger live-scoring claim. Sunday 10:00 PM through Monday 12:24 AM.
    // Keep the indicator up even if entered final scores arrive early.
    return allScheduledGames().some(g=>{
      if(g.status==='Not Necessary'||typeof g.date!=='string'||
        !/^\d{4}-\d{2}-\d{2}$/.test(g.date)||
        !teamMap[g.away]||!teamMap[g.home])return false;
      const nextDay=new Date(Date.parse(g.date+'T12:00:00Z')+86400000).toISOString().slice(0,10);
-     return now>=g.date+'T22:10'&&now<nextDay+'T00:25';
+     return now>=g.date+'T22:00'&&now<nextDay+'T00:25';
    });
  };
  const tickerGameTimeAlert=()=>scheduledLiveNow();
@@ -131,7 +131,7 @@
        dot.setAttribute('aria-hidden','true');
        title.insertBefore(dot,title.firstChild);
      }
-     dot.title='Scheduled game-night window, 10:10 PM to 12:25 AM; scoring not verified';
+     dot.title='Scheduled game-night window, 10:00 PM to 12:25 AM; scoring not verified';
    }else if(dot){dot.remove();}
    const heading=document.querySelector('#siteHeader .scorehead .right-text');
    if(heading)heading.textContent=tickerHeading();
