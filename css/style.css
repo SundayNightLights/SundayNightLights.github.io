@@ -952,7 +952,7 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 /* Week 3: cinematic moving story card with a portrait video in the article. */
 .story .story-illustration video.story-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none;display:block}
 .snl-article .article-content .week3-video{width:min(100%,460px);margin:24px auto 28px}
-.snl-article .article-content .week3-video video{display:block;width:100%;height:auto;aspect-ratio:478/850;object-fit:contain;background:#04111f;border:1px solid #4d6a83;border-radius:11px}
+.snl-article .article-content .week3-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#04111f;border:1px solid #4d6a83;border-radius:11px}
 .snl-article .article-content .week3-video figcaption{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.5;letter-spacing:.075em;text-transform:uppercase;color:#b9cadd}
 
 /* Friday Night Lights: standard SNL story-card treatment.
@@ -1008,16 +1008,15 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
   font-size:12px;line-height:1.5;
 }
 
-/* Week 5: keep the standard top-left label in a reserved navy header.
-   Scale the cover and video proportionally into the remaining area, never crop. */
+/* Week 5: full-bleed portrait media behind the standard top-left label. */
 .story.week5,.story.week5 .story-illustration { background:#06192b; }
 .story.week5 .story-illustration,
-.story.week5:hover .story-illustration { inset:38px 0 0; transform:none; overflow:hidden; }
+.story.week5:hover .story-illustration { inset:0; transform:none; overflow:hidden; }
 .story.week5 > .story-tag { top:12px; left:12px; }
 .story.week5 .story-illustration img.week5-cover,
 .story.week5 .story-illustration video.week5-preview {
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:contain; object-position:center top; transform:none;
+  object-fit:cover; object-position:center top; transform:none;
 }
 .story.week5 .story-illustration video.week5-preview {
   opacity:0; background:#06192b; pointer-events:none;
@@ -1032,18 +1031,18 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 /* Keep original-resolution video comfortable and clear in the article. */
 .snl-article .article-content .week5-video { width:min(100%,420px); }
 
-/* Week 6: approved full-frame media below the reserved top-left yellow label. */
+/* Week 6: full-bleed portrait media behind the standard top-left label. */
 .story.week6,.story.week6 .story-illustration {background:#06192b;}
-.story.week6 .story-illustration,.story.week6:hover .story-illustration {inset:38px 0 0;transform:none;overflow:hidden;}
+.story.week6 .story-illustration,.story.week6:hover .story-illustration {inset:0;transform:none;overflow:hidden;}
 .story.week6 > .story-tag {top:12px;left:12px;}
 .story.week6 .story-illustration img.week6-cover,.story.week6 .story-illustration video.week6-preview {
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;transform:none;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:none;
 }
 .story.week6 .story-illustration img.week6-cover-fallback {object-fit:cover;}
 .story.week6 .story-illustration video.week6-preview {opacity:0;background:#06192b;pointer-events:none;}
 .story.week6.week6-playing .story-illustration video.week6-preview {opacity:1;}
 .snl-article .article-content .week6-video {width:min(100%,420px);margin:25px auto 30px;}
-.snl-article .article-content .week6-video video {object-fit:contain;background:#04111f;}
+.snl-article .article-content .week6-video video {object-fit:cover;background:#04111f;}
 .week6-standings-wrap {overflow-x:auto;margin:16px 0;}
 .week6-midseason {width:100%;border-collapse:collapse;}
 .week6-midseason th,.week6-midseason td {padding:9px 12px;}
@@ -1056,14 +1055,20 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story.week7 .story-illustration video.week7-preview {opacity:0;pointer-events:none;}
 .story.week7.week7-playing .story-illustration video.week7-preview {opacity:1;}
 .snl-article .article-content .week7-video {width:min(100%,478px);margin:25px auto 30px;}
-.snl-article .article-content .week7-video video {width:100%;height:auto;aspect-ratio:478/850;object-fit:cover;display:block;background:#06192b;}
+.snl-article .article-content .week7-video video {width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block;background:#06192b;}
 
-/* Highlights archive: match Week 7's edge-to-edge portrait media without changing the homepage. */
-body[data-page="highlights"] .story:is(.week5,.week6) .story-illustration,
-body[data-page="highlights"] .story:is(.week5,.week6):hover .story-illustration {
+/* Shared portrait frame: all weekly story previews and article players fill their frames. */
+.story:is(.week3,.week4,.week5,.week6,.week7) .story-illustration,
+.story:is(.week3,.week4,.week5,.week6,.week7):hover .story-illustration {
   inset:0; overflow:hidden; transform:none;
 }
-body[data-page="highlights"] .story:is(.week5,.week6) .story-illustration :is(img.story-poster,video.story-video) {
-  position:absolute; inset:0; width:100%; height:100%;
+.story:is(.week3,.week4,.week5,.week6,.week7) .story-illustration :is(img.story-poster,video.story-video) {
+  position:absolute; inset:0; width:100%; height:100%; max-width:none;
   object-fit:cover; object-position:center top; transform:none;
+  display:block; padding:0;
+}
+.snl-article .article-content figure.article-video video {
+  display:block; box-sizing:border-box; width:100%; max-width:100%; height:auto;
+  aspect-ratio:9/16; object-fit:cover; object-position:center;
+  padding:0; margin:0; border:1px solid #4d6a83; border-radius:11px;
 }
