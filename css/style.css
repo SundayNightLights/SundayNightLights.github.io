@@ -1057,3 +1057,13 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story.week7.week7-playing .story-illustration video.week7-preview {opacity:1;}
 .snl-article .article-content .week7-video {width:min(100%,478px);margin:25px auto 30px;}
 .snl-article .article-content .week7-video video {width:100%;height:auto;aspect-ratio:478/850;object-fit:cover;display:block;background:#06192b;}
+
+/* Highlights archive: match Week 7's edge-to-edge portrait media without changing the homepage. */
+body[data-page="highlights"] .story:is(.week5,.week6) .story-illustration,
+body[data-page="highlights"] .story:is(.week5,.week6):hover .story-illustration {
+  inset:0; overflow:hidden; transform:none;
+}
+body[data-page="highlights"] .story:is(.week5,.week6) .story-illustration :is(img.story-poster,video.story-video) {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center top; transform:none;
+}
