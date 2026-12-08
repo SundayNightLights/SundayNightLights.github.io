@@ -1,0 +1,25 @@
+name: Assemble Week 7 approved video
+on:
+  push:
+    branches: [week7-preview-media-ready]
+    paths: ['.media-transfer/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify exact approved media
+        run: |
+          set -euo pipefail
+          test "$(find .media-transfer -name 'part-*' | wc -l)" = 20
+          cat .media-transfer/part-* > assets/SNL_Week6_Highlights.mp4
+          echo 'a1993563670593614f26acec6029a1d884ec4a6781edc2fe1a3c1f5afa406064  assets/SNL_Week6_Highlights.mp4' | sha256sum -c -
+          echo '491800d8725e06ece2254d16b58b112a7c5af40003187e8692dff3d896465ed7  assets/SNL_Week6_Real_Player_Card.webp' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/SNL_Week6_Highlights.mp4
+          git rm -r .media-transfer
+          git commit -m 'Assemble and verify exact approved Week 6 highlights MP4'
+          git push origin HEAD:week7-preview-media-ready
