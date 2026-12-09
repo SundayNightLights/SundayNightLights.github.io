@@ -1097,3 +1097,9 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .join-simple-contact{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:20px 0 8px;}
 .join-existing{border-top:1px solid #345a75;margin-top:22px;padding-top:13px;font-size:13px;color:#b9cadd;}
 .join-existing a{margin-left:4px;}
+
+/* Direct email and telephone options on each league card. */
+.join-card-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
+.join-card-actions .join-home-action{margin:0;}
+.join-call-action{display:block;text-align:center;padding:10px 12px;border:1px solid #68839a;border-radius:5px;color:#ffde19;font-size:12px;font-weight:900;line-height:1.4;}
+.join-call-action:hover,.join-call-action:focus-visible{border-color:#ffde19;background:#183b58;}
