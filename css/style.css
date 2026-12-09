@@ -1111,3 +1111,21 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .join-shared-contact h3{margin:0;font-size:16px;}
 .join-shared-contact .join-simple-contact{justify-content:center;margin:10px 0 12px;gap:10px 22px;}
 .join-shared-contact .join-simple-contact a{display:inline-flex;align-items:center;min-height:36px;}
+
+/* Holiday tournament: keep the entire original poster visible within a portrait card. */
+.story.holiday-tournament,.story.holiday-tournament .story-illustration{background:#06192b;}
+.story.holiday-tournament .story-illustration,.story.holiday-tournament:hover .story-illustration{inset:0;transform:none;overflow:hidden;}
+.story.holiday-tournament .story-illustration img.story-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 40%;}
+.story.holiday-tournament .story-bottom{background:linear-gradient(180deg,transparent,#020b16f5 30%,#020b16 100%);}
+.snl-article .holiday-poster{width:min(100%,680px);margin:24px auto;}
+.holiday-event{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;align-items:start;}
+.holiday-event h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:8px 0 12px;}
+.holiday-event-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+.holiday-event-facts div{border-top:1px solid #345a75;padding-top:10px;}
+.holiday-event-facts dt{font-size:10px;font-weight:900;letter-spacing:.06em;color:var(--yellow);}
+.holiday-event-facts dd{font-size:14px;line-height:1.45;margin:5px 0 0;}
+.holiday-event-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+.holiday-event-actions a{text-align:center;white-space:normal;}
+.holiday-event-poster{margin:0;}
+.holiday-event-poster img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #4d6a83;}
+@media(max-width:720px){.holiday-event{grid-template-columns:1fr;gap:16px;}}
