@@ -1173,3 +1173,32 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story:is(.holiday-tournament,.fnl-launch,.week7,.fridaylights) .story-event-date{
   text-shadow:0 1px 3px #000,0 2px 7px #000;
 }
+
+/* Preserve the original event flyer and extend existing artwork, not a replacement illustration.
+   The background continuation uses only a crop of the same source image. */
+.story:is(.holiday-tournament,.fnl-launch) .story-illustration{z-index:0;}
+.story:is(.holiday-tournament,.fnl-launch) .story-illustration::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;pointer-events:none;
+  background-repeat:no-repeat;
+}
+.story.holiday-tournament .story-illustration::before{
+  height:46%;background-image:url("../assets/story-holiday-tournament.webp");
+  background-size:360% auto;background-position:center bottom;
+}
+.story.holiday-tournament .story-illustration img.story-poster{
+  inset:6% 0 auto;width:100%;height:auto;object-fit:contain;z-index:1;
+  -webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);
+}
+.story.fnl-launch .story-illustration::before{
+  height:38%;background-image:url("../assets/fnl-launch-matched.webp");
+  background-size:200% auto;background-position:center 78%;
+}
+.story.fnl-launch .story-illustration img.story-poster{
+  z-index:1;
+  -webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 81%);
+  mask-image:linear-gradient(to bottom,#000 68%,transparent 81%);
+}
+.story:is(.holiday-tournament,.fnl-launch):after{
+  background:linear-gradient(to bottom,transparent 72%,rgba(6,25,43,.12) 78%,rgba(6,25,43,.58) 91%,rgba(6,25,43,.87) 100%);
+}
