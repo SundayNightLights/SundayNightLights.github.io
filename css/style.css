@@ -1076,10 +1076,10 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 /* FNL announcement: full-bleed artwork, unobstructed launch details, and the standard yellow tag. */
 .story.fnl-launch .story-illustration,.story.fnl-launch:hover .story-illustration{inset:0;overflow:hidden;transform:none;}
 .story.fnl-launch .story-illustration img.story-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
-.story.fnl-launch:after{background:linear-gradient(180deg,#00102620 0%,transparent 76%,#01071124 90%,#010711e0 100%);}
-/* Headline is printed on cover; retain accessible link name, not a duplicate visible title. */
-.story.fnl-launch .story-bottom h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.story.fnl-launch .story-bottom{padding:10px 13px 9px;background:linear-gradient(180deg,transparent,#020b16ee);}
+
+
+
+
 .snl-article .fnl-launch-poster{width:min(100%,680px);margin:24px auto 28px;}
 .join-league-grid .fnl-join-choice{border-color:var(--yellow);}
 .fnl-contact-links{align-items:center;flex-wrap:wrap;}
@@ -1116,7 +1116,7 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story.holiday-tournament,.story.holiday-tournament .story-illustration{background:#06192b;}
 .story.holiday-tournament .story-illustration,.story.holiday-tournament:hover .story-illustration{inset:0;transform:none;overflow:hidden;}
 .story.holiday-tournament .story-illustration img.story-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
-.story.holiday-tournament .story-bottom{background:linear-gradient(180deg,transparent,#020b16f5 30%,#020b16 100%);}
+
 .snl-article .holiday-poster{width:min(100%,680px);margin:24px auto;}
 .holiday-event{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;align-items:start;}
 .holiday-event h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:8px 0 12px;}
@@ -1129,9 +1129,9 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .holiday-event-poster{margin:0;}
 .holiday-event-poster img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #4d6a83;}
 @media(max-width:720px){.holiday-event{grid-template-columns:1fr;gap:16px;}}
-/* Portrait holiday artwork already includes its own label, headline, and footer fade. */
-.story.holiday-tournament:after{background:none;}
-.story.holiday-tournament .story-tag,.story.holiday-tournament .story-bottom{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+
+
 
 /* League News: prevent intrinsic-width overflow as additional updates are added. */
 .newsline .news-updates{min-width:0;flex:1 1 0;align-items:flex-start;}
@@ -1146,3 +1146,8 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
   .newsline .news-updates strong{white-space:nowrap;}
   .newsline .news-updates .news-inline-link{margin-left:3px;}
 }
+
+/* Tournament and FNL use the shared SNL tag and headline treatment. Artwork has safe margins and a dark footer. */
+.story:is(.holiday-tournament,.fnl-launch) .story-illustration img.story-poster{object-fit:contain;object-position:center;background:#06192b;}
+.story:is(.holiday-tournament,.fnl-launch) .story-bottom .story-event-date{display:block;color:var(--yellow);font-size:10px;font-weight:900;line-height:1.2;margin:0 0 5px;}
+@media(max-width:480px){.story:is(.holiday-tournament,.fnl-launch) .story-bottom .story-event-date{font-size:9px;margin-bottom:4px;}}
