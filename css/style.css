@@ -1103,3 +1103,11 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .join-card-actions .join-home-action{margin:0;}
 .join-call-action{display:block;text-align:center;padding:10px 12px;border:1px solid #68839a;border-radius:5px;color:#ffde19;font-size:12px;font-weight:900;line-height:1.4;}
 .join-call-action:hover,.join-call-action:focus-visible{border-color:#ffde19;background:#183b58;}
+
+/* Team and individual inquiries for each league; one shared contact area. */
+.join-individual-action{display:block;text-align:center;padding:11px 12px;border:1px solid var(--yellow);border-radius:5px;color:var(--yellow);font-size:12px;font-weight:900;line-height:1.4;}
+.join-individual-action:hover,.join-individual-action:focus-visible{background:#183b58;}
+.join-shared-contact{margin-top:22px;padding-top:16px;border-top:1px solid #345a75;text-align:center;}
+.join-shared-contact h3{margin:0;font-size:16px;}
+.join-shared-contact .join-simple-contact{justify-content:center;margin:10px 0 12px;gap:10px 22px;}
+.join-shared-contact .join-simple-contact a{display:inline-flex;align-items:center;min-height:36px;}
