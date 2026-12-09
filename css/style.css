@@ -1132,3 +1132,17 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 /* Portrait holiday artwork already includes its own label, headline, and footer fade. */
 .story.holiday-tournament:after{background:none;}
 .story.holiday-tournament .story-tag,.story.holiday-tournament .story-bottom{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+/* League News: prevent intrinsic-width overflow as additional updates are added. */
+.newsline .news-updates{min-width:0;flex:1 1 0;align-items:flex-start;}
+.newsline .news-updates>span{min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;line-height:1.5;}
+.newsline .news-updates .news-inline-link{display:inline-block;white-space:nowrap;}
+@media(max-width:800px){
+  .newsline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center;padding:11px 12px;}
+  .newsline>b{grid-column:1;grid-row:1;justify-self:start;}
+  .newsline>a{grid-column:2;grid-row:1;margin:0;justify-self:end;}
+  .newsline .news-updates{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;}
+  .newsline .news-updates>span{display:block;width:auto;padding:7px 0;font-size:12px;line-height:1.55;border-top:1px solid #345a75;}
+  .newsline .news-updates strong{white-space:nowrap;}
+  .newsline .news-updates .news-inline-link{margin-left:3px;}
+}
