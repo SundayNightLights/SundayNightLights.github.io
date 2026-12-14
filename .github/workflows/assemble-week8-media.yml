@@ -1,0 +1,25 @@
+name: Assemble Week 8 approved video
+on:
+  push:
+    branches: [week8-preview-media-ready]
+    paths: ['.media-transfer-week8/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify original approved video
+        run: |
+          set -euo pipefail
+          test "$(find .media-transfer-week8 -name 'part-*' | wc -l)" = 20
+          cat .media-transfer-week8/part-* > assets/SNL_Week7_Highlights.mp4
+          test "$(git hash-object assets/SNL_Week7_Highlights.mp4)" = 8e7f590c757ac3a04b086b64a557e9bfdc5a00d2
+          test "$(git hash-object assets/SNL_Week8_Real_Player_Cover.webp)" = b908d0aa8a20bc75a7620e6fa0d462382b1a4009
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/SNL_Week7_Highlights.mp4
+          git rm -r .media-transfer-week8
+          git commit -m 'Assemble and verify original Week 7 highlight video'
+          git push origin HEAD:week8-preview-media-ready
