@@ -51,8 +51,15 @@ function displayPage(m,now=Date.now()){
  const upcoming=timing.next?'<h3>Next scheduled games</h3><div class="tn-games">'+timing.next.games.map(g=>game(m,g)).join('')+'</div>':'<p>No further scheduled starts.</p>';
  const recent=last.length?'<h3>Latest results</h3><div class="tn-games">'+last.map(g=>game(m,g)).join('')+'</div>':'';
  const info='<div class="tn-tv-info">'+current+upcoming+recent+'</div>';
- const panel=m.finals===18?'<h3>Prize winners</h3>'+prizes(m):m.finals===0?info:screen%3===0?info:screen%3===1?'<h3>Pod standings</h3>'+tables(m):m.seeded?'<h3>Playoff brackets</h3>'+brackets(m):info;
- return header(m)+'<div class="tn-nav"><button data-fullscreen>Full screen</button><button data-next>Next information panel</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout">'+displaySchedule(m,timing)+'<aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside></div><p class="tn-tv-footer">Follow the tournament: <strong>SundayNightLights.github.io/tournaments.html</strong></p>';
+ // Always rotate standings and bracket previews, even with zero submitted scores.
+ const panels=[
+  {title:m.finals===18?'Prize winners':'Game updates',html:m.finals===18?'<h3>Prize winners</h3>'+prizes(m):info},
+  {title:'Pod standings',html:'<h3>Pod standings</h3>'+tables(m)},
+  {title:'Playoff brackets',html:'<h3>Playoff brackets</h3>'+brackets(m)}
+ ];
+ const panelIndex=screen%panels.length;
+ const panel=panels[panelIndex].html;
+ return header(m)+'<div class="tn-nav"><button data-fullscreen>Full screen</button><button data-next>Next information panel</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout">'+displaySchedule(m,timing)+'<aside class="tn-tv-side" aria-label="Tournament updates"><p class="tn-muted">Panel '+(panelIndex+1)+' of '+panels.length+' · '+panels[panelIndex].title+'</p>'+panel+'</aside></div><p class="tn-tv-footer">Follow the tournament: <strong>SundayNightLights.github.io/tournaments.html</strong></p>';
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized scorekeepers only</h3><form class="tn-form" id="tn-login"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
