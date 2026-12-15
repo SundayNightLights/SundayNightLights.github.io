@@ -191,9 +191,14 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 
 /* Club backgrounds are independent of fixture side and home designation. */
 #snl-tournament .tn-matchup-half{--tn-club:#385775}
-#snl-tournament .tn-matchup-half.buffaloes{--tn-club:#2458a0}
-#snl-tournament .tn-matchup-half.maul{--tn-club:#414d5b}
-#snl-tournament .tn-matchup-half.dinger-bringers{--tn-club:#553577}
+#snl-tournament .tn-matchup-half.buffaloes{--tn-club:#1757ac}
+#snl-tournament .tn-matchup-half.maul{--tn-club:#12161b}
+#snl-tournament .tn-matchup-half.dinger-bringers{--tn-club:#302452}
+#snl-tournament .tn-matchup-half.team-fun{--tn-club:#0756bd}
+#snl-tournament .tn-matchup-half.cold-blooded{--tn-club:#991b1b}
+#snl-tournament .tn-matchup-half.dos-diamond{--tn-club:#ed1010}
+#snl-tournament .tn-matchup-half.tru-hittaz{--tn-club:#d9a21b}
+#snl-tournament .tn-matchup-half.out-the-mud{--tn-club:#986127}
 #snl-tournament .tn-matchup-half.side-0,#snl-tournament .tn-matchup-half.side-1{background:var(--tn-club)}
 #snl-tournament .tn-matchup-half .tn-matchup-name{color:#fff;text-shadow:0 1px 3px #000;background:transparent}
 #snl-tournament .tn-matchup-half .tn-matchup-art{filter:drop-shadow(0 2px 3px #0008)}
