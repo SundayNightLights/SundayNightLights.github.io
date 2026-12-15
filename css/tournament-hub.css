@@ -1,0 +1,37 @@
+/* Scoped to the tournament hub */
+#snl-tournament{--tn-navy:#071d33;--tn-panel:#102b45;--tn-yellow:#f5ce43;--tn-text:#f4f7fc;color:var(--tn-text);background:var(--tn-navy);padding:clamp(12px,2vw,26px);border-radius:12px;margin:22px 0;line-height:1.45}
+#snl-tournament *{box-sizing:border-box}
+#snl-tournament h2,#snl-tournament h3{color:var(--tn-yellow);margin:0 0 10px;letter-spacing:.025em}
+#snl-tournament p{margin:6px 0 12px}
+#snl-tournament .tn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#snl-tournament .tn-card{background:var(--tn-panel);border:1px solid #35516a;border-radius:8px;padding:14px;min-width:0}
+#snl-tournament .tn-section{margin-top:24px;scroll-margin-top:20px}
+#snl-tournament .tn-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#snl-tournament a,#snl-tournament button{display:inline-block;background:#183a55;border:1px solid #56708a;color:white;text-decoration:none;padding:9px 13px;border-radius:5px;font:inherit;font-weight:700;cursor:pointer}
+#snl-tournament .tn-primary{background:var(--tn-yellow);color:#071d33;border-color:var(--tn-yellow)}
+#snl-tournament button:disabled{opacity:.5;cursor:not-allowed}
+#snl-tournament .tn-muted{color:#c1cedb;font-size:.9em}
+#snl-tournament .tn-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#snl-tournament .tn-kpis div{background:var(--tn-panel);padding:12px;border-radius:6px;text-align:center}
+#snl-tournament .tn-kpis strong{display:block;font-size:1.6em;color:var(--tn-yellow)}
+#snl-tournament .tn-scroll{overflow-x:auto}
+#snl-tournament table{width:100%;border-collapse:collapse;font-size:.95em;color:var(--tn-text);background:transparent}
+#snl-tournament th,#snl-tournament td{padding:9px 7px;border-bottom:1px solid #35516a;text-align:left;white-space:nowrap}
+#snl-tournament th{color:var(--tn-yellow);font-size:.8em;text-transform:uppercase}
+#snl-tournament .tn-qualifier{background:#254257}
+#snl-tournament .tn-score{font-weight:800;color:var(--tn-yellow)}
+#snl-tournament .tn-games{display:grid;gap:8px}
+#snl-tournament .tn-game{padding:10px;background:#102b45;border-radius:6px;border-left:3px solid #f5ce43}
+#snl-tournament .tn-game-line{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+#snl-tournament .tn-status{padding:10px;border:1px solid #56708a;border-radius:6px;color:#dce7f0}
+#snl-tournament .tn-form{display:grid;gap:8px;margin:12px 0}
+#snl-tournament input,#snl-tournament select{font:inherit;background:#fff;color:#071d33;border:1px solid #64788b;border-radius:4px;padding:9px;max-width:100%;width:100%}
+#snl-tournament .tn-form label{display:block}
+#snl-tournament .tn-prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#snl-tournament .tn-prizes strong{display:block;color:var(--tn-yellow);font-size:1.2em}
+body.tn-display{background:#071d33!important}
+body.tn-display #siteHeader,body.tn-display #app>.wrap>:not(#snl-tournament){display:none!important}
+body.tn-display #app>.wrap{max-width:none!important;width:100%!important;padding:0!important}
+body.tn-display #snl-tournament{margin:0;min-height:100vh;border-radius:0;font-size:clamp(14px,1.25vw,25px)}
+body.tn-display .tn-card{padding:clamp(12px,1.2vw,22px)}
+@media(max-width:680px){#snl-tournament .tn-grid,#snl-tournament .tn-prizes{grid-template-columns:1fr}#snl-tournament .tn-kpis{grid-template-columns:repeat(2,1fr)}#snl-tournament th,#snl-tournament td{padding:7px 5px}}
