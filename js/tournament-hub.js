@@ -39,7 +39,7 @@ function displayTiming(m){
  return {current:queues.map(q=>q[0]).filter(Boolean),next:queues.map(q=>q[1]).filter(Boolean)};
 }
 function displaySchedule(m,timing){
- return '<div class="tn-card tn-tv-schedule"><h3>Full tournament schedule</h3><table><thead><tr><th scope="col">Game time (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayTimes.map((time,i)=>{
+ return '<div class="tn-card tn-tv-schedule"><h3>Full Tournament Schedule</h3><table><thead><tr><th scope="col">Game time (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayTimes.map((time,i)=>{
  const slotGames=m.games.filter(g=>g.slot===i).sort((a,b)=>a.diamond-b.diamond),done=slotGames.every(g=>g.final);
  const tag=i<6?'Round robin':i===6?'Championship semis':i===7?'Consolation semis':'Finals';
  return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>'<td class="'+(timing.current.some(x=>x.id===g.id)?'tn-tv-current':timing.next.some(x=>x.id===g.id)?'tn-tv-next':'')+'"><div class="tn-tv-match"><span>'+sideMark(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+sideMark(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':timing.current.some(x=>x.id===g.id)?'<small>Current matchup</small>':timing.next.some(x=>x.id===g.id)?'<small>On deck</small>':'')+'</td>').join('')+'</tr>';
