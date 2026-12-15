@@ -34,10 +34,10 @@ window.SNLTournamentEngine=(function tournamentEngine(){
   }
   const rrComplete=games.every(g=>g.final), seeded=rrComplete&&!pending.length;
   const rank=(p,n)=>seeded?tables[p][n-1].id:null;
-  const c1=add("C1",6,1,"Championship semifinal",rank("A",1),rank("B",2),rank("A",1));
-  const c2=add("C2",6,2,"Championship semifinal",rank("B",1),rank("A",2),rank("B",1));
-  const k1=add("K1",7,1,"Consolation semifinal",rank("A",3),rank("B",4),rank("A",3));
-  const k2=add("K2",7,2,"Consolation semifinal",rank("B",3),rank("A",4),rank("B",3));
+  const c1=add("C1",6,2,"Championship semifinal",rank("A",1),rank("B",2),rank("A",1));
+  const c2=add("C2",6,1,"Championship semifinal",rank("B",1),rank("A",2),rank("B",1));
+  const k1=add("K1",7,2,"Consolation semifinal",rank("A",3),rank("B",4),rank("A",3));
+  const k2=add("K2",7,1,"Consolation semifinal",rank("B",3),rank("A",4),rank("B",3));
   // Compare final round-robin placements within each pod, not initial team IDs.
   const placement=id=>Object.values(tables).flat().find(row=>row.id===id)?.rank;
   const finalHome=(a,b)=>{
@@ -45,8 +45,8 @@ window.SNLTournamentEngine=(function tournamentEngine(){
    const pa=placement(a),pb=placement(b);
    return pa===pb?null:pa<pb?a:b;
   };
-  const cf=add("CF",8,1,"Championship final",c1.winner,c2.winner,finalHome(c1.winner,c2.winner));
-  const kf=add("KF",8,2,"Consolation final",k1.winner,k2.winner,finalHome(k1.winner,k2.winner));
+  const cf=add("CF",8,2,"Championship final",c1.winner,c2.winner,finalHome(c1.winner,c2.winner));
+  const kf=add("KF",8,1,"Consolation final",k1.winner,k2.winner,finalHome(k1.winner,k2.winner));
   const prizes=[cf.winner,cf.winner===null?null:cf.winner===cf.a?cf.b:cf.a,kf.winner];
   return {names,games,tables,pending,rrComplete,seeded,prizes,stage:cf.final&&kf.final?"Tournament complete":seeded?"Playoffs":rrComplete?"Standings awaiting draw":"Round robin",finals:games.filter(g=>g.final).length};
  }
