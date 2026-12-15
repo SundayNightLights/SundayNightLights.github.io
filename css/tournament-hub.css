@@ -300,3 +300,22 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament .tn-ticker-game-status b{display:block;font-weight:900}
 #snl-tournament .tn-ticker-teams{background:#102b45;padding-inline:12px}
 @media(max-width:540px){#snl-tournament .tn-ticker-group{gap:5px;padding-right:5px}#snl-tournament .tn-ticker-game-status{padding-inline:8px;min-width:96px}#snl-tournament .tn-ticker-teams{padding-inline:8px}}
+
+
+/* Public tournament hub: persistent navigation and one visible section. */
+#snl-tournament.tn-public{margin-top:12px;scroll-margin-top:12px;min-width:0}
+#snl-tournament .tn-public-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#snl-tournament .tn-public-heading h2{margin:0;line-height:1.15}
+#snl-tournament .tn-public-heading p{margin:0 0 4px;font-size:.8em}
+#snl-tournament a.tn-scoreboard-link{background:#f5ce43;color:#071d33;border-color:#f5ce43;font-size:.85em;white-space:nowrap}
+#snl-tournament .tn-public-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 0;background:#071d33;border-bottom:1px solid #456079;margin:0 0 16px}
+#snl-tournament .tn-public-tabs a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:10px 4px;border:1px solid #456079;border-radius:5px;background:#102b45;color:#e2edf6;font-size:clamp(12px,1.6vw,16px);line-height:1.2;white-space:nowrap}
+#snl-tournament .tn-public-tabs a[aria-current=page]{background:#f5ce43;color:#071d33;border-color:#f5ce43;font-weight:900}
+#snl-tournament .tn-public-tabs a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#snl-tournament .tn-public-panel[hidden],#snl-tournament #tn-public-warning[hidden]{display:none!important}
+#snl-tournament .tn-public-panel{min-width:0;scroll-margin-top:60px}
+#snl-tournament .tn-public-panel>.holiday-event{margin:0 0 14px}
+#snl-tournament .tn-public-panel .holiday-event h2{color:#f5ce43}
+#snl-tournament .tn-public-actions{display:flex;justify-content:flex-end;margin-top:16px;padding-top:10px;border-top:1px solid #35516a}
+#snl-tournament .tn-public-actions a{font-size:.8em;background:transparent;border-color:#456079;color:#c1cedb;padding:7px 10px}
+@media(max-width:540px){#snl-tournament.tn-public{padding:10px;margin-top:8px}#snl-tournament .tn-public-heading{gap:8px}#snl-tournament .tn-public-heading h2{font-size:clamp(18px,5vw,24px)}#snl-tournament .tn-public-tabs{gap:3px;margin-bottom:12px}#snl-tournament .tn-public-tabs a{padding:10px 1px;font-size:clamp(10px,3.05vw,13px)}#snl-tournament .tn-public-heading .tn-scoreboard-link{padding:7px 9px}}
