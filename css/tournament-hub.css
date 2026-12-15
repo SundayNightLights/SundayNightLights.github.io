@@ -166,10 +166,10 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 #snl-tournament .tn-matchup-half.side-1{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);background:linear-gradient(135deg,#183148,#091a2c)}
 #snl-tournament .tn-matchup-half.buffaloes{background:linear-gradient(135deg,#2458a0,#123566)}
 #snl-tournament .tn-matchup-half.maul{background:linear-gradient(135deg,#414d5b,#15191e)}
-#snl-tournament .tn-matchup-art{position:absolute;top:42%;width:35%;height:95%;object-fit:contain;transform:translate(-50%,-50%) rotate(3deg);filter:drop-shadow(0 2px 3px #0008)}
+#snl-tournament .tn-matchup-art{position:absolute;top:48%;width:84%;height:205%;max-width:none;object-fit:contain;transform:translate(-50%,-50%) rotate(3deg);filter:drop-shadow(0 2px 3px #0008)}
 #snl-tournament .tn-matchup-half.side-0 .tn-matchup-art{left:24%}
 #snl-tournament .tn-matchup-half.side-1 .tn-matchup-art{left:76%}
-#snl-tournament .tn-matchup-name{position:absolute;bottom:0;width:42%;padding:4px 5px 5px;text-align:center;font-size:.76em;line-height:1.12;font-weight:800;overflow-wrap:anywhere;color:white;text-shadow:0 1px 3px #000,0 1px 3px #000;background:linear-gradient(transparent,#06182bdb)}
+#snl-tournament .tn-matchup-name{position:absolute;bottom:0;width:42%;padding:4px 5px 5px;text-align:center;font-size:.76em;line-height:1.12;font-weight:800;overflow-wrap:anywhere;color:white;text-shadow:0 1px 3px #000,0 1px 3px #000;background:linear-gradient(transparent,#06182bf5)}
 #snl-tournament .tn-matchup-half.side-0 .tn-matchup-name{left:2%}
 #snl-tournament .tn-matchup-half.side-1 .tn-matchup-name{right:2%}
 #snl-tournament .tn-matchup-slash{position:absolute;inset:0;clip-path:polygon(57.7% 0,58.3% 0,42.3% 100%,41.7% 100%);background:#c4d5e2;opacity:.8}
@@ -177,9 +177,14 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 #snl-tournament .tn-matchup-score{position:absolute;top:46%;transform:translateY(-50%);font-size:1.42em;color:white;text-shadow:0 2px 4px #000;background:#071d33e6;border-radius:4px;padding:1px 5px;line-height:1.12}
 #snl-tournament .side-0 .tn-matchup-score{left:35%}
 #snl-tournament .side-1 .tn-matchup-score{right:35%}
-#snl-tournament .tn-matchup.is-final .side-0 .tn-matchup-art{left:17%;width:26%}
-#snl-tournament .tn-matchup.is-final .side-1 .tn-matchup-art{left:83%;width:26%}
+#snl-tournament .tn-matchup.is-final .side-0 .tn-matchup-art{left:21%;width:80%;height:190%}
+#snl-tournament .tn-matchup.is-final .side-1 .tn-matchup-art{left:79%;width:80%;height:190%}
 #snl-tournament .tn-tv-info h3{margin:9px 0 6px}
 #snl-tournament .tn-tv-info .tn-games{gap:7px;margin-bottom:10px}
 @media(min-width:1050px){#snl-tournament .tn-tv-info .tn-games{grid-template-columns:repeat(2,minmax(0,1fr))}#snl-tournament .tn-matchup-meta,#snl-tournament .tn-matchup-footer{flex-wrap:wrap;padding:4px 6px}#snl-tournament .tn-matchup-field{height:clamp(74px,6vw,110px)}}
 @media(max-width:540px){#snl-tournament .tn-matchup-field{height:96px}}
+
+/* Oversized cropped artwork, matching the regular-season diagonal card treatment. */
+#snl-tournament .tn-matchup-half.buffaloes .tn-matchup-art{width:100%;height:220%}
+#snl-tournament .tn-matchup-half.maul .tn-matchup-art{width:90%;height:235%}
+#snl-tournament .tn-matchup-half .tn-matchup-name,#snl-tournament .tn-matchup-half .tn-matchup-score{z-index:2}
