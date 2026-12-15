@@ -97,3 +97,5 @@ body.tn-display .tn-card{padding:clamp(12px,1.2vw,22px)}
 #snl-tournament .tn-tv-side .tn-bracket-slot{padding:4px 0}
 @media(min-width:1050px){body.tn-display #snl-tournament .tn-tv-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}body.tn-display #snl-tournament .tn-tv-side .tn-brackets{grid-template-columns:minmax(0,1fr)}body.tn-display #snl-tournament .tn-tv-side .tn-card{padding:10px}body.tn-display #snl-tournament .tn-tv-side table{font-size:.76em}body.tn-display #snl-tournament .tn-tv-side table th,body.tn-display #snl-tournament .tn-tv-side table td{padding:5px 4px}}
 @media(max-width:540px){#snl-tournament .tn-tv-schedule th,#snl-tournament .tn-tv-schedule td{padding:6px 4px;font-size:.81em}#snl-tournament .tn-tv-match{grid-template-columns:minmax(0,1fr);gap:1px}#snl-tournament .tn-tv-match span:last-child{text-align:left}#snl-tournament .tn-tv-match strong{text-align:left}#snl-tournament .tn-tv-schedule th:first-child{width:28%}}
+
+#snl-tournament .tn-nav button[aria-pressed="true"]{background:#f5ce43;border-color:#f5ce43;color:#071d33}#snl-tournament .tn-rotation-indicator{align-self:center;font-size:.8em;color:#c1cedb;padding:4px 2px}
