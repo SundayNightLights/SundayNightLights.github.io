@@ -124,3 +124,13 @@ body.tn-display #snl-tournament .tn-rotation-indicator{flex-basis:100%;font-weig
 #snl-tournament .tn-tv-match>span:last-child .tn-team-text{text-align:right}
 #snl-tournament .tn-tv-match .tn-team-logo{width:1.55em;height:1.55em;flex-basis:1.55em}
 @media(max-width:540px){#snl-tournament .tn-tv-match>span:last-child .tn-team-mark{flex-direction:row;text-align:left}#snl-tournament .tn-tv-match>span:last-child .tn-team-text{text-align:left}}
+
+/* Persistent public tournament QR on the full-screen scoreboard. */
+#snl-tournament .tn-tv-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#snl-tournament .tn-tv-header>div{flex:1 1 320px;min-width:0}
+#snl-tournament .tn-tv-qr{display:flex;align-items:center;gap:12px;color:#f5ce43;text-decoration:none;flex:0 0 auto}
+#snl-tournament .tn-tv-qr img{width:clamp(112px,9vw,160px);height:auto;aspect-ratio:1;display:block;background:#fff;border-radius:4px;flex-shrink:0}
+#snl-tournament .tn-tv-qr span{display:flex;flex-direction:column;gap:5px;max-width:190px}
+#snl-tournament .tn-tv-qr strong{font-size:1em;line-height:1.2}
+#snl-tournament .tn-tv-qr small{color:#d8e5f2;font-size:.78em;line-height:1.3}
+@media(max-width:540px){#snl-tournament .tn-tv-header{gap:8px}#snl-tournament .tn-tv-qr{gap:10px}#snl-tournament .tn-tv-qr img{width:112px}}
