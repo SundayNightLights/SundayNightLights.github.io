@@ -72,3 +72,28 @@ body.tn-display .tn-card{padding:clamp(12px,1.2vw,22px)}
 #snl-tournament .tn-bracket-champion.is-decided span{color:#071d33}
 @media(min-width:1150px){body.tn-display #snl-tournament .tn-brackets{grid-template-columns:repeat(2,minmax(0,1fr))}body.tn-display #snl-tournament .tn-bracket-card{--tn-rail:clamp(25px,3vw,56px)}}
 @media(max-width:480px){#snl-tournament .tn-bracket-card{--tn-rail:20px}#snl-tournament .tn-bracket-team{padding:7px 5px;font-size:.83em;gap:4px;min-height:38px}#snl-tournament .tn-bracket-meta{padding:5px;font-size:.67em}#snl-tournament .tn-bracket-head{letter-spacing:.025em}}
+
+/* Venue screen: keep the full schedule visible during every information panel. */
+#snl-tournament .tn-tv-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+#snl-tournament .tn-tv-schedule,#snl-tournament .tn-tv-side{min-width:0}
+#snl-tournament .tn-tv-schedule table{table-layout:fixed;width:100%;font-size:.92em}
+#snl-tournament .tn-tv-schedule th,#snl-tournament .tn-tv-schedule td{white-space:normal;vertical-align:middle;padding:8px 7px;overflow-wrap:anywhere}
+#snl-tournament .tn-tv-schedule th:first-child{width:23%}
+#snl-tournament .tn-tv-schedule th[scope=row]{text-transform:none;line-height:1.2;font-size:.85em;color:#f4f7fc}
+#snl-tournament .tn-tv-schedule th small,#snl-tournament .tn-tv-schedule td small{display:block;font-weight:400;font-size:.78em;color:#bfcddd;margin-top:3px}
+#snl-tournament .tn-tv-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:center;line-height:1.2}
+#snl-tournament .tn-tv-match span:last-child{text-align:right}
+#snl-tournament .tn-tv-match strong{font-size:.95em;text-align:center}
+#snl-tournament .tn-tv-current{background:#304c60}
+#snl-tournament .tn-tv-next{background:#183953}
+#snl-tournament .tn-tv-current th[scope=row],#snl-tournament .tn-tv-next th[scope=row]{color:#f5ce43;border-left:3px solid #f5ce43}
+#snl-tournament .tn-tv-done{background:#0b2138}
+#snl-tournament .tn-tv-note,#snl-tournament .tn-tv-footer{font-size:.76em;margin:10px 0 0}
+#snl-tournament .tn-tv-side .tn-grid,#snl-tournament .tn-tv-side .tn-brackets,#snl-tournament .tn-tv-side .tn-prizes{grid-template-columns:minmax(0,1fr)}
+#snl-tournament .tn-tv-side .tn-games{margin-bottom:14px}
+#snl-tournament .tn-tv-side .tn-bracket-card{--tn-rail:24px}
+#snl-tournament .tn-tv-side .tn-bracket-team{min-height:32px;padding:5px;font-size:.8em}
+#snl-tournament .tn-tv-side .tn-bracket-meta{font-size:.65em;padding:4px 5px}
+#snl-tournament .tn-tv-side .tn-bracket-slot{padding:4px 0}
+@media(min-width:1050px){body.tn-display #snl-tournament .tn-tv-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}body.tn-display #snl-tournament .tn-tv-side .tn-brackets{grid-template-columns:minmax(0,1fr)}body.tn-display #snl-tournament .tn-tv-side .tn-card{padding:10px}body.tn-display #snl-tournament .tn-tv-side table{font-size:.76em}body.tn-display #snl-tournament .tn-tv-side table th,body.tn-display #snl-tournament .tn-tv-side table td{padding:5px 4px}}
+@media(max-width:540px){#snl-tournament .tn-tv-schedule th,#snl-tournament .tn-tv-schedule td{padding:6px 4px;font-size:.81em}#snl-tournament .tn-tv-match{grid-template-columns:minmax(0,1fr);gap:1px}#snl-tournament .tn-tv-match span:last-child{text-align:left}#snl-tournament .tn-tv-match strong{text-align:left}#snl-tournament .tn-tv-schedule th:first-child{width:28%}}
