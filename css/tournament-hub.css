@@ -252,3 +252,21 @@ body.tn-display #snl-tournament .tn-matchup.is-final .tn-matchup-art{width:48%}
 
 /* Crisp, flat matchup colours; legible corner labels without a fade overlay. */
 #snl-tournament .tn-matchup-half .tn-matchup-name{background:transparent;text-shadow:0 1px 2px #000,0 0 4px #000;-webkit-text-stroke:.4px #071d33;paint-order:stroke fill}
+
+
+/* Broadcast-style venue ticker: two-line headlines with prominent scores. */
+body.tn-display #snl-tournament{--tn-ticker-height:clamp(76px,9vh,112px);padding-bottom:calc(var(--tn-ticker-height) + 16px + env(safe-area-inset-bottom,0px))}
+#snl-tournament .tn-ticker{min-height:calc(var(--tn-ticker-height,76px) + env(safe-area-inset-bottom,0px));background:#081d32;border-top:3px solid #f5ce43;font-size:clamp(15px,1.25vw,26px);box-shadow:0 -4px 14px #0006}
+#snl-tournament .tn-ticker-brand{flex-direction:column;gap:2px;min-width:clamp(78px,8vw,150px);padding:8px 18px;line-height:1;letter-spacing:.07em;border-right:4px solid #d1a925}
+#snl-tournament .tn-ticker-brand strong{font-size:1.65em;font-weight:950;letter-spacing:.03em}
+#snl-tournament .tn-ticker-brand small{font-size:.68em;font-weight:900}
+#snl-tournament .tn-ticker-viewport{align-items:stretch}
+#snl-tournament .tn-ticker-track,#snl-tournament .tn-ticker-group{align-items:stretch}
+#snl-tournament .tn-ticker-item{flex-direction:column;align-items:flex-start;justify-content:center;gap:.3em;padding:7px clamp(17px,1.7vw,34px);border-right:2px solid #456079;background:#102b45}
+#snl-tournament .tn-ticker-item:nth-child(even){background:#0c243b}
+#snl-tournament .tn-ticker-item>b.tn-ticker-label{font-size:.67em;line-height:1.1;letter-spacing:.07em;font-weight:800}
+#snl-tournament .tn-ticker-body{display:flex;align-items:center;gap:.55em;font-weight:750;line-height:1.1;white-space:nowrap}
+#snl-tournament .tn-ticker-item .tn-team-logo{width:1.8em;height:1.8em;flex-basis:1.8em}
+#snl-tournament .tn-ticker-item .tn-score{display:inline-flex;align-items:center;justify-content:center;background:#06192b;color:#fff;padding:.22em .45em;border-radius:3px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+#snl-tournament .tn-ticker-item.is-final .tn-score{background:#f5ce43;color:#071d33}
+@media(max-width:540px){#snl-tournament .tn-ticker-brand{min-width:62px;padding:6px 9px}#snl-tournament .tn-ticker-item{padding:6px 13px}#snl-tournament .tn-ticker-body{gap:.4em}#snl-tournament .tn-ticker-item .tn-team-logo{width:1.6em;height:1.6em;flex-basis:1.6em}}
