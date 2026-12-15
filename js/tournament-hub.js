@@ -63,7 +63,38 @@ function displayPage(m){
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized scorekeepers only</h3><form class="tn-form" id="tn-login"><label>Username<input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
 return header(m)+'<div class="tn-nav"><button data-logout>Sign out</button><a href="'+path+'">Public tournament</a></div>'+m.pending.map(d=>'<div class="tn-card tn-section"><h3>Official draw required</h3><form class="tn-form" data-draw="'+esc(d.key)+'"><p>Enter the official draw order, highest first. Do not select the same team twice.</p>'+d.ids.map((_,i)=>'<label>Position '+(i+1)+'<select name="rank'+i+'">'+d.ids.map(id=>'<option value="'+id+'">'+name(m,id)+'</option>').join('')+'</select></label>').join('')+'<button>Save draw</button></form></div>').join('')+'<div class="tn-grid tn-section">'+m.games.map(g=>'<div class="tn-card">'+game(m,g)+(Number.isInteger(g.a)&&Number.isInteger(g.b)?'<form class="tn-form" data-game="'+g.id+'"><label>'+side(m,g,0)+'<input type="number" name="sa" min="0" max="999" required value="'+(g.final?g.sa:'')+'"></label><label>'+side(m,g,1)+'<input type="number" name="sb" min="0" max="999" required value="'+(g.final?g.sb:'')+'"></label>'+(g.homeFixed?'':'<label>Home team (coin toss)<select name="home" required><option value="">Select home team</option>'+[g.a,g.b].map(id=>'<option value="'+id+'" '+(g.home===id?'selected':'')+'>'+name(m,id)+'</option>').join('')+'</select></label>')+'<button class="tn-primary">Save final score</button>'+(g.final?'<button type="button" data-clear="'+g.id+'">Clear result</button>':'')+'</form>':'<p>Awaiting qualifying results.</p>')+'</div>').join('')+'</div>'}
-function render(){if(!root)return;const m=E.model(data);root.innerHTML=mode==='scoreboard'?displayPage(m):mode==='admin'?adminPage(m):publicPage(m)}
+function tickerMarkup(m){
+ const t=displayTiming(m),items=[];
+ const add=(tag,body)=>items.push('<span class="tn-ticker-item"><b>'+esc(tag)+'</b>'+body+'</span>');
+ const match=g=>sideMark(m,g,0)+' <strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong> '+sideMark(m,g,1);
+ const diamond=g=>g.diamond===1?'Near':'Far';
+ if(m.finals===18){['Championship winner','Championship runner-up','Consolation winner'].forEach((tag,i)=>add(tag,teamMark(m,m.prizes[i])));}
+ else{
+  t.current.forEach(g=>add('Current matchup · '+diamond(g)+' · '+displayStarts[g.slot],match(g)));
+  t.next.forEach(g=>add('On deck · '+diamond(g)+' · '+displayStarts[g.slot],match(g)));
+ }
+ m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,4).forEach(g=>add('Final · '+label(g),match(g)));
+ if(m.games.some(g=>g.final&&g.stage==='RR')){
+  Object.entries(m.tables).forEach(([p,rows])=>{rows.forEach(r=>add('Pod '+(p==='A'?'1':'2')+(m.seeded?' · #'+r.rank:' · provisional'),teamMark(m,r.id)+' <strong>'+r.w+'–'+r.l+'–'+r.t+'</strong> · '+r.pts+' pts'));});
+ }
+ if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)).forEach(g=>add(label(g)+' · '+displayStarts[g.slot],match(g)));
+ if(!m.finals)add('Tournament','December 27 · 18 games · 2 diamonds · 4 guaranteed');
+ if(m.pending.length)add('Standings','Awaiting official tiebreaker draw');
+ const group=items.join('');
+ return '<div class="tn-ticker-track"><div class="tn-ticker-group">'+group+'</div><div class="tn-ticker-group" aria-hidden="true">'+group+'</div></div>';
+}
+function updateTicker(m){
+ const ticker=root.querySelector('.tn-ticker-viewport'),markup=tickerMarkup(m);
+ if(ticker.innerHTML===markup||ticker.dataset.content===markup)return;
+ ticker.dataset.content=markup;ticker.innerHTML=markup;
+ const track=ticker.firstElementChild,group=track.firstElementChild;
+ const distance=group.scrollWidth;track.style.setProperty('--tn-ticker-duration',Math.max(20,distance/75)+'s');
+}
+function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
+ if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand">SNL LIVE</span><div class="tn-ticker-viewport"></div></div>';
+ root.querySelector('.tn-tv-content').innerHTML=displayPage(m);updateTicker(m);
+ }else root.innerHTML=mode==='admin'?adminPage(m):publicPage(m);
+}
 const baseHeaders=()=>({'apikey':config.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})});
 async function api(endpoint,options={}){const res=await fetch(config.url.replace(/\/$/,'')+endpoint,{...options,headers:{...baseHeaders(),...options.headers},cache:'no-store'});if(!res.ok)throw Error('Request failed ('+res.status+')');return res.json()}
 async function load(){if(!config||refreshing)return;refreshing=true;try{const rows=await api('/rest/v1/snl_tournament_state?event_id=eq.'+eventId+'&select=state,revision,updated_at');if(rows.length!==1)throw Error('Tournament not initialized');data=rows[0].state||{};revision=rows[0].revision;status='Connected · latest confirmed results';}catch(e){status='Score service unavailable • showing last loaded information';}finally{refreshing=false;if(mode!=='admin')render()}}
