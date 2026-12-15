@@ -63,8 +63,8 @@ function tvMatchup(m,g,kind){
 }
 function displayPage(m){
  const timing=displayTiming(m),last=m.games.filter(g=>g.final).slice(-2);
- const current='<h3>Current matchups</h3><div class="tn-games tn-games-current">'+(timing.current.length?timing.current.map(g=>tvMatchup(m,g,'current')).join(''):'<p>All games completed.</p>')+'</div>';
- const upcoming='<h3>Next scheduled games · On deck</h3><div class="tn-games tn-games-secondary">'+(timing.next.length?timing.next.map(g=>tvMatchup(m,g,'next')).join(''):'<p>No following games scheduled.</p>')+'</div>';
+ const current='<h3>Current Matchups</h3><div class="tn-games tn-games-current">'+(timing.current.length?timing.current.map(g=>tvMatchup(m,g,'current')).join(''):'<p>All games completed.</p>')+'</div>';
+ const upcoming='<h3>Next Scheduled Games · On Deck</h3><div class="tn-games tn-games-secondary">'+(timing.next.length?timing.next.map(g=>tvMatchup(m,g,'next')).join(''):'<p>No following games scheduled.</p>')+'</div>';
  const recent=last.length?'<h3>Latest results</h3><div class="tn-games tn-games-secondary">'+last.map(g=>tvMatchup(m,g,'final')).join('')+'</div>':'';
  const info='<div class="tn-tv-info">'+current+upcoming+recent+'</div>';
  // Always rotate standings and bracket previews, even with zero submitted scores.
