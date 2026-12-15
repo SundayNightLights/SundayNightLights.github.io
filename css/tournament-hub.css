@@ -152,3 +152,34 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 #snl-tournament .tn-ticker:hover .tn-ticker-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#snl-tournament .tn-ticker-viewport{overflow-x:auto}#snl-tournament .tn-ticker-track{animation:none}#snl-tournament .tn-ticker-group[aria-hidden=true]{display:none}}
 @media(max-width:540px){#snl-tournament .tn-ticker-brand{padding:8px 10px}#snl-tournament .tn-ticker-item{padding:8px 14px}}
+
+/* Scoreboard Games panel: diagonal split matchup cards with real team artwork. */
+#snl-tournament .tn-matchup{overflow:hidden;isolation:isolate;border:1px solid #66829c;border-radius:12px;background:#06182b;min-width:0}
+#snl-tournament .tn-matchup.is-current{border-color:#f5ce43}
+#snl-tournament .tn-matchup-meta,#snl-tournament .tn-matchup-footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 9px;font-size:.66em;line-height:1.25;background:#091e34;color:#e2edf6}
+#snl-tournament .tn-matchup-meta b{font-size:.9em;color:#b6c9db;letter-spacing:.03em}
+#snl-tournament .tn-matchup.is-current .tn-matchup-meta b{color:#f5ce43}
+#snl-tournament .tn-matchup.is-final .tn-matchup-meta b{color:#f5ce43}
+#snl-tournament .tn-matchup-field{height:clamp(74px,6.7vw,118px);position:relative;isolation:isolate;overflow:hidden;background:#0c2540}
+#snl-tournament .tn-matchup-half{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#385775,#17334d)}
+#snl-tournament .tn-matchup-half.side-0{clip-path:polygon(0 0,58% 0,42% 100%,0 100%)}
+#snl-tournament .tn-matchup-half.side-1{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);background:linear-gradient(135deg,#183148,#091a2c)}
+#snl-tournament .tn-matchup-half.buffaloes{background:linear-gradient(135deg,#2458a0,#123566)}
+#snl-tournament .tn-matchup-half.maul{background:linear-gradient(135deg,#414d5b,#15191e)}
+#snl-tournament .tn-matchup-art{position:absolute;top:42%;width:35%;height:95%;object-fit:contain;transform:translate(-50%,-50%) rotate(3deg);filter:drop-shadow(0 2px 3px #0008)}
+#snl-tournament .tn-matchup-half.side-0 .tn-matchup-art{left:24%}
+#snl-tournament .tn-matchup-half.side-1 .tn-matchup-art{left:76%}
+#snl-tournament .tn-matchup-name{position:absolute;bottom:0;width:42%;padding:4px 5px 5px;text-align:center;font-size:.76em;line-height:1.12;font-weight:800;overflow-wrap:anywhere;color:white;text-shadow:0 1px 3px #000,0 1px 3px #000;background:linear-gradient(transparent,#06182bdb)}
+#snl-tournament .tn-matchup-half.side-0 .tn-matchup-name{left:2%}
+#snl-tournament .tn-matchup-half.side-1 .tn-matchup-name{right:2%}
+#snl-tournament .tn-matchup-slash{position:absolute;inset:0;clip-path:polygon(57.7% 0,58.3% 0,42.3% 100%,41.7% 100%);background:#c4d5e2;opacity:.8}
+#snl-tournament .tn-matchup-center{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#06182b;border:1px solid #66829c;border-radius:50%;width:2em;height:2em;font-size:.67em;font-weight:900;color:#fff}
+#snl-tournament .tn-matchup-score{position:absolute;top:46%;transform:translateY(-50%);font-size:1.42em;color:white;text-shadow:0 2px 4px #000;background:#071d33e6;border-radius:4px;padding:1px 5px;line-height:1.12}
+#snl-tournament .side-0 .tn-matchup-score{left:35%}
+#snl-tournament .side-1 .tn-matchup-score{right:35%}
+#snl-tournament .tn-matchup.is-final .side-0 .tn-matchup-art{left:17%;width:26%}
+#snl-tournament .tn-matchup.is-final .side-1 .tn-matchup-art{left:83%;width:26%}
+#snl-tournament .tn-tv-info h3{margin:9px 0 6px}
+#snl-tournament .tn-tv-info .tn-games{gap:7px;margin-bottom:10px}
+@media(min-width:1050px){#snl-tournament .tn-tv-info .tn-games{grid-template-columns:repeat(2,minmax(0,1fr))}#snl-tournament .tn-matchup-meta,#snl-tournament .tn-matchup-footer{flex-wrap:wrap;padding:4px 6px}#snl-tournament .tn-matchup-field{height:clamp(74px,6vw,110px)}}
+@media(max-width:540px){#snl-tournament .tn-matchup-field{height:96px}}
