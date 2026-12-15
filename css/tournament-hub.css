@@ -190,7 +190,7 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 /* Club backgrounds are independent of fixture side and home designation. */
 #snl-tournament .tn-matchup-half{--tn-club:#385775}
 #snl-tournament .tn-matchup-half.buffaloes{--tn-club:#081431}
-#snl-tournament .tn-matchup-half.maul{--tn-club:#c9070c}
+#snl-tournament .tn-matchup-half.maul{--tn-club:#090909}
 #snl-tournament .tn-matchup-half.dinger-bringers{--tn-club:#302452}
 #snl-tournament .tn-matchup-half.team-fun{--tn-club:#0756bd}
 #snl-tournament .tn-matchup-half.cold-blooded{--tn-club:#991b1b}
