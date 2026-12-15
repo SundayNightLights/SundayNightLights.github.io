@@ -46,16 +46,19 @@ function displaySchedule(m,timing){
 }
 // Venue-only matchup cards, inspired by the approved diagonal SNL league cards.
 function tvMatchup(m,g,kind){
- const sideCard=(id,i)=>{
+ const homeKnown=Number.isInteger(g.home)&&[g.a,g.b].includes(g.home);
+ const left=homeKnown&&g.home===g.a?1:0,right=1-left;
+ const sideCard=(sourceIndex,i)=>{
+  const id=sourceIndex===0?g.a:g.b;
   const n=Number.isInteger(id)?String(m.names[id]||''):'';
   const key=n.trim().toLowerCase(),logo=Object.hasOwn(teamLogos,key)?teamLogos[key]:null;
-  const club=key==='buffaloes'?' buffaloes':key==='pacific maul'?' maul':'';
-  const text=side(m,g,i);
-  return '<div class="tn-matchup-half side-'+i+club+'">'+(logo?'<img class="tn-matchup-art" src="'+esc(logo)+'" alt="" decoding="async" onerror="this.hidden=true">':'')+'<div class="tn-matchup-name">'+text+'</div>'+(g.final?'<strong class="tn-matchup-score">'+(i===0?g.sa:g.sb)+'</strong>':'')+'</div>';
+  const club=key==='pacific maul'?' maul':logo?' '+key.replace(/[^a-z0-9]+/g,'-'):'';
+  const text=side(m,g,sourceIndex);
+  return '<div class="tn-matchup-half side-'+i+club+'">'+(logo?'<img class="tn-matchup-art" src="'+esc(logo)+'" alt="" decoding="async" onerror="this.hidden=true">':'')+'<div class="tn-matchup-name">'+text+'</div>'+(g.final?'<strong class="tn-matchup-score">'+(sourceIndex===0?g.sa:g.sb)+'</strong>':'')+'</div>';
  };
  const diamond=g.diamond===1?'Diamond 1 • Near':'Diamond 2 • Far';
  const badge=g.final?'FINAL':kind==='current'?'CURRENT MATCHUP':'ON DECK';
- return '<article class="tn-matchup '+(g.final?'is-final':kind==='current'?'is-current':'is-next')+'" aria-label="'+side(m,g,0)+' versus '+side(m,g,1)+' · '+esc(diamond)+'"><div class="tn-matchup-meta"><span>'+esc(diamond)+'</span><b>'+badge+'</b></div><div class="tn-matchup-field">'+sideCard(g.a,0)+sideCard(g.b,1)+'<span class="tn-matchup-slash" aria-hidden="true"></span><span class="tn-matchup-center">'+(g.final?'–':'VS')+'</span></div><div class="tn-matchup-footer"><strong>'+esc(g.time)+'</strong><span>'+esc(label(g))+'</span></div></article>';
+ return '<article class="tn-matchup '+(g.final?'is-final':kind==='current'?'is-current':'is-next')+'" aria-label="'+side(m,g,0)+' versus '+side(m,g,1)+' · '+esc(diamond)+'"><div class="tn-matchup-meta"><span>'+esc(diamond)+'</span><b>'+badge+'</b></div><div class="tn-matchup-field">'+sideCard(left,0)+sideCard(right,1)+'<span class="tn-matchup-slash" aria-hidden="true"></span><span class="tn-matchup-center">'+(g.final?'–':'VS')+'</span></div><div class="tn-matchup-footer"><strong>'+esc(g.time)+'</strong><span>'+esc(label(g))+(homeKnown?'':' · Home TBD')+'</span></div></article>';
 }
 function displayPage(m){
  const timing=displayTiming(m),last=m.games.filter(g=>g.final).slice(-2);
