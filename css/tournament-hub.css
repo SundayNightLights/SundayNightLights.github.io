@@ -222,3 +222,25 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
  #snl-tournament .tn-tv-info .tn-games-secondary .tn-matchup-field{height:clamp(55px,7.5vh,70px)}
  #snl-tournament .tn-games-current .tn-matchup-meta,#snl-tournament .tn-games-current .tn-matchup-footer{padding:3px 8px}
 }
+
+/* Full-bleed venue display: no website gutters or unused card-side columns. */
+body.tn-display #app{width:100%;max-width:none;min-width:0;margin:0;padding:0}
+body.tn-display #app>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.tn-display #snl-tournament{width:100%;max-width:none;margin:0;padding-inline:clamp(5px,.55vw,12px)}
+body.tn-display #snl-tournament .tn-tv-content{width:100%}
+body.tn-display #snl-tournament .tn-tv-layout{width:100%;max-width:none;justify-items:stretch;gap:clamp(6px,.65vw,12px)}
+body.tn-display #snl-tournament .tn-tv-side,body.tn-display #snl-tournament .tn-tv-schedule{width:100%;max-width:none;margin-inline:0}
+body.tn-display #snl-tournament .tn-tv-info,body.tn-display #snl-tournament .tn-tv-info .tn-games,body.tn-display #snl-tournament .tn-matchup{width:100%;max-width:none;margin-inline:0}
+body.tn-display #snl-tournament .tn-matchup-half .tn-matchup-art{width:53%;height:auto;max-width:none;max-height:none;top:47%;object-fit:contain}
+body.tn-display #snl-tournament .tn-matchup-half.side-0 .tn-matchup-art{left:24%}
+body.tn-display #snl-tournament .tn-matchup-half.side-1 .tn-matchup-art{left:76%}
+body.tn-display #snl-tournament .tn-matchup.is-final .tn-matchup-art{width:48%}
+@media(min-width:1050px){
+ body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-field{height:clamp(92px,14vh,178px)}
+ body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half .tn-matchup-art{width:55%}
+ body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half.buffaloes .tn-matchup-art{width:61%}
+ body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half.maul .tn-matchup-art{width:59%}
+}
+@media(min-width:1050px) and (max-height:800px){
+ body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-field{height:clamp(68px,10.8vh,94px)}
+}
