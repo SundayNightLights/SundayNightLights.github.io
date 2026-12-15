@@ -83,7 +83,7 @@ return header(m)+'<div class="tn-nav"><button data-logout>Sign out</button><a hr
 function tickerMarkup(m){
  const t=displayTiming(m),items=[];
  const add=(tag,body)=>items.push('<span class="tn-ticker-item"><b class="tn-ticker-label">'+esc(tag)+'</b><span class="tn-ticker-body">'+body+'</span></span>');
- const diamond=g=>g.diamond===1?'Near':'Far';
+ const diamond=g=>g.diamond===1?'Diamond 1 • Near':'Diamond 2 • Far';
  const match=(g,kind)=>{
   const final=g.final, decided=final&&g.sa!==g.sb;
   const row=i=>'<span class="tn-ticker-team'+(decided&&(i===0?g.sa>g.sb:g.sb>g.sa)?' is-winner':'')+'">'+sideMark(m,g,i)+'<strong class="tn-ticker-score">'+(final?(i===0?g.sa:g.sb):'–')+'</strong></span>';
