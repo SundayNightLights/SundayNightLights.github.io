@@ -99,3 +99,12 @@ body.tn-display .tn-card{padding:clamp(12px,1.2vw,22px)}
 @media(max-width:540px){#snl-tournament .tn-tv-schedule th,#snl-tournament .tn-tv-schedule td{padding:6px 4px;font-size:.81em}#snl-tournament .tn-tv-match{grid-template-columns:minmax(0,1fr);gap:1px}#snl-tournament .tn-tv-match span:last-child{text-align:left}#snl-tournament .tn-tv-match strong{text-align:left}#snl-tournament .tn-tv-schedule th:first-child{width:28%}}
 
 #snl-tournament .tn-nav button[aria-pressed="true"]{background:#f5ce43;border-color:#f5ce43;color:#071d33}#snl-tournament .tn-rotation-indicator{align-self:center;font-size:.8em;color:#c1cedb;padding:4px 2px}
+
+/* Phones: place the changing panel directly beneath its controls, not offscreen below the schedule. */
+body.tn-display #snl-tournament .tn-tv-layout{grid-template-areas:"updates" "schedule"}
+body.tn-display #snl-tournament .tn-tv-side{grid-area:updates}
+body.tn-display #snl-tournament .tn-tv-schedule{grid-area:schedule}
+body.tn-display #snl-tournament:fullscreen{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;background:#071d33}
+body.tn-display #snl-tournament .tn-rotation-indicator{flex-basis:100%;font-weight:700;color:#f5ce43}
+@media(min-width:1050px){body.tn-display #snl-tournament .tn-tv-layout{grid-template-areas:"schedule updates"}}
+@media(max-width:1049px){body.tn-display #snl-tournament .tn-nav{position:sticky;top:0;z-index:5;background:#071d33;padding:7px 0;margin:8px 0;gap:5px}body.tn-display #snl-tournament .tn-nav button,body.tn-display #snl-tournament .tn-nav a{padding:7px 9px;font-size:.85em}body.tn-display #snl-tournament .tn-rotation-indicator{font-size:.85em}body.tn-display #snl-tournament .tn-tv-side{border:1px solid #35516a;border-radius:8px;padding:10px}body.tn-display #snl-tournament .tn-tv-side>.tn-muted:first-child{margin:0 0 8px;color:#f5ce43;font-weight:700}body.tn-display #snl-tournament .tn-tv-side .tn-game{padding:7px}}
