@@ -81,7 +81,7 @@ if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized score
 return header(m)+'<div class="tn-nav"><button data-logout>Sign out</button><a href="'+path+'">Public tournament</a></div>'+m.pending.map(d=>'<div class="tn-card tn-section"><h3>Official draw required</h3><form class="tn-form" data-draw="'+esc(d.key)+'"><p>Enter the official draw order, highest first. Do not select the same team twice.</p>'+d.ids.map((_,i)=>'<label>Position '+(i+1)+'<select name="rank'+i+'">'+d.ids.map(id=>'<option value="'+id+'">'+name(m,id)+'</option>').join('')+'</select></label>').join('')+'<button>Save draw</button></form></div>').join('')+'<div class="tn-grid tn-section">'+m.games.map(g=>'<div class="tn-card">'+game(m,g)+(Number.isInteger(g.a)&&Number.isInteger(g.b)?'<form class="tn-form" data-game="'+g.id+'"><label>'+side(m,g,0)+'<input type="number" name="sa" min="0" max="999" required value="'+(g.final?g.sa:'')+'"></label><label>'+side(m,g,1)+'<input type="number" name="sb" min="0" max="999" required value="'+(g.final?g.sb:'')+'"></label>'+(g.homeFixed?'':'<label>Home team (coin toss)<select name="home" required><option value="">Select home team</option>'+[g.a,g.b].map(id=>'<option value="'+id+'" '+(g.home===id?'selected':'')+'>'+name(m,id)+'</option>').join('')+'</select></label>')+'<button class="tn-primary">Save final score</button>'+(g.final?'<button type="button" data-clear="'+g.id+'">Clear result</button>':'')+'</form>':'<p>Awaiting qualifying results.</p>')+'</div>').join('')+'</div>'}
 function tickerMarkup(m){
  const t=displayTiming(m),items=[];
- const add=(tag,body)=>items.push('<span class="tn-ticker-item"><b>'+esc(tag)+'</b>'+body+'</span>');
+ const add=(tag,body)=>items.push('<span class="tn-ticker-item'+(tag.startsWith('Final ·')?' is-final':'')+'"><b class="tn-ticker-label">'+esc(tag)+'</b><span class="tn-ticker-body">'+body+'</span></span>');
  const match=g=>sideMark(m,g,0)+' <strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong> '+sideMark(m,g,1);
  const diamond=g=>g.diamond===1?'Near':'Far';
  if(m.finals===18){['Championship winner','Championship runner-up','Consolation winner'].forEach((tag,i)=>add(tag,teamMark(m,m.prizes[i])));}
@@ -106,7 +106,7 @@ function updateTicker(m){
  const distance=group.scrollWidth;track.style.setProperty('--tn-ticker-duration',Math.max(20,distance/75)+'s');
 }
 function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
- if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand">SNL UPDATES</span><div class="tn-ticker-viewport"></div></div>';
+ if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand"><strong>SNL</strong><small>UPDATES</small></span><div class="tn-ticker-viewport"></div></div>';
  root.querySelector('.tn-tv-content').innerHTML=displayPage(m);updateTicker(m);
  }else root.innerHTML=mode==='admin'?adminPage(m):publicPage(m);
 }
