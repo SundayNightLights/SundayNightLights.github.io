@@ -1,10 +1,11 @@
 /* SNL tournament engine; independent of league data. */
 window.SNLTournamentEngine=(function tournamentEngine(){
  const pods={A:[1,3,6,8],B:[2,4,5,7]}, pairs=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+ const teamLabel=id=>"Team "+({1:"A",3:"B",6:"C",8:"D",2:"E",4:"F",5:"G",7:"H"}[id]||"?");
  const times=["6:30–7:15 PM","7:20–8:05 PM","8:10–8:55 PM","9:00–9:45 PM","9:50–10:35 PM","10:40–11:25 PM","11:30 PM–12:25 AM","12:30–1:25 AM","1:30–2:25 AM"];
  const valid=(x)=>Number.isSafeInteger(x)&&x>=0&&x<=999;
  function model(data={}){
-  const names=Object.fromEntries(Object.values(pods).flat().map(n=>[n,typeof data.names?.[n]==="string"&&data.names[n].trim()?data.names[n].trim():`Seed ${n}`]));
+  const names=Object.fromEntries(Object.values(pods).flat().map(n=>[n,typeof data.names?.[n]==="string"&&data.names[n].trim()?data.names[n].trim():teamLabel(n)]));
   const score=data.scores||{}, draws=data.draws||{};
   const games=[];
   const add=(id,slot,diamond,stage,a,b,home=null)=>{
@@ -41,5 +42,5 @@ window.SNLTournamentEngine=(function tournamentEngine(){
   const prizes=[cf.winner,cf.winner===null?null:cf.winner===cf.a?cf.b:cf.a,kf.winner];
   return {names,games,tables,pending,rrComplete,seeded,prizes,stage:cf.final&&kf.final?"Tournament complete":seeded?"Playoffs":rrComplete?"Standings awaiting draw":"Round robin",finals:games.filter(g=>g.final).length};
  }
- return {pods,pairs,times,model,valid};
+ return {pods,pairs,times,model,valid,teamLabel};
 })();
