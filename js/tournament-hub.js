@@ -17,7 +17,7 @@ function bracketMatch(m,g,round){
  const row=i=>{const id=i===0?g.a:g.b,won=g.final&&g.winner!==null&&g.winner===id,lost=g.final&&!won;
  const fallback=placeholders[g.id]?.[i];
  return '<div class="tn-bracket-team'+(won?' is-winner':lost?' is-eliminated':'')+'"><span class="tn-bracket-team-name">'+teamMark(m,id,fallback)+(won?'<span class="tn-bracket-winmark" aria-label="Winner"> ✓</span>':'')+'</span><strong class="tn-bracket-score">'+(g.final?(i===0?g.sa:g.sb):'–')+'</strong></div>';};
- const time=displayStarts[g.slot];
+ const time=displayTimes[g.slot];
  return '<div class="tn-bracket-match'+(g.final?' is-final':'')+'"><div class="tn-bracket-meta"><span>'+esc(round)+'</span><span>'+(g.final?'FINAL':time+' · '+(g.diamond===1?'Near':'Far'))+'</span></div>'+row(0)+row(1)+'</div>';
 }
 function brackets(m){
@@ -32,13 +32,13 @@ const rules='<div class="tn-scroll"><table><thead><tr><th>Rule</th><th>Round rob
 function header(m){const title='<h2>TOURNAMENT CENTRAL</h2>';if(mode==='admin')return '<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>'+title+'<p>December 27, 2026 · Markham Sports Dome · 6:30 PM–2:15 AM</p><div class="tn-status" role="status">'+esc(status)+' · '+m.finals+' / 18 results</div>';const event=mode==='scoreboard'?'<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>':'';const warning=status.startsWith('Score service unavailable')?'<p class="tn-muted" role="status">Results temporarily unavailable · showing last loaded information</p>':'';return event+title+warning}
 function publicPage(m){return header(m)+'<div class="tn-kpis">'+[['8','Teams'],['18','Games'],['4','Guaranteed'],['2','Diamonds']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><nav class="tn-nav" aria-label="Tournament navigation"><a href="#tn-schedule">Schedule</a><a href="#tn-standings">Standings</a><a href="#tn-playoffs">Playoffs</a><a href="#tn-rules">Rules</a><a class="tn-primary" href="'+path+'?view=scoreboard">Full-screen scoreboard</a></nav><section class="tn-section"><h3>'+esc(m.stage)+'</h3>'+prizes(m)+'</section><section class="tn-section" id="tn-schedule"><h3>Schedule &amp; results</h3>'+schedule(m)+'</section><section class="tn-section" id="tn-standings"><h3>Pod standings</h3>'+tables(m)+'</section><section class="tn-section" id="tn-playoffs"><h3>Playoff brackets</h3>'+brackets(m)+'</section><section class="tn-section" id="tn-rules"><h3>Tournament rules</h3>'+rules+'</section><p class="tn-section tn-muted"><a href="'+path+'?view=admin">Scorekeeper sign-in</a></p>'}
 // Each diamond advances only when a confirmed final score is saved.
-const displayStarts=['6:30 PM','7:20 PM','8:10 PM','9:00 PM','9:50 PM','10:40 PM','11:35 PM','12:30 AM','1:25 AM'];
+const displayTimes=E.times;
 function displayTiming(m){
  const queues=[1,2].map(d=>m.games.filter(g=>g.diamond===d&&!g.final).sort((a,b)=>a.slot-b.slot));
  return {current:queues.map(q=>q[0]).filter(Boolean),next:queues.map(q=>q[1]).filter(Boolean)};
 }
 function displaySchedule(m,timing){
- return '<div class="tn-card tn-tv-schedule"><h3>Full tournament schedule</h3><table><thead><tr><th scope="col">Start (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayStarts.map((time,i)=>{
+ return '<div class="tn-card tn-tv-schedule"><h3>Full tournament schedule</h3><table><thead><tr><th scope="col">Game time (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayTimes.map((time,i)=>{
  const slotGames=m.games.filter(g=>g.slot===i).sort((a,b)=>a.diamond-b.diamond),done=slotGames.every(g=>g.final);
  const tag=i<6?'Round robin':i===6?'Championship semis':i===7?'Consolation semis':'Finals';
  return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>'<td class="'+(timing.current.some(x=>x.id===g.id)?'tn-tv-current':timing.next.some(x=>x.id===g.id)?'tn-tv-next':'')+'"><div class="tn-tv-match"><span>'+sideMark(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+sideMark(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':timing.current.some(x=>x.id===g.id)?'<small>Current matchup</small>':timing.next.some(x=>x.id===g.id)?'<small>On deck</small>':'')+'</td>').join('')+'</tr>';
@@ -74,7 +74,7 @@ function displayPage(m){
  ];
  const panelIndex=screen%panels.length;
  const panel=panels[panelIndex].html;
- return '<div class="tn-tv-header"><div>'+header(m)+'</div><a class="tn-tv-qr" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for public Tournament Central" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Schedule · standings · brackets on your phone</small></span></a></div><div class="tn-nav"><button data-fullscreen>Full screen</button><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout"><aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside>'+displaySchedule(m,timing)+'</div><p class="tn-tv-footer"><strong>SundayNightLights.github.io/tournaments.html</strong></p>';
+ return '<div class="tn-tv-header"><div>'+header(m)+'</div><a class="tn-tv-qr" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for public Tournament Central" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Schedule · standings · brackets on your phone</small></span></a></div><div class="tn-nav"><button data-fullscreen>Full screen</button><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout"><aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside>'+displaySchedule(m,timing)+'</div>';
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized scorekeepers only</h3><form class="tn-form" id="tn-login"><label>Username<input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
@@ -86,14 +86,14 @@ function tickerMarkup(m){
  const diamond=g=>g.diamond===1?'Near':'Far';
  if(m.finals===18){['Championship winner','Championship runner-up','Consolation winner'].forEach((tag,i)=>add(tag,teamMark(m,m.prizes[i])));}
  else{
-  t.current.forEach(g=>add('Current matchup · '+diamond(g)+' · '+displayStarts[g.slot],match(g)));
-  t.next.forEach(g=>add('On deck · '+diamond(g)+' · '+displayStarts[g.slot],match(g)));
+  t.current.forEach(g=>add('Current matchup · '+diamond(g)+' · '+displayTimes[g.slot],match(g)));
+  t.next.forEach(g=>add('On deck · '+diamond(g)+' · '+displayTimes[g.slot],match(g)));
  }
  m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,4).forEach(g=>add('Final · '+label(g),match(g)));
  if(m.games.some(g=>g.final&&g.stage==='RR')){
   Object.entries(m.tables).forEach(([p,rows])=>{rows.forEach(r=>add('Pod '+(p==='A'?'1':'2')+(m.seeded?' · #'+r.rank:' · provisional'),teamMark(m,r.id)+' <strong>'+r.w+'–'+r.l+'–'+r.t+'</strong> · '+r.pts+' pts'));});
  }
- if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)).forEach(g=>add(label(g)+' · '+displayStarts[g.slot],match(g)));
+ if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)).forEach(g=>add(label(g)+' · '+displayTimes[g.slot],match(g)));
  if(!m.finals)add('Tournament','December 27 · 18 games · 2 diamonds · 4 guaranteed');
  if(m.pending.length)add('Standings','Awaiting official tiebreaker draw');
  const group=items.join('');
