@@ -110,3 +110,17 @@ body.tn-display #snl-tournament .tn-rotation-indicator{flex-basis:100%;font-weig
 @media(max-width:1049px){body.tn-display #snl-tournament .tn-nav{position:sticky;top:0;z-index:5;background:#071d33;padding:7px 0;margin:8px 0;gap:5px}body.tn-display #snl-tournament .tn-nav button,body.tn-display #snl-tournament .tn-nav a{padding:7px 9px;font-size:.85em}body.tn-display #snl-tournament .tn-rotation-indicator{font-size:.85em}body.tn-display #snl-tournament .tn-tv-side{border:1px solid #35516a;border-radius:8px;padding:10px}body.tn-display #snl-tournament .tn-tv-side>.tn-muted:first-child{margin:0 0 8px;color:#f5ce43;font-weight:700}body.tn-display #snl-tournament .tn-tv-side .tn-game{padding:7px}}
 
 #snl-tournament .tn-tv-schedule td.tn-tv-current{background:#304c60;box-shadow:inset 3px 0 #f5ce43}#snl-tournament .tn-tv-schedule td.tn-tv-next{background:#183953}#snl-tournament .tn-tv-schedule td.tn-tv-current small{color:#f5ce43;font-weight:700}#snl-tournament .tn-tv-schedule td.tn-tv-next small{color:#d8e5f2;font-weight:650}
+
+/* Official tournament team artwork — preserve aspect ratio and retain readable names. */
+#snl-tournament .tn-team-mark{display:inline-flex;align-items:center;gap:.38em;max-width:100%;min-width:0;vertical-align:middle;text-align:left}
+#snl-tournament .tn-team-logo{display:block;width:1.85em;height:1.85em;object-fit:contain;object-position:center;flex:0 0 1.85em;max-width:none}
+#snl-tournament .tn-team-logo[hidden]{display:none!important}
+#snl-tournament .tn-team-text{min-width:0;overflow-wrap:anywhere;line-height:1.22}
+#snl-tournament .tn-game-line .tn-team-logo{width:2.45em;height:2.45em;flex-basis:2.45em}
+#snl-tournament .tn-prizes .tn-team-logo{width:2.8em;height:2.8em;flex-basis:2.8em}
+#snl-tournament .tn-bracket-team .tn-team-logo{width:1.65em;height:1.65em;flex-basis:1.65em}
+#snl-tournament .tn-bracket-champion .tn-team-text{color:inherit;font-size:inherit}
+#snl-tournament .tn-tv-match>span:last-child .tn-team-mark{flex-direction:row-reverse;text-align:right}
+#snl-tournament .tn-tv-match>span:last-child .tn-team-text{text-align:right}
+#snl-tournament .tn-tv-match .tn-team-logo{width:1.55em;height:1.55em;flex-basis:1.55em}
+@media(max-width:540px){#snl-tournament .tn-tv-match>span:last-child .tn-team-mark{flex-direction:row;text-align:left}#snl-tournament .tn-tv-match>span:last-child .tn-team-text{text-align:left}}
