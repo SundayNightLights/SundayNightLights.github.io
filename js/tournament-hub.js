@@ -28,29 +28,25 @@ function schedule(m){return '<div class="tn-scroll"><table><thead><tr><th>Time (
 const rules='<div class="tn-scroll"><table><thead><tr><th>Rule</th><th>Round robin</th><th>Playoffs</th></tr></thead><tbody>'+[['Maximum innings','6','7'],['Playing time','45 minutes','55 minutes'],['No new inning after','40 minutes','50 minutes'],['Home team','Coin toss','Higher pod placement in semis; coin toss in finals'],['Ties','Allowed','Not allowed'],['Runs per inning','5; unlimited final inning','5; unlimited final inning'],['Courtesy runners','5 per team/game','5 per team/game'],['Game-ending mercy','None','None']].map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Regular-season SNL rules apply unless modified here. Unlimited inside-the-park home runs; five-man infield permitted including throws to first with bases empty. Fixed batting-order length after first pitch; unlimited substitutions, starter may re-enter once in original batting position, removed substitutes cannot return. One team per player.</p><p>Playoff extra innings: runner on second, one out, 1–1 count; repeat until a winner. Existing unfinished-inning rule applies. Final open-inning announcement and overtime contingency to be confirmed by organizers.</p><p>Standings: points, wins, head-to-head points among tied teams, capped run differential (±7 per game), fewest runs allowed, most runs scored, official draw.</p><a href="rules.html">SNL league rules</a>';
 function header(m){return '<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p><h2>TOURNAMENT CENTRAL</h2><p>December 27, 2026 · Markham Sports Dome · 6:30 PM–2:25 AM</p><div class="tn-status" role="status">'+esc(status)+' · '+m.finals+' / 18 results</div>'}
 function publicPage(m){return header(m)+'<div class="tn-kpis">'+[['8','Teams'],['18','Games'],['4','Guaranteed'],['2','Diamonds']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><nav class="tn-nav" aria-label="Tournament navigation"><a href="#tn-schedule">Schedule</a><a href="#tn-standings">Standings</a><a href="#tn-playoffs">Playoffs</a><a href="#tn-rules">Rules</a><a class="tn-primary" href="'+path+'?view=scoreboard">Full-screen scoreboard</a></nav><section class="tn-section"><h3>'+esc(m.stage)+'</h3>'+prizes(m)+'</section><section class="tn-section" id="tn-schedule"><h3>Schedule &amp; results</h3>'+schedule(m)+'</section><section class="tn-section" id="tn-standings"><h3>Pod standings</h3>'+tables(m)+'</section><section class="tn-section" id="tn-playoffs"><h3>Playoff brackets</h3>'+brackets(m)+'</section><section class="tn-section" id="tn-rules"><h3>Tournament rules</h3>'+rules+'</section><p class="tn-section tn-muted"><a href="'+path+'?view=admin">Scorekeeper sign-in</a></p>'}
-// Schedule-based display, independent of whether scores have been submitted.
-const displayStart=Date.parse('2026-12-27T18:30:00-05:00');
-const displayOffsets=[0,50,100,150,200,250,300,360,420];
+// Each diamond advances only when a confirmed final score is saved.
 const displayStarts=['6:30 PM','7:20 PM','8:10 PM','9:00 PM','9:50 PM','10:40 PM','11:30 PM','12:30 AM','1:30 AM'];
-function displayTiming(m,now=Date.now()){
- const slots=displayOffsets.map((offset,i)=>({i,start:displayStart+offset*60000,end:displayStart+(offset+(i<6?45:55))*60000,games:m.games.filter(g=>g.slot===i)}));
- const current=slots.find(s=>now>=s.start&&now<s.end&&s.games.some(g=>!g.final));
- const next=slots.find(s=>s.start>now&&s.games.some(g=>!g.final));
- return {current,next};
+function displayTiming(m){
+ const queues=[1,2].map(d=>m.games.filter(g=>g.diamond===d&&!g.final).sort((a,b)=>a.slot-b.slot));
+ return {current:queues.map(q=>q[0]).filter(Boolean),next:queues.map(q=>q[1]).filter(Boolean)};
 }
 function displaySchedule(m,timing){
  return '<div class="tn-card tn-tv-schedule"><h3>Full tournament schedule</h3><table><thead><tr><th scope="col">Start (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayStarts.map((time,i)=>{
- const slotGames=m.games.filter(g=>g.slot===i),done=slotGames.every(g=>g.final),active=timing.current?.i===i,next=timing.next?.i===i;
+ const slotGames=m.games.filter(g=>g.slot===i),done=slotGames.every(g=>g.final);
  const tag=i<6?'Round robin':i===6?'Championship semis':i===7?'Consolation semis':'Finals';
- return '<tr class="'+(active?'tn-tv-current':next?'tn-tv-next':done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+(active?' · Scheduled now':next?' · Next':'')+'</small></th>'+slotGames.map(g=>'<td><div class="tn-tv-match"><span>'+side(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+side(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':'')+'</td>').join('')+'</tr>';
+ return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>'<td class="'+(timing.current.some(x=>x.id===g.id)?'tn-tv-current':timing.next.some(x=>x.id===g.id)?'tn-tv-next':'')+'"><div class="tn-tv-match"><span>'+side(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+side(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':timing.current.some(x=>x.id===g.id)?'<small>Current matchup</small>':timing.next.some(x=>x.id===g.id)?'<small>On deck</small>':'')+'</td>').join('')+'</tr>';
  }).join('')+'</tbody></table><p class="tn-muted tn-tv-note">All times Eastern. After midnight: Monday, December 28. Playoff teams populate when results are confirmed.</p></div>';
 }
-function displayPage(m,now=Date.now()){
- const timing=displayTiming(m,now),last=m.games.filter(g=>g.final).slice(-2);
- const current=timing.current?'<h3>Scheduled now</h3><div class="tn-games">'+timing.current.games.map(g=>game(m,g)).join('')+'</div>':'';
- const upcoming=timing.next?'<h3>Next scheduled games</h3><div class="tn-games">'+timing.next.games.map(g=>game(m,g)).join('')+'</div>':'<p>No further scheduled starts.</p>';
+function displayPage(m){
+ const timing=displayTiming(m),last=m.games.filter(g=>g.final).slice(-2);
+ const current='<h3>Current matchups</h3><div class="tn-games">'+(timing.current.length?timing.current.map(g=>game(m,g)).join(''):'<p>All games completed.</p>')+'</div>';
+ const upcoming='<h3>Next scheduled games · On deck</h3><div class="tn-games">'+(timing.next.length?timing.next.map(g=>game(m,g)).join(''):'<p>No following games scheduled.</p>')+'</div>';
  const recent=last.length?'<h3>Latest results</h3><div class="tn-games">'+last.map(g=>game(m,g)).join('')+'</div>':'';
- const info='<div class="tn-tv-info">'+current+upcoming+recent+'</div>';
+ const info='<div class="tn-tv-info"><p class="tn-muted">Each diamond advances when its final score is entered.</p>'+current+upcoming+recent+'</div>';
  // Always rotate standings and bracket previews, even with zero submitted scores.
  const panels=[
   {title:m.finals===18?'Prize winners':'Game updates',html:m.finals===18?'<h3>Prize winners</h3>'+prizes(m):info},
