@@ -59,7 +59,7 @@ function displayPage(m,now=Date.now()){
  ];
  const panelIndex=screen%panels.length;
  const panel=panels[panelIndex].html;
- return header(m)+'<div class="tn-nav"><button data-fullscreen>Full screen</button><button data-next>Next information panel</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout">'+displaySchedule(m,timing)+'<aside class="tn-tv-side" aria-label="Tournament updates"><p class="tn-muted">Panel '+(panelIndex+1)+' of '+panels.length+' · '+panels[panelIndex].title+'</p>'+panel+'</aside></div><p class="tn-tv-footer">Follow the tournament: <strong>SundayNightLights.github.io/tournaments.html</strong></p>';
+ return header(m)+'<div class="tn-nav"><button data-fullscreen>Full screen</button><button data-next>Next panel</button><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button><span class="tn-rotation-indicator" role="status">Auto-rotate · 18s</span><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout">'+displaySchedule(m,timing)+'<aside class="tn-tv-side" aria-label="Tournament updates"><p class="tn-muted">Panel '+(panelIndex+1)+' of '+panels.length+' · '+panels[panelIndex].title+'</p>'+panel+'</aside></div><p class="tn-tv-footer">Follow the tournament: <strong>SundayNightLights.github.io/tournaments.html</strong></p>';
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized scorekeepers only</h3><form class="tn-form" id="tn-login"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
@@ -77,7 +77,25 @@ else if(f.id==='tn-names'){const n=clone();n.names=Object.fromEntries(Object.key
 else if(f.dataset.draw){if(m.games.slice(12).some(g=>g.final))throw Error('Clear playoff results before changing draw');const d=m.pending.find(x=>x.key===f.dataset.draw);if(!d)throw Error('Draw no longer required');const order=d.ids.map((_,i)=>Number(fd.get('rank'+i)));if(new Set(order).size!==order.length||!order.every(x=>d.ids.includes(x)))throw Error('Select each team exactly once');const n=clone();n.draws={...n.draws,[d.key]:order};await save(n);}
 else if(f.dataset.game){const g=m.games.find(x=>x.id===f.dataset.game);if(!g||!Number.isInteger(g.a)||!Number.isInteger(g.b))throw Error('Teams not set');const sa=Number(fd.get('sa')),sb=Number(fd.get('sb')),h=g.stage.includes('semifinal')?g.home:Number(fd.get('home'));if(!E.valid(sa)||!E.valid(sb)||(!fd.get('sa')&&fd.get('sa')!=='0')||(!fd.get('sb')&&fd.get('sb')!=='0'))throw Error('Enter both whole-number scores');if(g.stage!=='RR'&&sa===sb)throw Error('Playoff results cannot be tied');if(![g.a,g.b].includes(h))throw Error('Select home team');ensureNoDownstream(m,g);const n=clone();n.scores={...n.scores,[g.id]:{a:g.a,b:g.b,sa,sb,home:h}};if(g.stage==='RR')n.draws={};await save(n);}
 }catch(err){status=err.message;}finally{busy=false;render()}}
-async function click(e){const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-fullscreen')){if(document.fullscreenElement)document.exitFullscreen?.();else root.requestFullscreen?.().catch(()=>{});}if(b.hasAttribute('data-next')){screen++;render()}if(b.hasAttribute('data-logout')){token=null;render()}if(b.dataset.clear&&!busy){if(!confirm('Clear this official result?'))return;busy=true;try{const m=E.model(data),g=m.games.find(x=>x.id===b.dataset.clear);ensureNoDownstream(m,g);const n=clone();delete n.scores[g.id];if(g.stage==='RR')n.draws={};await save(n);}catch(err){status=err.message}finally{busy=false;render()}}}
-async function init(){const event=document.querySelector('.holiday-event');if(!event||root)return;root=document.createElement('section');root.id='snl-tournament';event.after(root);if(mode==='scoreboard')document.body.classList.add('tn-display');root.addEventListener('submit',submit);root.addEventListener('click',click);render();try{const res=await fetch('data/tournament-config.json',{cache:'no-store'});if(res.ok){const c=await res.json();if(typeof c.url==='string'&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)&&typeof c.key==='string'&&c.key.startsWith('sb_publishable_')){config=c;await load();render();}}}catch(e){}if(mode!=='admin')setInterval(load,10000);if(mode==='scoreboard')setInterval(()=>{screen++;render()},18000);if(location.hash.startsWith('#tn-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();}
+async function click(e){const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-fullscreen')){if(document.fullscreenElement)document.exitFullscreen?.();else root.requestFullscreen?.().catch(()=>{});}if(b.hasAttribute('data-next')){advancePanel()}if(b.hasAttribute('data-panel')){screen=Number(b.dataset.panel);startRotation();render()}if(b.hasAttribute('data-logout')){token=null;render()}if(b.dataset.clear&&!busy){if(!confirm('Clear this official result?'))return;busy=true;try{const m=E.model(data),g=m.games.find(x=>x.id===b.dataset.clear);ensureNoDownstream(m,g);const n=clone();delete n.scores[g.id];if(g.stage==='RR')n.draws={};await save(n);}catch(err){status=err.message}finally{busy=false;render()}}}
+let rotationTimer=null;
+function advancePanel(){screen=(screen+1)%3;startRotation();render()}
+function startRotation(){if(mode!=='scoreboard')return;if(rotationTimer!==null)clearInterval(rotationTimer);rotationTimer=setInterval(()=>{screen=(screen+1)%3;render()},18000)}
+async function init(){
+ const event=document.querySelector('.holiday-event');if(!event||root)return;
+ root=document.createElement('section');root.id='snl-tournament';event.after(root);
+ if(mode==='scoreboard')document.body.classList.add('tn-display');
+ root.addEventListener('submit',submit);root.addEventListener('click',click);
+ render();
+ // Start the venue display independently of the network and authentication.
+ startRotation();
+ if(mode!=='admin')setInterval(load,10000);
+ if(location.hash.startsWith('#tn-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+ try{
+  const res=await fetch('data/tournament-config.json',{cache:'no-store',signal:controller.signal});
+  if(res.ok){const c=await res.json();if(c.enabled!==false&&typeof c.url==='string'&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)&&typeof c.key==='string'&&c.key.startsWith('sb_publishable_')){config=c;await load();render();}}
+ }catch(e){}finally{clearTimeout(timeout)}
+}
 const observer=new MutationObserver(()=>{if(document.querySelector('.holiday-event')){observer.disconnect();init()}});observer.observe(document.documentElement,{childList:true,subtree:true});init();
 })();
