@@ -1202,3 +1202,23 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story:is(.holiday-tournament,.fnl-launch):after{
   background:linear-gradient(to bottom,transparent 72%,rgba(6,25,43,.12) 78%,rgba(6,25,43,.58) 91%,rgba(6,25,43,.87) 100%);
 }
+
+/* Week 8: approved authentic player frame; shared full-bleed carousel. */
+.story.week8 .story-illustration,.story.week8:hover .story-illustration{inset:0;overflow:hidden;transform:none;}
+.story.week8 .story-illustration :is(img.week8-cover,video.week8-preview){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transform:none;display:block;padding:0;}
+.story.week8 .story-illustration video.week8-preview{opacity:0;pointer-events:none;}
+.story.week8.week8-playing .story-illustration video.week8-preview{opacity:1;}
+.story.week8>.story-tag{top:12px;left:12px;}
+.story.week8:after{background:linear-gradient(to bottom,transparent 67%,rgba(6,25,43,.12) 78%,rgba(6,25,43,.52) 91%,rgba(6,25,43,.9) 100%);}
+.story.week8 .story-bottom{padding:26px 13px 12px;background:none;}
+.story.week8 .story-bottom h3,.story.week8 .story-bottom small{text-shadow:0 1px 3px #000,0 2px 7px #000;}
+.snl-article .article-content .week8-video{width:min(100%,478px);margin:25px auto 30px;}
+.snl-article .article-content .week8-video video{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;display:block;background:#06192b;}
+.article-playoff-table-wrap{width:100%;overflow-x:auto;margin:18px 0;}
+.article-playoff-table{width:100%;border-collapse:collapse;font-size:clamp(11px,2.4vw,15px);font-variant-numeric:tabular-nums;}
+.article-playoff-table caption{text-align:left;color:var(--yellow);font-weight:900;margin:0 0 8px;}
+.article-playoff-table :is(th,td){padding:10px 8px;border-bottom:1px solid #345a75;text-align:right;}
+.article-playoff-table :is(th,td):nth-child(2){text-align:left;}
+.article-playoff-table thead{background:#102f4d;color:#fff;}
+.article-playoff-table tbody .bye-position{background:#ffdf1917;color:var(--yellow);font-weight:800;}
+@media(max-width:480px){.article-playoff-table :is(th,td){padding:9px 5px;}}
