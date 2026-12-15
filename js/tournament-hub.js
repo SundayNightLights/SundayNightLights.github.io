@@ -46,8 +46,8 @@ function displaySchedule(m,timing){
 }
 // Venue-only matchup cards, inspired by the approved diagonal SNL league cards.
 function tvMatchup(m,g,kind){
- const homeKnown=Number.isInteger(g.home)&&[g.a,g.b].includes(g.home);
- const left=homeKnown&&g.home===g.a?1:0,right=1-left;
+ // Keep fixture order stable; a coin toss does not change either team's visual identity.
+ const left=0,right=1;
  const sideCard=(sourceIndex,i)=>{
   const id=sourceIndex===0?g.a:g.b;
   const n=Number.isInteger(id)?String(m.names[id]||''):'';
@@ -58,13 +58,13 @@ function tvMatchup(m,g,kind){
  };
  const diamond=g.diamond===1?'Diamond 1 • Near':'Diamond 2 • Far';
  const badge=g.final?'FINAL':kind==='current'?'CURRENT MATCHUP':'ON DECK';
- return '<article class="tn-matchup '+(g.final?'is-final':kind==='current'?'is-current':'is-next')+'" aria-label="'+side(m,g,0)+' versus '+side(m,g,1)+' · '+esc(diamond)+'"><div class="tn-matchup-meta"><span>'+esc(diamond)+'</span><b>'+badge+'</b></div><div class="tn-matchup-field">'+sideCard(left,0)+sideCard(right,1)+'<span class="tn-matchup-slash" aria-hidden="true"></span><span class="tn-matchup-center">'+(g.final?'–':'VS')+'</span></div><div class="tn-matchup-footer"><strong>'+esc(g.time)+'</strong><span>'+esc(label(g))+(homeKnown?'':' · Home TBD')+'</span></div></article>';
+ return '<article class="tn-matchup '+(g.final?'is-final':kind==='current'?'is-current':'is-next')+'" aria-label="'+side(m,g,0)+' versus '+side(m,g,1)+' · '+esc(diamond)+'"><div class="tn-matchup-meta"><span>'+esc(diamond)+'</span><b>'+badge+'</b></div><div class="tn-matchup-field">'+sideCard(left,0)+sideCard(right,1)+'<span class="tn-matchup-slash" aria-hidden="true"></span><span class="tn-matchup-center">'+(g.final?'–':'VS')+'</span></div><div class="tn-matchup-footer"><strong>'+esc(g.time)+'</strong><span>'+esc(label(g))+'</span></div></article>';
 }
 function displayPage(m){
  const timing=displayTiming(m),last=m.games.filter(g=>g.final).slice(-2);
- const current='<h3>Current matchups</h3><div class="tn-games">'+(timing.current.length?timing.current.map(g=>tvMatchup(m,g,'current')).join(''):'<p>All games completed.</p>')+'</div>';
- const upcoming='<h3>Next scheduled games · On deck</h3><div class="tn-games">'+(timing.next.length?timing.next.map(g=>tvMatchup(m,g,'next')).join(''):'<p>No following games scheduled.</p>')+'</div>';
- const recent=last.length?'<h3>Latest results</h3><div class="tn-games">'+last.map(g=>tvMatchup(m,g,'final')).join('')+'</div>':'';
+ const current='<h3>Current matchups</h3><div class="tn-games tn-games-current">'+(timing.current.length?timing.current.map(g=>tvMatchup(m,g,'current')).join(''):'<p>All games completed.</p>')+'</div>';
+ const upcoming='<h3>Next scheduled games · On deck</h3><div class="tn-games tn-games-secondary">'+(timing.next.length?timing.next.map(g=>tvMatchup(m,g,'next')).join(''):'<p>No following games scheduled.</p>')+'</div>';
+ const recent=last.length?'<h3>Latest results</h3><div class="tn-games tn-games-secondary">'+last.map(g=>tvMatchup(m,g,'final')).join('')+'</div>':'';
  const info='<div class="tn-tv-info"><p class="tn-muted">Each diamond advances when its final score is entered.</p>'+current+upcoming+recent+'</div>';
  // Always rotate standings and bracket previews, even with zero submitted scores.
  const panels=[
