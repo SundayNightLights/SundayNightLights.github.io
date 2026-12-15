@@ -288,3 +288,15 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament .tn-ticker-game-status small{color:#c1cedb;font-size:.65em;line-height:1.1;font-weight:650}
 #snl-tournament .tn-ticker-game.is-final .tn-ticker-game-status b{color:#fff}
 @media(max-width:540px){#snl-tournament .tn-ticker-teams{min-width:150px;padding:4px 7px}#snl-tournament .tn-ticker-game-status{padding:5px 8px}#snl-tournament .tn-ticker-team{gap:.35em}}
+
+
+/* Clear ticker item boundaries: status always introduces the following two teams. */
+#snl-tournament .tn-ticker-group{gap:8px;padding-right:8px}
+#snl-tournament .tn-ticker-item{margin-block:4px;border:1px solid #456079;border-radius:4px;overflow:hidden}
+#snl-tournament .tn-ticker-item.tn-ticker-game{border:1px solid #456079;border-left:4px solid #829ab0;background:#102b45}
+#snl-tournament .tn-ticker-item.tn-ticker-game.is-current{border-left-color:#f5ce43}
+#snl-tournament .tn-ticker-item.tn-ticker-game.is-final{border-left-color:#f5ce43}
+#snl-tournament .tn-ticker-game-status{background:#1a3c58;border-left:0;border-right:1px solid #527088;padding-inline:12px;min-width:clamp(112px,9vw,180px)}
+#snl-tournament .tn-ticker-game-status b{display:block;font-weight:900}
+#snl-tournament .tn-ticker-teams{background:#102b45;padding-inline:12px}
+@media(max-width:540px){#snl-tournament .tn-ticker-group{gap:5px;padding-right:5px}#snl-tournament .tn-ticker-game-status{padding-inline:8px;min-width:96px}#snl-tournament .tn-ticker-teams{padding-inline:8px}}
