@@ -188,3 +188,13 @@ body.tn-display #snl-tournament{padding-bottom:clamp(64px,6vw,94px)}
 #snl-tournament .tn-matchup-half.buffaloes .tn-matchup-art{width:100%;height:220%}
 #snl-tournament .tn-matchup-half.maul .tn-matchup-art{width:90%;height:235%}
 #snl-tournament .tn-matchup-half .tn-matchup-name,#snl-tournament .tn-matchup-half .tn-matchup-score{z-index:2}
+
+/* Away is the light left side; home is the dark right side. */
+#snl-tournament .tn-matchup-half{--tn-club:#385775}
+#snl-tournament .tn-matchup-half.buffaloes{--tn-club:#2458a0}
+#snl-tournament .tn-matchup-half.maul{--tn-club:#414d5b}
+#snl-tournament .tn-matchup-half.dinger-bringers{--tn-club:#553577}
+#snl-tournament .tn-matchup-half.side-0{background:linear-gradient(135deg,#f8fafc,color-mix(in srgb,var(--tn-club) 22%,white))}
+#snl-tournament .tn-matchup-half.side-1{background:linear-gradient(135deg,var(--tn-club),color-mix(in srgb,var(--tn-club) 35%,#06182b))}
+#snl-tournament .tn-matchup-half.side-0 .tn-matchup-name{color:#071d33;text-shadow:none;background:linear-gradient(transparent,#f8fafcf5 55%)}
+#snl-tournament .tn-matchup-half.side-0 .tn-matchup-art{filter:drop-shadow(0 2px 3px #071d3340)}
