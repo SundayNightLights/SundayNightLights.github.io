@@ -94,7 +94,6 @@ function tickerMarkup(m){
   Object.entries(m.tables).forEach(([p,rows])=>{rows.forEach(r=>add('Pod '+(p==='A'?'1':'2')+(m.seeded?' · #'+r.rank:' · provisional'),teamMark(m,r.id)+' <strong>'+r.w+'–'+r.l+'–'+r.t+'</strong> · '+r.pts+' pts'));});
  }
  if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)).forEach(g=>add(label(g)+' · '+displayTimes[g.slot],match(g)));
- if(!m.finals)add('Tournament','December 27 · 18 games · 2 diamonds · 4 guaranteed');
  if(m.pending.length)add('Standings','Awaiting official tiebreaker draw');
  const group=items.join('');
  return '<div class="tn-ticker-track"><div class="tn-ticker-group">'+group+'</div><div class="tn-ticker-group" aria-hidden="true">'+group+'</div></div>';
