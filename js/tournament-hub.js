@@ -42,7 +42,7 @@ function displaySchedule(m,timing){
  const slotGames=m.games.filter(g=>g.slot===i).sort((a,b)=>a.diamond-b.diamond),done=slotGames.every(g=>g.final);
  const tag=i<6?'Round robin':i===6?'Championship semis':i===7?'Consolation semis':'Finals';
  return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>'<td class="'+(timing.current.some(x=>x.id===g.id)?'tn-tv-current':timing.next.some(x=>x.id===g.id)?'tn-tv-next':'')+'"><div class="tn-tv-match"><span>'+sideMark(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+sideMark(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':timing.current.some(x=>x.id===g.id)?'<small>Current matchup</small>':timing.next.some(x=>x.id===g.id)?'<small>On deck</small>':'')+'</td>').join('')+'</tr>';
- }).join('')+'</tbody></table><p class="tn-muted tn-tv-note">All times Eastern. After midnight: Monday, December 28. Round-robin-to-playoff break: 11:25–11:35 PM; five minutes between playoff rounds. Playoff teams populate when results are confirmed.</p></div>';
+ }).join('')+'</tbody></table><p class="tn-muted tn-tv-note">Playoff teams populate when results are confirmed.</p></div>';
 }
 // Venue-only matchup cards, inspired by the approved diagonal SNL league cards.
 function tvMatchup(m,g,kind){
