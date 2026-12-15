@@ -89,7 +89,7 @@ function tickerMarkup(m){
   const row=i=>'<span class="tn-ticker-team'+(decided&&(i===0?g.sa>g.sb:g.sb>g.sa)?' is-winner':'')+'">'+sideMark(m,g,i)+'<strong class="tn-ticker-score">'+(final?(i===0?g.sa:g.sb):'–')+'</strong></span>';
   const detail=final?label(g):displayTimes[g.slot];
   const status=final?'FINAL':kind;
-  items.push('<span class="tn-ticker-item tn-ticker-game'+(final?' is-final':'')+'"><span class="tn-ticker-teams">'+row(0)+row(1)+'</span><span class="tn-ticker-game-status"><b>'+esc(status)+'</b><small>'+esc(diamond(g))+'</small><small>'+esc(detail)+'</small></span></span>');
+  items.push('<span class="tn-ticker-item tn-ticker-game'+(final?' is-final':kind==='CURRENT'?' is-current':'')+'"><span class="tn-ticker-game-status"><b>'+esc(status)+'</b><small>'+esc(diamond(g))+'</small><small>'+esc(detail)+'</small></span><span class="tn-ticker-teams">'+row(0)+row(1)+'</span></span>');
  };
  if(m.finals===18){['Championship winner','Championship runner-up','Consolation winner'].forEach((tag,i)=>add(tag,teamMark(m,m.prizes[i])));}
  else{
