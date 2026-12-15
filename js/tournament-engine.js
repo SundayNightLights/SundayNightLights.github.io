@@ -10,7 +10,7 @@ window.SNLTournamentEngine=(function tournamentEngine(){
   const games=[];
   const add=(id,slot,diamond,stage,a,b,home=null)=>{
    const s=score[id], ready=Number.isInteger(a)&&Number.isInteger(b), final=ready&&s&&s.a===a&&s.b===b&&valid(s.sa)&&valid(s.sb)&&(stage==="RR"||s.sa!==s.sb);
-   const g={id,slot,diamond,stage,a,b,home:home??(ready&&[a,b].includes(s?.home)?s.home:null),final:!!final,sa:final?s.sa:null,sb:final?s.sb:null,time:times[slot]};
+   const g={id,slot,diamond,stage,a,b,homeFixed:Number.isInteger(home),home:home??(ready&&[a,b].includes(s?.home)?s.home:null),final:!!final,sa:final?s.sa:null,sb:final?s.sb:null,time:times[slot]};
    g.winner=final&&g.sa!==g.sb?(g.sa>g.sb?a:b):null; games.push(g);return g;
   };
   pairs.forEach(([i,j],slot)=>Object.entries(pods).forEach(([p,ids],d)=>add(`${p}${slot+1}`,slot,d+1,"RR",ids[i],ids[j])));
@@ -37,8 +37,15 @@ window.SNLTournamentEngine=(function tournamentEngine(){
   const c2=add("C2",6,2,"Championship semifinal",rank("B",1),rank("A",2),rank("B",1));
   const k1=add("K1",7,1,"Consolation semifinal",rank("A",3),rank("B",4),rank("A",3));
   const k2=add("K2",7,2,"Consolation semifinal",rank("B",3),rank("A",4),rank("B",3));
-  const cf=add("CF",8,1,"Championship final",c1.winner,c2.winner);
-  const kf=add("KF",8,2,"Consolation final",k1.winner,k2.winner);
+  // Compare final round-robin placements within each pod, not initial team IDs.
+  const placement=id=>Object.values(tables).flat().find(row=>row.id===id)?.rank;
+  const finalHome=(a,b)=>{
+   if(!Number.isInteger(a)||!Number.isInteger(b))return null;
+   const pa=placement(a),pb=placement(b);
+   return pa===pb?null:pa<pb?a:b;
+  };
+  const cf=add("CF",8,1,"Championship final",c1.winner,c2.winner,finalHome(c1.winner,c2.winner));
+  const kf=add("KF",8,2,"Consolation final",k1.winner,k2.winner,finalHome(k1.winner,k2.winner));
   const prizes=[cf.winner,cf.winner===null?null:cf.winner===cf.a?cf.b:cf.a,kf.winner];
   return {names,games,tables,pending,rrComplete,seeded,prizes,stage:cf.final&&kf.final?"Tournament complete":seeded?"Playoffs":rrComplete?"Standings awaiting draw":"Round robin",finals:games.filter(g=>g.final).length};
  }
