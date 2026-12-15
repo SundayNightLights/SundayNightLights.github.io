@@ -82,19 +82,25 @@ if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized score
 return header(m)+'<div class="tn-nav"><button data-logout>Sign out</button><a href="'+path+'">Public tournament</a></div>'+m.pending.map(d=>'<div class="tn-card tn-section"><h3>Official draw required</h3><form class="tn-form" data-draw="'+esc(d.key)+'"><p>Enter the official draw order, highest first. Do not select the same team twice.</p>'+d.ids.map((_,i)=>'<label>Position '+(i+1)+'<select name="rank'+i+'">'+d.ids.map(id=>'<option value="'+id+'">'+name(m,id)+'</option>').join('')+'</select></label>').join('')+'<button>Save draw</button></form></div>').join('')+'<div class="tn-grid tn-section">'+m.games.map(g=>'<div class="tn-card">'+game(m,g)+(Number.isInteger(g.a)&&Number.isInteger(g.b)?'<form class="tn-form" data-game="'+g.id+'"><label>'+side(m,g,0)+'<input type="number" name="sa" min="0" max="999" required value="'+(g.final?g.sa:'')+'"></label><label>'+side(m,g,1)+'<input type="number" name="sb" min="0" max="999" required value="'+(g.final?g.sb:'')+'"></label>'+(g.homeFixed?'':'<label>Home team (coin toss)<select name="home" required><option value="">Select home team</option>'+[g.a,g.b].map(id=>'<option value="'+id+'" '+(g.home===id?'selected':'')+'>'+name(m,id)+'</option>').join('')+'</select></label>')+'<button class="tn-primary">Save final score</button>'+(g.final?'<button type="button" data-clear="'+g.id+'">Clear result</button>':'')+'</form>':'<p>Awaiting qualifying results.</p>')+'</div>').join('')+'</div>'}
 function tickerMarkup(m){
  const t=displayTiming(m),items=[];
- const add=(tag,body)=>items.push('<span class="tn-ticker-item'+(tag.startsWith('Final ·')?' is-final':'')+'"><b class="tn-ticker-label">'+esc(tag)+'</b><span class="tn-ticker-body">'+body+'</span></span>');
- const match=g=>sideMark(m,g,0)+' <strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong> '+sideMark(m,g,1);
+ const add=(tag,body)=>items.push('<span class="tn-ticker-item"><b class="tn-ticker-label">'+esc(tag)+'</b><span class="tn-ticker-body">'+body+'</span></span>');
  const diamond=g=>g.diamond===1?'Near':'Far';
+ const match=(g,kind)=>{
+  const final=g.final, decided=final&&g.sa!==g.sb;
+  const row=i=>'<span class="tn-ticker-team'+(decided&&(i===0?g.sa>g.sb:g.sb>g.sa)?' is-winner':'')+'">'+sideMark(m,g,i)+'<strong class="tn-ticker-score">'+(final?(i===0?g.sa:g.sb):'–')+'</strong></span>';
+  const detail=final?label(g):displayTimes[g.slot];
+  const status=final?'FINAL':kind;
+  items.push('<span class="tn-ticker-item tn-ticker-game'+(final?' is-final':'')+'"><span class="tn-ticker-teams">'+row(0)+row(1)+'</span><span class="tn-ticker-game-status"><b>'+esc(status)+'</b><small>'+esc(diamond(g))+'</small><small>'+esc(detail)+'</small></span></span>');
+ };
  if(m.finals===18){['Championship winner','Championship runner-up','Consolation winner'].forEach((tag,i)=>add(tag,teamMark(m,m.prizes[i])));}
  else{
-  t.current.forEach(g=>add('Current matchup · '+diamond(g)+' · '+displayTimes[g.slot],match(g)));
-  t.next.forEach(g=>add('On deck · '+diamond(g)+' · '+displayTimes[g.slot],match(g)));
+  t.current.forEach(g=>match(g,'CURRENT'));
+  t.next.forEach(g=>match(g,'ON DECK'));
  }
- m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,4).forEach(g=>add('Final · '+label(g),match(g)));
+ m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,4).forEach(g=>match(g,'FINAL'));
  if(m.games.some(g=>g.final&&g.stage==='RR')){
   Object.entries(m.tables).forEach(([p,rows])=>{displayStandings(m,rows).forEach(r=>add('Pod '+(p==='A'?'1':'2')+(m.seeded?' · #'+r.rank:' · provisional'),teamMark(m,r.id)+' <strong>'+r.w+'–'+r.l+'–'+r.t+'</strong> · '+r.pts+' pts'));});
  }
- if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)).forEach(g=>add(label(g)+' · '+displayTimes[g.slot],match(g)));
+ if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)&&!t.current.some(x=>x.id===g.id)&&!t.next.some(x=>x.id===g.id)).forEach(g=>match(g,label(g)));
  if(m.pending.length)add('Standings','Awaiting official tiebreaker draw');
  const group=items.join('');
  return '<div class="tn-ticker-track"><div class="tn-ticker-group">'+group+'</div><div class="tn-ticker-group" aria-hidden="true">'+group+'</div></div>';
