@@ -32,7 +32,48 @@ function prizes(m){return '<div class="tn-prizes">'+['First Prize','Second Prize
 function schedule(m){return '<div class="tn-scroll"><table><thead><tr><th>Game Time (ET)</th><th>Diamond 1 • Near</th><th>Diamond 2 • Far</th></tr></thead><tbody>'+E.times.map((time,i)=>'<tr><td>'+esc(time)+'<br><span class="tn-muted">'+esc(label(m.games.find(g=>g.slot===i)))+'</span></td>'+m.games.filter(g=>g.slot===i).sort((a,b)=>a.diamond-b.diamond).map(g=>'<td>'+sideMark(m,g,0)+' '+(g.final?'<span class="tn-score">'+g.sa+'–'+g.sb+'</span>':'vs')+' '+sideMark(m,g,1)+(g.final?' <small>FINAL</small>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="tn-muted">Playoff teams populate when results are confirmed.</p>'}
 const rules='<div class="tn-scroll"><table><thead><tr><th>Rule</th><th>Round Robin</th><th>Playoffs</th></tr></thead><tbody>'+[['Maximum innings','6','7'],['Playing time','45 minutes','50 minutes'],['No new inning after','40 minutes','45 minutes'],['Home team','Coin toss','Higher round-robin pod placement; coin toss only if finalists have equal placement'],['Ties','Allowed','Not allowed'],['Runs per inning','5; unlimited final inning','5; unlimited final inning'],['Substitutions','1 per team/game; no re-entry','1 per team/game; no re-entry'],['Courtesy runners','5 per team/game','5 per team/game'],['Game-ending mercy','None','None']].map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Regular-season SNL rules apply unless modified here. Unlimited inside-the-park home runs; five-man infield permitted including throws to first with bases empty. Only one substitution per team per game is permitted in both round robin and playoffs. No re-entry: a player removed from the lineup cannot return to that game. The substitute must occupy the same batting-order position as the replaced player. No additions to the batting order after the game begins. The five courtesy runners per team per game are separate from the substitution allowance. One team per player.</p><p>Playoff extra innings: runner on second, one out, 1–1 count; repeat until a winner. Existing unfinished-inning rule applies. Final open-inning announcement and overtime contingency to be confirmed by organizers.</p><p>Standings: points, wins, head-to-head points among tied teams, capped run differential (±7 per game), fewest runs allowed, most runs scored, official draw.</p><a href="rules.html">SNL league rules</a>';
 function header(m){const title='<h2>TOURNAMENT CENTRAL</h2>';if(mode==='admin')return '<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>'+title+'<p>December 27, 2026 · Markham Sports Dome · 6:30 PM–2:15 AM</p><div class="tn-status" role="status">'+esc(status)+' · '+m.finals+' / 18 results</div>';const event=mode==='scoreboard'?'<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>':'';const warning=status.startsWith('Score service unavailable')?'<p class="tn-muted" role="status">Results temporarily unavailable · showing last loaded information</p>':'';return event+title+warning}
-function publicPage(m){return header(m)+'<div class="tn-kpis">'+[['8','Teams'],['18','Games'],['4','Guaranteed'],['2','Diamonds']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><nav class="tn-nav" aria-label="Tournament navigation"><a href="#tn-schedule">Schedule</a><a href="#tn-standings">Standings</a><a href="#tn-playoffs">Playoffs</a><a href="#tn-rules">Rules</a><a class="tn-primary" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a></nav><section class="tn-section"><h3>'+esc(titleCaseStage(m.stage))+'</h3>'+prizes(m)+'</section><section class="tn-section" id="tn-schedule"><h3>Schedule &amp; Results</h3>'+schedule(m)+'</section><section class="tn-section" id="tn-standings"><h3>Pod Standings</h3>'+tables(m)+'</section><section class="tn-section" id="tn-playoffs"><h3>Playoff Brackets</h3>'+brackets(m)+'</section><section class="tn-section" id="tn-rules"><h3>Tournament Rules</h3>'+rules+'</section><p class="tn-section tn-muted"><a href="'+path+'?view=admin">Scorekeeper Sign-In</a></p>'}
+const publicTabs=[['overview','Overview'],['schedule','Schedule'],['standings','Standings'],['playoffs','Playoffs'],['rules','Rules']];
+const tabFromHash=()=>publicTabs.find(([key])=>location.hash==='#tn-'+key)?.[0]||'schedule';
+let overviewEvent=null,publicTab=tabFromHash();
+function publicPage(){
+ return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav><div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div><div class="tn-public-actions"><a href="'+path+'?view=admin">Scorekeeper Sign-In</a></div>';
+}
+function showPublicTab(key,scroll=false){
+ publicTab=publicTabs.some(([id])=>id===key)?key:'schedule';
+ root.querySelectorAll('[data-tn-tab]').forEach(a=>{const active=a.dataset.tnTab===publicTab;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ root.querySelectorAll('.tn-public-panel').forEach(panel=>{panel.hidden=panel.id!=='tn-'+publicTab;});
+ if(scroll&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
+}
+function renderPublic(m){
+ if(!root.querySelector('.tn-public-tabs')){
+  root.classList.add('tn-public');
+  root.innerHTML=publicPage();
+  if(overviewEvent)root.querySelector('#tn-overview').prepend(overviewEvent);
+  showPublicTab(publicTab);
+ }
+ const warning=root.querySelector('#tn-public-warning'),unavailable=status.startsWith('Score service unavailable');
+ warning.hidden=!unavailable;
+ warning.textContent=unavailable?'Results temporarily unavailable · showing last loaded information':'';
+ if(unavailable){warning.className='tn-status';warning.setAttribute('role','status');}
+ const views={
+  overview:'<div class="tn-kpis">'+[['8','Teams'],['18','Games'],['4','Guaranteed'],['2','Diamonds']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><h3>Prize Winners</h3>'+prizes(m),
+  schedule:'<h3>Schedule &amp; Results</h3>'+schedule(m),
+  standings:'<h3>Pod Standings</h3>'+tables(m),
+  playoffs:'<h3>Playoff Brackets</h3>'+brackets(m),
+  rules:'<h3>Tournament Rules</h3>'+rules
+ };
+ for(const [key,markup] of Object.entries(views)){
+  const node=root.querySelector('[data-tn-content="'+key+'"]');
+  if(node.dataset.rendered!==markup){const oldScroll=Array.from(node.querySelectorAll('.tn-scroll'),el=>el.scrollLeft);node.innerHTML=markup;node.dataset.rendered=markup;node.querySelectorAll('.tn-scroll').forEach((el,i)=>{el.scrollLeft=oldScroll[i]||0;});}
+ }
+}
+function publicTabClick(e){
+ const link=e.target.closest('[data-tn-tab]');if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ const key=link.dataset.tnTab,hash='#tn-'+key;
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ showPublicTab(key,true);
+}
 // Each diamond advances only when a confirmed final score is saved.
 const displayTimes=E.times;
 function displayTiming(m){
@@ -116,7 +157,7 @@ function updateTicker(m){
 function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
  if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand"><strong>SNL</strong><small>UPDATES</small></span><div class="tn-ticker-viewport"></div></div>';
  root.querySelector('.tn-tv-content').innerHTML=displayPage(m);updateTicker(m);
- }else root.innerHTML=mode==='admin'?adminPage(m):publicPage(m);
+ }else if(mode==='admin')root.innerHTML=adminPage(m);else renderPublic(m);
 }
 const baseHeaders=()=>({'apikey':config.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})});
 async function api(endpoint,options={}){const res=await fetch(config.url.replace(/\/$/,'')+endpoint,{...options,headers:{...baseHeaders(),...options.headers},cache:'no-store'});if(!res.ok)throw Error('Request failed ('+res.status+')');return res.json()}
@@ -136,12 +177,13 @@ async function init(){
  const event=document.querySelector('.holiday-event');if(!event||root)return;
  root=document.createElement('section');root.id='snl-tournament';event.after(root);
  if(mode==='scoreboard')document.body.classList.add('tn-display');
+ else if(mode!=='admin'){overviewEvent=event;root.addEventListener('click',publicTabClick);const syncTab=()=>showPublicTab(tabFromHash(),true);window.addEventListener('popstate',syncTab);window.addEventListener('hashchange',syncTab);}
  root.addEventListener('submit',submit);root.addEventListener('click',click);
  render();
  // Start the venue display independently of the network and authentication.
  startRotation();
  if(mode!=='admin')setInterval(load,10000);
- if(location.hash.startsWith('#tn-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ if(mode!=='admin'&&mode!=='scoreboard'&&location.hash.startsWith('#tn-'))root.scrollIntoView({block:'start'});
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
  try{
   const res=await fetch('data/tournament-config.json',{cache:'no-store',signal:controller.signal});
