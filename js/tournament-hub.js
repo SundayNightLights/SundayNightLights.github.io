@@ -65,7 +65,7 @@ function displayPage(m){
  const current='<h3>Current matchups</h3><div class="tn-games tn-games-current">'+(timing.current.length?timing.current.map(g=>tvMatchup(m,g,'current')).join(''):'<p>All games completed.</p>')+'</div>';
  const upcoming='<h3>Next scheduled games · On deck</h3><div class="tn-games tn-games-secondary">'+(timing.next.length?timing.next.map(g=>tvMatchup(m,g,'next')).join(''):'<p>No following games scheduled.</p>')+'</div>';
  const recent=last.length?'<h3>Latest results</h3><div class="tn-games tn-games-secondary">'+last.map(g=>tvMatchup(m,g,'final')).join('')+'</div>':'';
- const info='<div class="tn-tv-info"><p class="tn-muted">Each diamond advances when its final score is entered.</p>'+current+upcoming+recent+'</div>';
+ const info='<div class="tn-tv-info">'+current+upcoming+recent+'</div>';
  // Always rotate standings and bracket previews, even with zero submitted scores.
  const panels=[
   {title:m.finals===18?'Prize winners':'Game updates',html:m.finals===18?'<h3>Prize winners</h3>'+prizes(m):info},
