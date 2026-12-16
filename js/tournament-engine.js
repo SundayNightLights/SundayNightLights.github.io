@@ -38,15 +38,9 @@ window.SNLTournamentEngine=(function tournamentEngine(){
   const c2=add("C2",6,1,"Championship semifinal",rank("B",1),rank("A",2),rank("B",1));
   const k1=add("K1",7,2,"Consolation semifinal",rank("A",3),rank("B",4),rank("A",3));
   const k2=add("K2",7,1,"Consolation semifinal",rank("B",3),rank("A",4),rank("B",3));
-  // Compare final round-robin placements within each pod, not initial team IDs.
-  const placement=id=>Object.values(tables).flat().find(row=>row.id===id)?.rank;
-  const finalHome=(a,b)=>{
-   if(!Number.isInteger(a)||!Number.isInteger(b))return null;
-   const pa=placement(a),pb=placement(b);
-   return pa===pb?null:pa<pb?a:b;
-  };
-  const cf=add("CF",8,2,"Championship final",c1.winner,c2.winner,finalHome(c1.winner,c2.winner));
-  const kf=add("KF",8,1,"Consolation final",k1.winner,k2.winner,finalHome(k1.winner,k2.winner));
+  // Both finals use a coin toss; semifinals retain higher pod placement as home.
+  const cf=add("CF",8,2,"Championship final",c1.winner,c2.winner);
+  const kf=add("KF",8,1,"Consolation final",k1.winner,k2.winner);
   const prizes=[cf.winner,cf.winner===null?null:cf.winner===cf.a?cf.b:cf.a,kf.winner];
   return {names,games,tables,pending,rrComplete,seeded,prizes,stage:cf.final&&kf.final?"Tournament complete":seeded?"Playoffs":rrComplete?"Standings awaiting draw":"Round robin",finals:games.filter(g=>g.final).length};
  }
