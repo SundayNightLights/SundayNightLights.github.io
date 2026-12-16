@@ -38,7 +38,7 @@ let overviewEvent=null,publicTab=tabFromHash();
 let selectedTeam='';
 function publicMatchups(m){
  const timing=displayTiming(m);
- const group=(title,games,kind)=>'<section class="tn-public-matchgroup"><h3>'+title+'</h3><div class="tn-public-matchgrid">'+(games.length?games.map(g=>'<article class="tn-public-matchcard '+kind+'"><div class="tn-public-matchmeta"><strong>Diamond '+(g.diamond===1?'1 • Near':'2 • Far')+'</strong><span>'+esc(g.time)+'</span></div><div class="tn-public-matchteams"><span>'+sideMark(m,g,0)+'</span><b>VS</b><span>'+sideMark(m,g,1)+'</span></div><div class="tn-public-matchstage">'+esc(label(g))+'</div></article>').join(''):'<p class="tn-muted">'+(kind==='current'?'All games completed.':'No following games scheduled.')+'</p>')+'</div></section>';
+ const group=(title,games,kind)=>'<section class="tn-public-matchgroup"><h3>'+title+'</h3><div class="tn-public-matchgrid">'+(games.length?games.map(g=>tvMatchup(m,g,kind)).join(''):'<p class="tn-muted">'+(kind==='current'?'All games completed.':'No following games scheduled.')+'</p>')+'</div></section>';
  return '<div class="tn-public-matchups">'+group('Current Matchups',timing.current,'current')+group('On Deck',timing.next,'next')+'</div>';
 }
 function teamSchedule(m){
