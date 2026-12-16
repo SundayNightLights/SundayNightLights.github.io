@@ -324,18 +324,7 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament .tn-public-matchups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
 #snl-tournament .tn-public-matchgroup{min-width:0}
 #snl-tournament .tn-public-matchgrid{display:grid;gap:8px}
-#snl-tournament .tn-public-matchcard{border:1px solid #456079;border-radius:7px;background:#102b45;overflow:hidden;min-width:0}
-#snl-tournament .tn-public-matchcard.current{border-left:3px solid #f5ce43}
-#snl-tournament .tn-public-matchmeta,#snl-tournament .tn-team-fixture-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.75em;color:#c1cedb}
-#snl-tournament .tn-public-matchmeta{background:#183a55;padding:6px 8px}
-#snl-tournament .tn-public-matchmeta strong{color:#f5ce43}
-#snl-tournament .tn-public-matchteams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:10px 8px}
-#snl-tournament .tn-public-matchteams>span{min-width:0}
-#snl-tournament .tn-public-matchteams>span:last-child .tn-team-mark{flex-direction:row-reverse;justify-content:flex-start;text-align:right}
-#snl-tournament .tn-public-matchteams b{color:#f5ce43;font-size:.75em}
-#snl-tournament .tn-public-matchteams .tn-team-mark{white-space:normal;gap:6px;min-width:0}
-#snl-tournament .tn-public-matchteams .tn-team-text{white-space:normal;overflow-wrap:anywhere;font-size:.88em}
-#snl-tournament .tn-public-matchstage{padding:0 8px 6px;color:#c1cedb;text-align:center;font-size:.7em}
+#snl-tournament .tn-team-fixture-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.75em;color:#c1cedb}
 #snl-tournament .tn-schedule-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}
 #snl-tournament .tn-schedule-heading h3{margin:0}
 #snl-tournament .tn-team-filter{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9em}
@@ -347,3 +336,11 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament .tn-public-actions{gap:8px;flex-wrap:wrap}
 #snl-tournament .tn-downloads{margin:10px 0 16px}
 @media(max-width:680px){#snl-tournament .tn-public-matchups,#snl-tournament .tn-team-fixtures{grid-template-columns:1fr}#snl-tournament .tn-public-matchups{gap:14px}#snl-tournament .tn-team-filter{width:100%}#snl-tournament .tn-team-filter select{flex:1;min-width:0}}
+
+/* Public matchups share the approved TV artwork and club colors. */
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-field{height:clamp(108px,15vw,180px)}
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-half .tn-matchup-art{width:53%;height:auto;max-width:none;max-height:none;top:47%;object-fit:contain}
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-half.buffaloes .tn-matchup-art{width:61%}
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-half.maul .tn-matchup-art{width:59%}
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-name{font-size:.88em;padding:8px 10px 7px}
+#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-meta,#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-footer{font-size:.76em;padding:6px 9px}
