@@ -362,3 +362,11 @@ body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr:focus-visible{outline:3
 @media(min-width:1050px) and (max-height:800px){body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:100px}}
 @media(max-width:1049px){body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title title" "waiver results";gap:10px 18px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{justify-self:stretch;justify-content:center}}
 @media(max-width:540px){body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{gap:10px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{flex-direction:column;text-align:center;padding:8px 4px;gap:7px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:min(100%,112px)}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr strong{font-size:13px}}
+
+/* Original SNL softball emblem in the central scoreboard heading. */
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-heading{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.1vw,20px);text-align:left}
+body.tn-display #snl-tournament .tn-tv-heading .tn-tv-snl-logo{display:block;flex:none;width:clamp(58px,5.6vw,108px);height:auto;aspect-ratio:1;object-fit:contain}
+body.tn-display #snl-tournament .tn-tv-heading-copy{min-width:0}
+body.tn-display #snl-tournament .tn-tv-heading-copy h2{margin:0;line-height:1.12}
+body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;line-height:1.2}
+@media(max-width:540px){body.tn-display #snl-tournament .tn-tv-heading .tn-tv-snl-logo{width:54px}body.tn-display #snl-tournament .tn-tv-heading-copy h2{font-size:clamp(19px,5vw,26px)}}
