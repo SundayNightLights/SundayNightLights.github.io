@@ -344,3 +344,21 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-half.maul .tn-matchup-art{width:59%}
 #snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-name{font-size:.88em;padding:8px 10px 7px}
 #snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-meta,#snl-tournament.tn-public .tn-public-matchgrid .tn-matchup-footer{font-size:.76em;padding:6px 9px}
+
+
+/* TV header: keep two QR destinations at opposite edges and keep the event title centered. */
+body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"waiver title results";align-items:center;gap:clamp(12px,2.3vw,44px)}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-heading{grid-area:title;min-width:0;text-align:center}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{display:flex;align-items:center;gap:clamp(8px,1vw,16px);min-width:0;max-width:100%;padding:clamp(6px,.6vw,12px);border-radius:8px;border:2px solid;text-align:left}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:clamp(104px,8.5vw,152px);height:auto;aspect-ratio:1;background:#fff;border-radius:3px;flex:none}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr span{min-width:0;max-width:190px}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr strong{font-size:clamp(14px,1.1vw,23px);line-height:1.12;letter-spacing:.02em}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr small{font-size:clamp(11px,.83vw,16px);line-height:1.25}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr-waiver{grid-area:waiver;justify-self:start;background:#f5ce43;border-color:#f5ce43;color:#071d33}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr-waiver small{color:#26364a;font-weight:700}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr-results{grid-area:results;justify-self:end;flex-direction:row-reverse;text-align:right;background:#173d67;border-color:#8cbff3;color:#fff}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr-results small{color:#e2efff;font-weight:650}
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:1050px) and (max-height:800px){body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:100px}}
+@media(max-width:1049px){body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title title" "waiver results";gap:10px 18px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{justify-self:stretch;justify-content:center}}
+@media(max-width:540px){body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{gap:10px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{flex-direction:column;text-align:center;padding:8px 4px;gap:7px}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:min(100%,112px)}body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr strong{font-size:13px}}
