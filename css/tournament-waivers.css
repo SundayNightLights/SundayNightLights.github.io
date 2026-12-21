@@ -1,0 +1,28 @@
+#snl-tournament .tn-waiver-page{display:grid;gap:16px;max-width:960px;margin:auto}
+#snl-tournament .tn-waiver-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#snl-tournament .tn-waiver-hero h3{font-size:1.45em;margin-bottom:4px}
+#snl-tournament .tn-waiver-hero p{margin:4px 0}
+#snl-tournament .tn-waiver-pill{display:inline-block;background:#f5ce43;color:#071d33;font-size:.8rem;padding:5px 10px;border-radius:20px;font-weight:800;white-space:nowrap}
+#snl-tournament .tn-waiver-pill.is-checked{background:#c5f0d2;color:#104328}
+#snl-tournament .tn-waiver-notice{background:#142f48;border:1px solid #e2b943;border-left:4px solid #f5ce43;border-radius:8px;padding:16px}
+#snl-tournament .tn-waiver-notice p,#snl-tournament .tn-waiver-example p{margin:7px 0 0}
+#snl-tournament .tn-waiver-form-card{max-width:680px;width:100%;margin:auto}
+#snl-tournament .tn-waiver-form-card label,#snl-tournament .tn-waiver-share label,#snl-tournament .tn-waiver-filters label{font-weight:700;font-size:.9em}
+#snl-tournament .tn-waiver-form-card select{margin-top:6px}
+#snl-tournament .tn-waiver-example{padding:16px;background:#071d33;border:1px solid #48627a;border-radius:6px;margin:5px 0}
+#snl-tournament #tn-waiver-demo-result{margin:4px 0 0}
+#snl-tournament .tn-waiver-share-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+#snl-tournament .tn-waiver-qr{border:none;background:#fff;padding:0;display:block;line-height:0;border-radius:4px;width:148px;max-width:100%}
+#snl-tournament .tn-waiver-qr img{display:block;width:100%;height:auto}
+#snl-tournament .tn-waiver-link{display:flex;gap:6px;margin-top:8px}#snl-tournament .tn-waiver-link button{white-space:nowrap}
+#snl-tournament .tn-waiver-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+#snl-tournament .tn-waiver-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#snl-tournament .tn-waiver-records{display:grid;gap:8px}
+#snl-tournament .tn-waiver-record{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#071d33;border:1px solid #35516a;padding:12px;border-radius:6px;flex-wrap:wrap}
+#snl-tournament .tn-waiver-record small{display:block;color:#c1cedb;font-size:.8em}
+#snl-tournament .tn-waiver-record-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+#snl-tournament .tn-waiver-record-actions button{font-size:.8em;padding:6px 9px}
+@media(max-width:560px){#snl-tournament .tn-waiver-share-row{grid-template-columns:1fr;gap:10px}#snl-tournament .tn-waiver-filters{grid-template-columns:1fr}#snl-tournament .tn-waiver-link{flex-direction:column}#snl-tournament .tn-waiver-kpis div{font-size:.75em;padding:8px 4px}}
+#snl-tournament .tn-public-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#snl-tournament .tn-nav button[aria-pressed="true"]{background:#f5ce43;color:#071d33;border-color:#f5ce43}
+@media(max-width:540px){#snl-tournament .tn-public-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#snl-tournament .tn-public-tabs a{font-size:13px}}
