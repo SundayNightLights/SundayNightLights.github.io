@@ -1222,3 +1222,18 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .article-playoff-table thead{background:#102f4d;color:#fff;}
 .article-playoff-table tbody .bye-position{background:#ffdf1917;color:var(--yellow);font-weight:800;}
 @media(max-width:480px){.article-playoff-table :is(th,td){padding:9px 5px;}}
+
+
+/* Week 8 recap: authentic archive photography and a live, readable headline.
+   A later uploaded recap video can use the same full-bleed illustration layer. */
+.story.week8-recap{container-type:inline-size;background:linear-gradient(155deg,#16486b 0%,#081b30 30%,#06192b 68%,#020a14 100%);}
+.story.week8-recap .story-illustration,.story.week8-recap:hover .story-illustration{inset:0;overflow:hidden;transform:none;}
+.story.week8-recap .story-illustration img.recap-photo{position:absolute;inset:37% 0 0;width:100%;height:57%;max-width:none;object-fit:cover;object-position:center bottom;filter:none;transform:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%);}
+.story.week8-recap .story-illustration .recap-video{inset:0;object-position:center center;}
+.story.week8-recap:after{background:linear-gradient(180deg,rgba(6,25,43,.64) 0%,rgba(6,25,43,.28) 37%,transparent 55%,rgba(6,25,43,.15) 71%,#06192beb 91%,#030c17 100%);}
+.story.week8-recap .recap-cover-copy{position:absolute;top:12%;left:6%;right:6%;z-index:2;text-align:center;color:#fff;font-weight:950;line-height:.98;text-shadow:0 3px 9px #000;}
+.story.week8-recap .recap-record{display:block;color:var(--yellow);font-size:clamp(52px,27cqw,118px);font-style:italic;font-weight:950;letter-spacing:-.07em;margin:0 0 5%;line-height:.9;}
+.story.week8-recap .recap-cover-copy span{display:block;font-size:clamp(15px,8.7cqw,34px);font-weight:950;letter-spacing:-.04em;line-height:1.04;}
+.story.week8-recap .recap-photo-note{position:absolute;left:5%;bottom:26%;z-index:2;color:#fff;font-size:clamp(7px,3.1cqw,10px);font-weight:800;text-shadow:0 1px 4px #000,0 2px 4px #000;letter-spacing:.05em;}
+.story.week8-recap .story-bottom{padding:26px 13px 12px;background:none;}
+.story.week8-recap .story-bottom h3,.story.week8-recap .story-bottom small{text-shadow:0 2px 5px #000;}
