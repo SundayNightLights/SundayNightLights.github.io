@@ -389,3 +389,17 @@ body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;lin
  body.tn-display #snl-tournament .tn-tv-side :is(.tn-bracket-team,.tn-bracket-slot,.tn-bracket-meta,.tn-bracket-champion){min-height:0;padding-block:.22vh}
  body.tn-display #snl-tournament .tn-bracket-champion{margin-top:.3vh}
 }
+
+/* Scoreboard artwork focal points — use the original club artwork, not a new logo.
+   Anchor the identifiable faces rather than the center of the whole crest. */
+body.tn-display #snl-tournament .tn-matchup-half.team-fun .tn-matchup-art{
+ width:auto;height:235%;max-width:55%;top:48%;transform:translate(-50%,-25%) rotate(3deg)
+}
+body.tn-display #snl-tournament .tn-matchup-half.dinger-bringers .tn-matchup-art{
+ width:auto;height:290%;max-width:65%;top:47%;transform:translate(-39%,-23%) rotate(3deg)
+}
+body.tn-display #snl-tournament .tn-matchup-half.tru-hittaz .tn-matchup-art{
+ width:auto;height:255%;max-width:58%;top:47%;transform:translate(-50%,-23%) rotate(3deg)
+}
+body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-0 .tn-matchup-art{left:28%}
+body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-1 .tn-matchup-art{left:72%}
