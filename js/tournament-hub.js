@@ -182,9 +182,35 @@ function updateTicker(m){
  const track=ticker.firstElementChild,group=track.firstElementChild;
  const distance=group.scrollWidth;track.style.setProperty('--tn-ticker-duration',Math.max(20,distance/75)+'s');
 }
+// Measure after every score refresh or panel change. Each column can use
+// the full width of its grid track even when its text needs scaling.
+const displayObserver=mode==='scoreboard'?new ResizeObserver(fitScoreboard):null;
+function fitScoreboard(){
+ const layout=root.querySelector('.tn-tv-layout');
+ if(!layout)return;
+ const columns=Array.from(layout.children);
+ columns.forEach(el=>el.style.removeProperty('zoom'));
+ const ticker=root.querySelector('.tn-ticker');
+ const top=layout.getBoundingClientRect().top+root.scrollTop+window.scrollY;
+ const space=ticker.getBoundingClientRect().top-top-6;
+ const wide=matchMedia('(min-width:1050px), (orientation:landscape) and (min-width:700px)').matches;
+ if(!wide||space<=0)return;
+ for(const el of columns){
+  let scale=1;
+  for(let i=0;i<4;i++){
+   const height=el.getBoundingClientRect().height;
+   if(height<=space)break;
+   scale*=space/height*.99;
+   el.style.zoom=scale;
+  }
+ }
+}
 function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
  if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand"><strong>SNL</strong><small>UPDATES</small></span><div class="tn-ticker-viewport"></div></div>';
  root.querySelector('.tn-tv-content').innerHTML=displayPage(m);updateTicker(m);
+ displayObserver.disconnect();
+ root.querySelectorAll('.tn-tv-header,.tn-nav,.tn-ticker,.tn-tv-layout').forEach(el=>displayObserver.observe(el));
+ fitScoreboard();
  }else if(mode==='admin')root.innerHTML=adminPage(m);else renderPublic(m);
 }
 const baseHeaders=()=>({'apikey':config.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})});
@@ -204,7 +230,12 @@ function startRotation(){if(mode!=='scoreboard')return;if(rotationTimer!==null)c
 async function init(){
  const event=document.querySelector('.holiday-event');if(!event||root)return;
  root=document.createElement('section');root.id='snl-tournament';event.after(root);
- if(mode==='scoreboard')document.body.classList.add('tn-display');
+ if(mode==='scoreboard'){
+  document.body.classList.add('tn-display');
+  window.addEventListener('resize',fitScoreboard);
+  document.addEventListener('fullscreenchange',fitScoreboard);
+  document.fonts?.ready.then(fitScoreboard);
+ }
  else if(mode!=='admin'){overviewEvent=event;root.addEventListener('click',publicTabClick);root.addEventListener('change',publicTeamChange);const syncTab=()=>showPublicTab(tabFromHash(),true);window.addEventListener('popstate',syncTab);window.addEventListener('hashchange',syncTab);}
  root.addEventListener('submit',submit);root.addEventListener('click',click);if(mode==='admin'&&W){root.addEventListener('change',e=>W.change(e,root));root.addEventListener('input',e=>{if(e.target.id==='tn-waiver-search')W.change(e,root)})}
  render();

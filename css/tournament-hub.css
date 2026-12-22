@@ -370,3 +370,22 @@ body.tn-display #snl-tournament .tn-tv-heading-copy{min-width:0}
 body.tn-display #snl-tournament .tn-tv-heading-copy h2{margin:0;line-height:1.12}
 body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;line-height:1.2}
 @media(max-width:540px){body.tn-display #snl-tournament .tn-tv-heading .tn-tv-snl-logo{width:54px}body.tn-display #snl-tournament .tn-tv-heading-copy h2{font-size:clamp(19px,5vw,26px)}}
+
+/* Venue display: keep both columns above the fixed ticker. */
+@media (min-width:1050px), (orientation:landscape) and (min-width:700px) {
+ body.tn-display #snl-tournament{padding-block:1vh 0;--tn-ticker-height:clamp(42px,8vh,116px)}
+ body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:"waiver title results";gap:1vw;margin:0}
+ body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{padding:.5vh;gap:.6vw}
+ body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr img{width:min(10vh,144px);height:auto}
+ body.tn-display #snl-tournament .tn-nav{margin:.5vh 0;padding:0;position:static}
+ body.tn-display #snl-tournament .tn-nav :is(button,a){padding:.4vh .7vw;min-height:0}
+ body.tn-display #snl-tournament .tn-tv-layout{grid-template-areas:"schedule updates";grid-template-columns:repeat(2,minmax(0,1fr));gap:.65vw}
+ body.tn-display #snl-tournament .tn-tv-layout :is(.tn-card,.tn-tv-side){padding:.75vh;margin:0}
+ body.tn-display #snl-tournament .tn-tv-layout h3{margin:.4vh 0;line-height:1.15}
+ body.tn-display #snl-tournament .tn-tv-schedule :is(th,td){padding:.46vh .25vw;line-height:1.12}
+ body.tn-display #snl-tournament .tn-tv-schedule small{margin-top:.15vh}
+ body.tn-display #snl-tournament .tn-tv-note{margin:.5vh 0 0}
+ body.tn-display #snl-tournament .tn-tv-side .tn-brackets{grid-template-columns:1fr;gap:.6vh}
+ body.tn-display #snl-tournament .tn-tv-side :is(.tn-bracket-team,.tn-bracket-slot,.tn-bracket-meta,.tn-bracket-champion){min-height:0;padding-block:.22vh}
+ body.tn-display #snl-tournament .tn-bracket-champion{margin-top:.3vh}
+}
