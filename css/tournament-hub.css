@@ -403,3 +403,27 @@ body.tn-display #snl-tournament .tn-matchup-half.tru-hittaz .tn-matchup-art{
 }
 body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-0 .tn-matchup-art{left:28%}
 body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-1 .tn-matchup-art{left:72%}
+
+/* Broadcast columns share one canvas: no outer schedule frame or side-panel box. */
+body.tn-display #snl-tournament .tn-tv-layout > :is(.tn-tv-schedule,.tn-tv-side){
+ background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0
+}
+body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-schedule > h3,
+body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > h3,
+body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > .tn-tv-info > h3{
+ font-size:1.03em;line-height:1.2;letter-spacing:.025em;margin:0 0 .4em
+}
+body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > .tn-tv-info > h3:not(:first-child){
+ margin-top:.5em
+}
+body.tn-display #snl-tournament .tn-tv-schedule > table{
+ background:transparent
+}
+body.tn-display #snl-tournament .tn-tv-schedule thead th{
+ background:#102b45;border-bottom:1px solid #456079;padding-block:.45em
+}
+body.tn-display #snl-tournament .tn-tv-schedule tbody th,
+body.tn-display #snl-tournament .tn-tv-schedule tbody td{
+ border-bottom:1px solid #35516a
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-note{margin-top:.5em}
