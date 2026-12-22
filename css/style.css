@@ -1255,7 +1255,7 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
    Full-size portrait art needs no separate mask or background strip. The original
    non-portrait holiday flyer keeps its feathered same-art backing to preserve all details. */
 .stories-viewport .stories > .story {
-  --story-footer-fade:linear-gradient(to bottom,transparent 49%,rgba(6,25,43,.07) 58%,rgba(6,25,43,.24) 67%,rgba(6,25,43,.50) 78%,rgba(6,25,43,.79) 90%,rgba(6,25,43,.98) 100%);
+  --story-footer-fade:linear-gradient(to bottom,transparent 49%,rgba(3,12,22,.12) 60%,rgba(3,12,22,.40) 70%,rgba(3,12,22,.72) 80%,rgba(3,12,22,.94) 90%,#030c16 100%);
 }
 .stories-viewport .stories > .story::after{background:var(--story-footer-fade);}
 .stories-viewport .stories > .story:not(.holiday-tournament) .story-illustration,
