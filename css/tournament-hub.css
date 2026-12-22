@@ -464,3 +464,5 @@ body.tn-display #snl-tournament .tn-ticker :is(.tn-team-text,.tn-ticker-label,.t
 @keyframes tn-ticker-paint-scroll{from{left:0}to{left:var(--tn-ticker-end,-100vw)}}
 body.tn-display #snl-tournament .tn-ticker-track{position:relative;transform:none;animation-name:tn-ticker-paint-scroll;animation-timing-function:steps(var(--tn-ticker-steps,3000),end);will-change:auto}
 @media(prefers-reduced-motion:reduce){body.tn-display #snl-tournament .tn-ticker-track{animation:none}}
+
+body.tn-display #snl-tournament .tn-tv-layout h3{font-family:inherit;font-size:1.03em;font-weight:800;line-height:1.2;letter-spacing:.025em}
