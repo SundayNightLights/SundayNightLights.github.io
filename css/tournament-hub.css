@@ -436,7 +436,7 @@ body.tn-display #snl-tournament .tn-tv-side > p.tn-muted{
 body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half{
  --tn-art-height:310%;--tn-art-max:56%;--tn-art-x:50%;--tn-art-y:50%;--tn-art-top:47%
 }
-body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.buffaloes{--tn-art-height:340%;--tn-art-max:61%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.buffaloes{--tn-art-height:340%;--tn-art-max:61%;--tn-art-top:57%}
 body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.maul{--tn-art-height:340%;--tn-art-max:59%}
 body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.team-fun{--tn-art-height:235%;--tn-art-max:55%;--tn-art-y:25%;--tn-art-top:48%}
 body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.dinger-bringers{--tn-art-height:290%;--tn-art-max:65%;--tn-art-x:39%;--tn-art-y:23%}
