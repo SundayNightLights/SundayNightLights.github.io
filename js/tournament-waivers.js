@@ -16,7 +16,7 @@ const paragraphs=items=>(items||[]).map(x=>'<p>'+esc(x)+'</p>').join('');
 const bullets=items=>items?.length?'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
 const dateFmt=x=>new Date(x).toLocaleString('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 let gate=false,checkingGate=false,gateIssue=false,dirty=false,pendingPayload=null,sending=false,complete=false,uncertain=false,rows=[],loaded=false,loading=false,working=false,filter='',search='',message='',detail=null,detailAudit=[],requestId=0;
-const statusLabel=()=>gate?'Complete before playing':gateIssue?'Waiver connection unavailable':'Review waiver · signing closed';
+const statusLabel=()=>gate?'Complete Before Playing':gateIssue?'Waiver Connection Unavailable':'Review Waiver · Signing Closed';
 const timeoutSignal=ms=>typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(ms):undefined;
 const auditTable='/rest/v1/snl_holiday_2026_waiver_audit';
 const shareUrl=team=>'https://wa.me/?text='+encodeURIComponent('SNL Holiday Tournament: Please complete your waiver before playing. '+link(team));
