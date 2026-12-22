@@ -207,7 +207,7 @@ function fitScoreboard(){
  if(!layout)return;
  fitTicker();
  const columns=Array.from(layout.children);
- columns.forEach(el=>{el.style.removeProperty('zoom');el.querySelectorAll('.tn-tv-note, :scope > p.tn-muted').forEach(note=>note.style.removeProperty('font-size'));});
+ columns.forEach(el=>{el.style.removeProperty('zoom');el.querySelectorAll('.tn-tv-note, :scope > p.tn-muted, h3').forEach(note=>note.style.removeProperty('font-size'));});
  const ticker=root.querySelector('.tn-ticker');
  const top=layout.getBoundingClientRect().top+root.scrollTop+window.scrollY;
  const space=ticker.getBoundingClientRect().top-top-6;
@@ -225,6 +225,8 @@ function fitScoreboard(){
  // Match the rendered footnote size across independently fitted columns.
  const notes=columns.flatMap(el=>Array.from(el.querySelectorAll('.tn-tv-note, :scope > p.tn-muted')).map(note=>({note,scale:Number(el.style.zoom)||1})));
  if(notes.length){const size=Math.min(...notes.map(({note,scale})=>parseFloat(getComputedStyle(note).fontSize)*scale));for(const {note,scale} of notes)note.style.fontSize=(size/scale)+'px';}
+ const headings=columns.flatMap(el=>Array.from(el.querySelectorAll('h3')).map(note=>({note,scale:Number(el.style.zoom)||1})));
+ if(headings.length){const size=Math.min(...headings.map(({note,scale})=>parseFloat(getComputedStyle(note).fontSize)*scale));for(const {note,scale} of headings)note.style.fontSize=(size/scale)+'px';}
 }
 function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
  if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand"><strong>SNL</strong><small>UPDATES</small></span><div class="tn-ticker-viewport"></div></div>';
