@@ -86,3 +86,9 @@
  #snl-tournament .tn-waiver-record-actions button{flex:1}
  #snl-tournament .tn-waiver-link a{justify-content:center}
 }
+
+#snl-tournament .tn-signature{min-width:0}
+#snl-tournament .tn-sign-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
+#snl-tournament #tn-live-waiver-form .tn-sign-actions button{width:auto;min-height:44px;padding:5px 2px;background:transparent;color:#fff;border:0;box-shadow:none;font-size:.875rem;font-weight:500;text-transform:none;text-decoration:underline;text-underline-offset:3px}
+#snl-tournament #tn-live-waiver-form button[data-switch-signature]{margin-left:auto;color:#f5ce43}
+#snl-tournament .tn-sign-actions button:focus-visible{outline:2px solid white;outline-offset:2px}
