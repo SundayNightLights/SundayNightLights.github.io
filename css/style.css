@@ -1244,3 +1244,14 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story:is(.week4,.week6):after{background:linear-gradient(to bottom,transparent 62%,rgba(6,25,43,.14) 75%,rgba(6,25,43,.6) 91%,#06192b 100%);}
 .story:is(.week4,.week6) .story-bottom{padding:26px 13px 12px;background:none;}
 .story:is(.week4,.week6) .story-bottom h3,.story:is(.week4,.week6) .story-bottom small{text-shadow:0 1px 3px #000,0 2px 7px #000;}
+
+/* Keep the Week 8 cover's editorial title visible over the existing video, too. */
+.story.week8{container-type:inline-size;}
+.story.week8.week8-playing .story-illustration::after{
+  content:"BEFORE THE BREAK";position:absolute;top:8%;left:5%;right:5%;
+  z-index:2;color:var(--yellow);font-size:clamp(18px,7cqw,32px);
+  line-height:1.03;font-style:italic;font-weight:950;letter-spacing:-.035em;
+  text-shadow:0 2px 4px #06192b,0 3px 12px #06192b;
+  padding:8px 0 10px;border-bottom:3px solid var(--yellow);pointer-events:none;
+  background:linear-gradient(90deg,#06192bbc,transparent);
+}
