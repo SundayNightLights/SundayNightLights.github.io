@@ -1255,3 +1255,29 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
   padding:8px 0 10px;border-bottom:3px solid var(--yellow);pointer-events:none;
   background:linear-gradient(90deg,#06192bbc,transparent);
 }
+
+/* Featured carousel: one uninterrupted media layer and one shared footer fade.
+   Full-size portrait art needs no separate mask or background strip. The original
+   non-portrait holiday flyer keeps its feathered same-art backing to preserve all details. */
+.stories-viewport .stories > .story {
+  --story-footer-fade:linear-gradient(to bottom,transparent 61%,rgba(6,25,43,.10) 72%,rgba(6,25,43,.34) 82%,rgba(6,25,43,.68) 94%,rgba(6,25,43,.94) 100%);
+}
+.stories-viewport .stories > .story::after{background:var(--story-footer-fade);}
+.stories-viewport .stories > .story:not(.holiday-tournament) .story-illustration,
+.stories-viewport .stories > .story:not(.holiday-tournament):hover .story-illustration{
+  inset:0;overflow:hidden;transform:none;background:#06192b;
+}
+.stories-viewport .stories > .story:not(.holiday-tournament) .story-illustration :is(img.story-poster,video.story-video){
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:center top;transform:none;padding:0;
+  -webkit-mask-image:none;mask-image:none;
+}
+.stories-viewport .stories > .story.fnl-launch .story-illustration::before{content:none;}
+.stories-viewport .stories > .story .story-bottom{padding:26px 13px 12px;background:none;}
+.stories-viewport .stories > .story .story-bottom :is(h3,small,.story-event-date){text-shadow:0 1px 3px #000,0 2px 7px #000;}
+.stories-viewport .stories > .story.week8-recap::after{
+  background:linear-gradient(to bottom,rgba(6,25,43,.64),transparent 55%),var(--story-footer-fade);
+}
+.stories-viewport .stories > .story.week8-recap .story-illustration img.recap-photo{
+  height:63%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%);mask-image:linear-gradient(to bottom,transparent,#000 16%);
+}
