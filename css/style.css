@@ -1238,21 +1238,9 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .story.week8-recap .story-bottom{padding:26px 13px 12px;background:none;}
 .story.week8-recap .story-bottom h3,.story.week8-recap .story-bottom small{text-shadow:0 2px 5px #000;}
 
-/* Week 4 and 6: keep original media, suppress embedded footer copy beneath the live headline. */
-.story:is(.week4,.week6) .story-illustration{
-  background:#06192b;
-}
-.story:is(.week4,.week6) .story-illustration :is(img.story-poster,video.story-video){
-  -webkit-mask-image:linear-gradient(to bottom,#000 72%,#000 77%,transparent 88%);
-  mask-image:linear-gradient(to bottom,#000 72%,#000 77%,transparent 88%);
-}
-/* The original Week 6 poster already carries HALFWAY HOME; give its moving footage a matching editorial title. */
-.story.week6{container-type:inline-size;}
-.story.week6.week6-playing .story-illustration::after{
-  content:"THE SECOND HALF";
-  position:absolute;top:15%;left:6%;right:6%;z-index:2;
-  color:#ffde19;font-size:clamp(22px,12cqw,48px);font-weight:950;
-  font-style:italic;line-height:1.02;letter-spacing:-.035em;
-  text-shadow:0 2px 5px #06192b,0 3px 12px #06192b;
-  pointer-events:none;
-}
+/* Week 4 and 6: original artwork, clean cover-first playback. */
+.story.week4 .story-illustration video.week4-preview{opacity:0;pointer-events:none;}
+.story.week4.week4-playing .story-illustration video.week4-preview{opacity:1;}
+.story:is(.week4,.week6):after{background:linear-gradient(to bottom,transparent 62%,rgba(6,25,43,.14) 75%,rgba(6,25,43,.6) 91%,#06192b 100%);}
+.story:is(.week4,.week6) .story-bottom{padding:26px 13px 12px;background:none;}
+.story:is(.week4,.week6) .story-bottom h3,.story:is(.week4,.week6) .story-bottom small{text-shadow:0 1px 3px #000,0 2px 7px #000;}
