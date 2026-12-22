@@ -196,7 +196,8 @@ function fitTicker(){
  if(distance<=0)return;
  // Step at physical-pixel intervals while maintaining continuous linear travel.
  track.style.setProperty('--tn-ticker-steps',String(Math.max(1,Math.round(distance*dpr))));
- track.style.setProperty('--tn-ticker-duration',Math.max(12,distance/55)+'s');
+ track.style.setProperty('--tn-ticker-end',(-Math.round(distance*dpr)/dpr)+'px');
+ track.style.setProperty('--tn-ticker-duration',Math.max(12,distance/36)+'s');
 }
 // Measure after every score refresh or panel change. Each column can use
 // the full width of its grid track even when its text needs scaling.
