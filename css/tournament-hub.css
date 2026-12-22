@@ -234,15 +234,8 @@ body.tn-display #snl-tournament .tn-tv-content{width:100%}
 body.tn-display #snl-tournament .tn-tv-layout{width:100%;max-width:none;justify-items:stretch;gap:clamp(6px,.65vw,12px)}
 body.tn-display #snl-tournament .tn-tv-side,body.tn-display #snl-tournament .tn-tv-schedule{width:100%;max-width:none;margin-inline:0}
 body.tn-display #snl-tournament .tn-tv-info,body.tn-display #snl-tournament .tn-tv-info .tn-games,body.tn-display #snl-tournament .tn-matchup{width:100%;max-width:none;margin-inline:0}
-body.tn-display #snl-tournament .tn-matchup-half .tn-matchup-art{width:53%;height:auto;max-width:none;max-height:none;top:47%;object-fit:contain}
-body.tn-display #snl-tournament .tn-matchup-half.side-0 .tn-matchup-art{left:24%}
-body.tn-display #snl-tournament .tn-matchup-half.side-1 .tn-matchup-art{left:76%}
-body.tn-display #snl-tournament .tn-matchup.is-final .tn-matchup-art{width:48%}
 @media(min-width:1050px){
  body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-field{height:clamp(92px,14vh,178px)}
- body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half .tn-matchup-art{width:55%}
- body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half.buffaloes .tn-matchup-art{width:61%}
- body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-half.maul .tn-matchup-art{width:59%}
 }
 @media(min-width:1050px) and (max-height:800px){
  body.tn-display #snl-tournament .tn-tv-info .tn-games-current .tn-matchup-field{height:clamp(68px,10.8vh,94px)}
@@ -390,20 +383,6 @@ body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;lin
  body.tn-display #snl-tournament .tn-bracket-champion{margin-top:.3vh}
 }
 
-/* Scoreboard artwork focal points — use the original club artwork, not a new logo.
-   Anchor the identifiable faces rather than the center of the whole crest. */
-body.tn-display #snl-tournament .tn-matchup-half.team-fun .tn-matchup-art{
- width:auto;height:235%;max-width:55%;top:48%;transform:translate(-50%,-25%) rotate(3deg)
-}
-body.tn-display #snl-tournament .tn-matchup-half.dinger-bringers .tn-matchup-art{
- width:auto;height:290%;max-width:65%;top:47%;transform:translate(-39%,-23%) rotate(3deg)
-}
-body.tn-display #snl-tournament .tn-matchup-half.tru-hittaz .tn-matchup-art{
- width:auto;height:255%;max-width:58%;top:47%;transform:translate(-50%,-23%) rotate(3deg)
-}
-body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-0 .tn-matchup-art{left:28%}
-body.tn-display #snl-tournament .tn-matchup-half.team-fun.side-1 .tn-matchup-art{left:72%}
-
 /* Broadcast columns share one canvas: no outer schedule frame or side-panel box. */
 body.tn-display #snl-tournament .tn-tv-layout > :is(.tn-tv-schedule,.tn-tv-side){
  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0
@@ -427,3 +406,55 @@ body.tn-display #snl-tournament .tn-tv-schedule tbody td{
  border-bottom:1px solid #35516a
 }
 body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-note{margin-top:.5em}
+
+/* Venue fixtures: identical name/logo/score column alignment in every game state. */
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-match{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;line-height:1.12
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team{
+ display:grid;grid-template-columns:minmax(0,1fr) 2.2em;align-items:center;gap:.3em;min-width:0;padding:.07em 0
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team .tn-team-mark{
+ display:flex;flex-direction:row;align-items:center;text-align:left;gap:.36em
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team .tn-team-text{ text-align:left;line-height:1.15 }
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team .tn-team-logo{
+ width:1.35em;height:1.35em;flex-basis:1.35em
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team-score{
+ color:#d5e1ee;text-align:right;font-size:.95em;font-weight:800;font-variant-numeric:tabular-nums;padding-right:.1em
+}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-team-score.is-winner{color:#f5ce43}
+body.tn-display #snl-tournament .tn-tv-schedule .tn-tv-game-status{margin-top:.12em;line-height:1.05}
+body.tn-display #snl-tournament .tn-tv-schedule td+td{border-left:1px solid #35516a}
+body.tn-display #snl-tournament .tn-tv-side > p.tn-muted{
+ font-size:.76em;font-weight:400;line-height:1.45;margin:.5em 0 0
+}
+
+/* Artwork uses the same club-specific focal point at every fixture status.
+   Scale by field height with a width cap so cards retain their approved split. */
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half{
+ --tn-art-height:310%;--tn-art-max:56%;--tn-art-x:50%;--tn-art-y:50%;--tn-art-top:47%
+}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.buffaloes{--tn-art-height:340%;--tn-art-max:61%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.maul{--tn-art-height:340%;--tn-art-max:59%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.team-fun{--tn-art-height:235%;--tn-art-max:55%;--tn-art-y:25%;--tn-art-top:48%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.dinger-bringers{--tn-art-height:290%;--tn-art-max:65%;--tn-art-x:39%;--tn-art-y:23%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.tru-hittaz{--tn-art-height:255%;--tn-art-max:58%;--tn-art-y:23%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half .tn-matchup-art{
+ width:auto;height:var(--tn-art-height);max-width:var(--tn-art-max);max-height:none;top:var(--tn-art-top);
+ transform:translate(calc(-1 * var(--tn-art-x)),calc(-1 * var(--tn-art-y))) rotate(3deg)
+}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.side-0 .tn-matchup-art{left:24%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.side-1 .tn-matchup-art{left:76%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.team-fun.side-0 .tn-matchup-art{left:28%}
+body.tn-display #snl-tournament .tn-tv-info .tn-matchup .tn-matchup-half.team-fun.side-1 .tn-matchup-art{left:72%}
+
+/* A continuously moving ticker with pixel-aligned motion and clean text. */
+body.tn-display #snl-tournament .tn-ticker-track{
+ will-change:auto;animation-timing-function:steps(var(--tn-ticker-steps,3000),end)
+}
+body.tn-display #snl-tournament .tn-ticker:hover .tn-ticker-track{animation-play-state:running}
+body.tn-display #snl-tournament .tn-ticker :is(.tn-team-text,.tn-ticker-label,.tn-ticker-game-status,.tn-ticker-score,.tn-ticker-body){
+ text-shadow:none;filter:none;font-weight:800
+}
