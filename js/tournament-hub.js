@@ -34,7 +34,7 @@ const rules="<div class=\"tn-scroll\"><table><thead><tr><th>Rule</th><th>Round R
 function header(m){const title='<h2>TOURNAMENT CENTRAL</h2>';if(mode==='admin')return '<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>'+title+'<p>December 27, 2026 · Markham Sports Dome · 6:30 PM–2:15 AM</p><div class="tn-status" role="status">'+esc(status)+' · '+m.finals+' / 18 results</div>';const event=mode==='scoreboard'?'<p class="tn-muted">SUNDAY NIGHT LIGHTS · THIRD ANNUAL HOLIDAY TOURNAMENT</p>':'';const warning=status.startsWith('Score service unavailable')?'<p class="tn-muted" role="status">Results temporarily unavailable · showing last loaded information</p>':'';return event+title+warning}
 const publicTabs=[['overview','Overview'],['schedule','Schedule'],['standings','Standings'],['playoffs','Playoffs'],['rules','Rules'],['waivers','Waivers']];
 const tabFromHash=()=>publicTabs.find(([key])=>location.hash==='#tn-'+key)?.[0]||'schedule';
-let overviewEvent=null,publicTab=tabFromHash();
+let publicTab=tabFromHash();
 let selectedTeam='';
 function publicMatchups(m){
  const timing=displayTiming(m);
@@ -51,7 +51,7 @@ function teamSchedule(m){
 }
 function publicSchedule(m){
  const teams=Object.entries(m.names).sort((a,b)=>a[1].localeCompare(b[1],'en',{sensitivity:'base'}));
- return publicMatchups(m)+'<div class="tn-schedule-heading"><h3>Schedule &amp; Results</h3><label class="tn-team-filter">Team <select data-tn-team><option value="">All Teams</option>'+teams.map(([id,n])=>'<option value="'+esc(id)+'"'+(selectedTeam===id?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label></div>'+(selectedTeam?teamSchedule(m):schedule(m));
+ return publicMatchups(m)+'<div class="tn-schedule-heading"><h3>Schedule &amp; Results</h3>'+pdfLink('schedule')+'<label class="tn-team-filter">Team <select data-tn-team><option value="">All Teams</option>'+teams.map(([id,n])=>'<option value="'+esc(id)+'"'+(selectedTeam===id?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label></div>'+(selectedTeam?teamSchedule(m):schedule(m));
 }
 function publicTeamChange(e){
  if(!e.target.matches('[data-tn-team]'))return;
@@ -59,20 +59,46 @@ function publicTeamChange(e){
  root.querySelector('[data-tn-team]')?.focus({preventScroll:true});
 }
 
+const tournamentPDFs={
+ schedule:['Tournament Schedule','holiday-2026-schedule.pdf?v=20261222-logos'],
+ rules:['Tournament Rules','holiday-2026-rules.pdf'],
+ waiver:['Participant Waiver','holiday-2026-waiver-v1.2.pdf?v=final'],
+ backup:['Backup Score Sheet','holiday-2026-backup-scores.pdf?v=20261222-logos']
+};
+function pdfLink(key){
+ const [title,file]=tournamentPDFs[key];
+ return '<a href="assets/tournament/'+file+'" target="_blank" rel="noopener">'+title+' (PDF) ↗</a>';
+}
+function documentMenu(admin=false){
+ const keys=admin?['backup','schedule','rules']:['schedule','rules','waiver'];
+ return '<details class="tn-docs"><summary>'+(admin?'Admin Documents':'Tournament Documents')+'</summary><div class="tn-tools">'+keys.map(pdfLink).join('')+'</div></details>';
+}
+function tournamentOverview(m){
+ const pods=Object.entries(E.pods).map(([key,ids],i)=>
+  '<section class="tn-card"><h3>Pod '+(i+1)+' · Diamond '+(i+1)+(i?' Far':' Near')+'</h3><ul class="tn-roster-list">'+
+  [...ids].sort((a,b)=>m.names[a].localeCompare(m.names[b])).map(id=>'<li>'+teamMark(m,id)+'</li>').join('')+'</ul></section>').join('');
+ return '<div class="tn-card"><h3>Sunday, December 27, 2026 · 6:30 PM</h3><p>Markham Sports Dome · McCowan Road &amp; 14th Avenue</p>'+
+ '<div class="tn-tools"><a class="tn-primary" href="#tn-waivers" data-tn-tab="waivers">Sign Waiver</a><a href="#tn-schedule" data-tn-tab="schedule">View Schedule</a></div></div>'+
+ '<section class="tn-section"><h3>Tournament Format</h3><p>8 teams · 18 games · 4 games guaranteed per team</p><p>Each team plays the other three teams in its pod. The top two teams in each pod advance to the Championship Semifinals. The remaining teams play in the Consolation Semifinals.</p></section>'+
+ '<h3>Teams &amp; Pods</h3><div class="tn-grid">'+pods+'</div>'+
+ (m.prizes.some(Number.isInteger)?'<section class="tn-section"><h3>Prize Winners</h3>'+prizes(m)+'</section>':'')+
+ '<div class="tn-section tn-tools"><a href="article.html?id=holiday-tournament">Tournament Announcement</a><a href="assets/story-holiday-tournament.webp" target="_blank" rel="noopener">View Poster ↗</a></div>';
+}
 function publicPage(){
- return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav><div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div><div class="tn-public-actions"><a href="assets/tournament/holiday-2026-schedule.pdf?v=20261222-logos" download>Tournament Schedule (PDF)</a><a href="assets/tournament/holiday-2026-backup-scores.pdf?v=20261222-logos" download>Backup Score Sheet (PDF)</a><a href="'+path+'?view=admin">League Admin Sign-In</a></div>';
+ return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><div class="tn-tools"><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a><a href="'+path+'?view=admin">League Admin Sign-In</a></div></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav>'+documentMenu()+'<div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div>';
 }
 function showPublicTab(key,scroll=false){
  publicTab=publicTabs.some(([id])=>id===key)?key:'schedule';
- root.querySelectorAll('[data-tn-tab]').forEach(a=>{const active=a.dataset.tnTab===publicTab;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ root.querySelectorAll('.tn-public-tabs [data-tn-tab]').forEach(a=>{const active=a.dataset.tnTab===publicTab;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  root.querySelectorAll('.tn-public-panel').forEach(panel=>{panel.hidden=panel.id!=='tn-'+publicTab;});
+ if(scroll)root.querySelector('.tn-docs').open=false;
  if(scroll&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
 }
 function renderPublic(m){
  if(!root.querySelector('.tn-public-tabs')){
   root.classList.add('tn-public');
   root.innerHTML=publicPage();
-  if(overviewEvent)root.querySelector('#tn-overview').prepend(overviewEvent);
+
   showPublicTab(publicTab);
  }
  const warning=root.querySelector('#tn-public-warning'),unavailable=status.startsWith('Score service unavailable');
@@ -80,11 +106,11 @@ function renderPublic(m){
  warning.textContent=unavailable?'Results temporarily unavailable · showing last loaded information':'';
  if(unavailable){warning.className='tn-status';warning.setAttribute('role','status');}
  const views={
-  overview:'<div class="tn-kpis">'+[['8','Teams'],['18','Games'],['4','Guaranteed'],['2','Diamonds']].map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div><h3>Prize Winners</h3>'+prizes(m),
+  overview:tournamentOverview(m),
   schedule:publicSchedule(m),
   standings:'<h3>Pod Standings</h3>'+tables(m),
   playoffs:'<h3>Playoff Brackets</h3>'+brackets(m),
-  rules:'<h3>Tournament Rules</h3><div class="tn-downloads"><a class="tn-primary" href="assets/tournament/holiday-2026-rules.pdf" download>Download Tournament Rules (PDF)</a></div>'+rules,
+  rules:'<h3>Tournament Rules</h3><div class="tn-downloads">'+pdfLink('rules')+'</div>'+rules,
   waivers:W?W.publicMarkup():'<h3>Tournament Waiver</h3><p>Official waiver in progress.</p>'
  };
  for(const [key,markup] of Object.entries(views)){
@@ -147,11 +173,11 @@ function displayPage(m){
  ];
  const panelIndex=screen%panels.length;
  const panel=panels[panelIndex].html;
- return '<div class="tn-tv-header tn-tv-dual-qr"><a class="tn-tv-qr tn-tv-qr-waiver" href="'+path+'#tn-waivers"><img src="assets/tournament/holiday-waiver-qr.svg" alt="QR code for tournament waiver" width="144" height="144"><span><strong>SCAN FOR WAIVER</strong><small>'+esc(W?W.statusLabel():'Review Waiver · Signing Closed')+'</small></span></a><div class="tn-tv-heading"><img class="tn-tv-snl-logo" src="assets/snl-ball-white-only-v2.svg" alt="SNL softball logo" width="108" height="108"><div class="tn-tv-heading-copy">'+header(m)+'</div></div><a class="tn-tv-qr tn-tv-qr-results" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for tournament results" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Scores · Standings · Brackets</small></span></a></div><div class="tn-nav"><button data-fullscreen>Full screen</button><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout"><aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside>'+displaySchedule(m,timing)+'</div>';
+ return '<div class="tn-tv-header tn-tv-dual-qr"><a class="tn-tv-qr tn-tv-qr-waiver" href="'+path+'#tn-waivers"><img src="assets/tournament/holiday-waiver-qr.svg" alt="QR code for tournament waiver" width="144" height="144"><span><strong>SCAN FOR WAIVER</strong><small>'+esc(W?W.statusLabel():'Review Waiver · Signing Closed')+'</small></span></a><div class="tn-tv-heading"><img class="tn-tv-snl-logo" src="assets/snl-ball-white-only-v2.svg" alt="SNL softball logo" width="108" height="108"><div class="tn-tv-heading-copy">'+header(m)+'</div></div><a class="tn-tv-qr tn-tv-qr-results" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for tournament results" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Scores · Standings · Brackets</small></span></a></div><div class="tn-nav"><button data-fullscreen>'+(document.fullscreenElement?'Exit Full Screen':'Full Screen')+'</button><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button><a href="'+path+'">Exit display</a></div><div class="tn-tv-layout"><aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside>'+displaySchedule(m,timing)+'</div>';
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized league administrators and scorekeepers</h3><form class="tn-form" id="tn-login"><label>Username<input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
-const nav=header(m)+'<div class="tn-nav"><button type="button" data-admin-scores aria-pressed="'+(!waiverAdminActive)+'">Scores</button>'+(W&&waiverAuthorized?'<button type="button" data-admin-waivers aria-pressed="'+waiverAdminActive+'">Waivers</button>':'')+'<button data-logout>Sign out</button><a href="'+path+'">Public tournament</a><a href="assets/tournament/holiday-2026-backup-scores.pdf?v=20261222-logos" download>Backup Score Sheet (PDF)</a></div>';
+const nav=header(m)+'<div class="tn-nav"><button type="button" data-admin-scores aria-pressed="'+(!waiverAdminActive)+'">Score Entry</button>'+(W&&waiverAuthorized?'<button type="button" data-admin-waivers aria-pressed="'+waiverAdminActive+'">Waiver Management</button>':'')+'<button data-logout>Sign out</button><a href="'+path+'">Public tournament</a></div>'+documentMenu(true);
 if(waiverAdminActive&&W&&waiverAuthorized)return nav+W.adminMarkup();
 const stage=(title,games)=>'<section class="tn-section"><h3>'+title+'</h3><div class="tn-grid">'+games.map(g=>'<div class="tn-card">'+game(m,g)+(Number.isInteger(g.a)&&Number.isInteger(g.b)?'<form class="tn-form" data-game="'+g.id+'"><label>'+side(m,g,0)+'<input type="number" name="sa" min="0" max="999" required value="'+(g.final?g.sa:'')+'"></label><label>'+side(m,g,1)+'<input type="number" name="sb" min="0" max="999" required value="'+(g.final?g.sb:'')+'"></label>'+(g.homeFixed?'':'<label>Home team (coin toss)<select name="home" required><option value="">Select home team</option>'+[g.a,g.b].map(id=>'<option value="'+id+'" '+(g.home===id?'selected':'')+'>'+name(m,id)+'</option>').join('')+'</select></label>')+'<button class="tn-primary">Save final score</button>'+(g.final?'<button type="button" data-clear="'+g.id+'">Clear result</button>':'')+'</form>':'<p>Awaiting qualifying results.</p>')+'</div>').join('')+'</div></section>';
 const notice=m.pending.length?'<div class="tn-card tn-section" style="background:var(--tn-yellow);color:#071d33;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong role="status">'+(m.pending.length===1?'A standings tie needs an official draw.':m.pending.length+' standings ties need official draws.')+'</strong><button type="button" data-resolve-tie aria-controls="tn-draws" style="background:#071d33;color:white">Resolve Tie</button></div>':'';
@@ -281,14 +307,18 @@ let rotationTimer=null;
 function startRotation(){if(mode!=='scoreboard')return;if(rotationTimer!==null)clearInterval(rotationTimer);rotationTimer=setInterval(()=>{screen=(screen+1)%3;render()},18000)}
 async function init(){
  const event=document.querySelector('.holiday-event');if(!event||root)return;
- root=document.createElement('section');root.id='snl-tournament';event.after(root);
+ root=document.createElement('section');root.id='snl-tournament';event.replaceWith(root);
  if(mode==='scoreboard'){
   document.body.classList.add('tn-display');
   window.addEventListener('resize',fitScoreboard);
-  document.addEventListener('fullscreenchange',fitScoreboard);
+  document.addEventListener('fullscreenchange',()=>{
+   const button=root.querySelector('[data-fullscreen]');
+   if(button)button.textContent=document.fullscreenElement?'Exit Full Screen':'Full Screen';
+   fitScoreboard();
+  });
   document.fonts?.ready.then(fitScoreboard);
  }
- else if(mode!=='admin'){overviewEvent=event;root.addEventListener('click',publicTabClick);root.addEventListener('change',publicTeamChange);const syncTab=()=>showPublicTab(tabFromHash(),true);window.addEventListener('popstate',syncTab);window.addEventListener('hashchange',syncTab);}
+ else if(mode!=='admin'){root.addEventListener('click',publicTabClick);root.addEventListener('change',publicTeamChange);const syncTab=()=>showPublicTab(tabFromHash(),true);window.addEventListener('popstate',syncTab);window.addEventListener('hashchange',syncTab);}
  root.addEventListener('submit',submit);root.addEventListener('click',click);if(mode==='admin'&&W){root.addEventListener('change',e=>W.change(e,root));root.addEventListener('input',e=>{if(e.target.id==='tn-waiver-search')W.change(e,root)})}
  render();
  // Start the venue display independently of the network and authentication.

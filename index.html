@@ -9,10 +9,45 @@
   <title>Sunday Night Lights</title>
   <link rel="stylesheet" href="css/style.css?v=holiday-layout-b62d0352"><link rel="stylesheet" href="css/snl-matchups-approved-v4.css?v=morsl-logo-20261105"><link rel="stylesheet" href="css/snl-crop-studio-approved-v6.css?v=iht-away-offwhite-20261108">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    #holiday-week{background:#0e314e;border-bottom:1px solid #42617c;border-top:3px solid #ffde19}
+    #holiday-week .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+    #holiday-week strong{font-size:clamp(18px,2vw,25px);letter-spacing:-.025em}
+    #holiday-week small{display:block;color:#c6daeb;font-size:14px;margin-top:4px}
+    #holiday-week nav{display:flex;gap:8px}
+    #holiday-week nav a{font-size:14px;font-weight:800;text-align:center;padding:12px 15px;border:1px solid #839eb5;border-radius:6px}
+    #holiday-week nav a:first-child{background:#ffde19;color:#06192b;border-color:#ffde19}
+    #holiday-week a:hover{text-decoration:underline}
+    @media(max-width:740px){
+      #holiday-week .wrap{display:grid;gap:10px;width:calc(100% - 32px)}
+      #holiday-week nav a{font-size:13px;flex:auto;padding:12px 5px}
+      #holiday-week small{font-size:12px}
+    }
+  </style>
 </head>
 
 <body data-page="home">
   <div id="siteHeader"></div>
+  <aside id="holiday-week" aria-label="Holiday Tournament" hidden>
+    <div class="wrap">
+      <a href="tournaments.html#tn-overview"><strong>Third Annual Holiday Tournament</strong><small>Sun, Dec 27 · 6:30 PM · Markham Sports Dome</small></a>
+      <nav aria-label="Holiday Tournament shortcuts">
+        <a href="tournaments.html#tn-schedule">Tournament Central ›</a>
+        <a href="tournaments.html#tn-waivers">Sign Waiver</a>
+      </nav>
+    </div>
+  </aside>
+  <script>
+    (() => {
+      const banner = document.getElementById('holiday-week');
+      const expires = Date.parse('2026-12-28T06:00:00-05:00');
+      const update = () => { banner.hidden = Date.now() >= expires; };
+      update();
+      window.addEventListener('pageshow', update);
+      document.addEventListener('visibilitychange', update);
+      if (!banner.hidden && expires-Date.now()<2147483647) setTimeout(update,expires-Date.now()+100);
+    })();
+  </script>
   <main id="app"></main>
 
   <script src="js/data.js?v=week8-recap-final-stretch-20261220"></script>
