@@ -1281,3 +1281,9 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .stories-viewport .stories > .story.week8-recap .story-illustration img.recap-photo{
   height:63%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%);mask-image:linear-gradient(to bottom,transparent,#000 16%);
 }
+
+/* Week 8 recap: approved full-bleed split-photo cover; same footer fade as every other story. */
+.stories-viewport .stories > .story.week8-recap::after{background:var(--story-footer-fade);}
+.stories-viewport .stories > .story.week8-recap .story-illustration img.recap-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;filter:none;transform:none;-webkit-mask-image:none;mask-image:none;}
+.story.week8-recap .story-illustration video.recap-video{opacity:0;pointer-events:none;}
+.story.week8-recap.recap-playing .story-illustration video.recap-video{opacity:1;}
