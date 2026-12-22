@@ -14,7 +14,7 @@ const sideMark=(m,g,i)=>teamMark(m,i===0?g.a:g.b,placeholders[g.id]?.[i]);
 const home=(m,g)=>g.home?name(m,g.home):g.stage==='RR'?'Coin toss':g.stage.includes('semifinal')?'Higher pod placement':Number.isInteger(g.a)&&Number.isInteger(g.b)?'Coin toss — equal pod placement':'Higher pod placement; coin toss if equal';
 function game(m,g){return '<div class="tn-game"><div class="tn-muted">'+esc(g.time)+' · Diamond '+g.diamond+' · '+esc(label(g))+'</div><div class="tn-game-line"><span>'+sideMark(m,g,0)+'</span><span class="tn-score">'+(g.final?g.sa:'–')+'</span></div><div class="tn-game-line"><span>'+sideMark(m,g,1)+'</span><span class="tn-score">'+(g.final?g.sb:'–')+'</span></div><div class="tn-muted">'+(g.final?'FINAL':'Scheduled')+' · Home: '+home(m,g)+'</div></div>'}
 const displayStandings=(m,rows)=>rows.every(r=>r.gp===0)?[...rows].sort((a,b)=>m.names[a.id].localeCompare(m.names[b.id],'en',{sensitivity:'base'})):rows;
-function tables(m){return '<div class="tn-grid">'+Object.entries(m.tables).map(([p,rs])=>'<div class="tn-card"><h3>Pod '+(p==='A'?'1':'2')+' · Diamond '+(p==='A'?'1 • Near':'2 • Far')+'</h3><div class="tn-scroll"><table><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>T</th><th>PTS</th><th>RD±7</th><th>RF</th><th>RA</th></tr></thead><tbody>'+displayStandings(m,rs).map(r=>'<tr class="'+(m.seeded&&r.rank<=2?'tn-qualifier':'')+'"><td>'+(r.gp||m.rrComplete?r.rank+(r.tied?'=':''):'–')+'</td><td>'+teamMark(m,r.id)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.t+'</td><td class="tn-score">'+r.pts+'</td><td>'+r.cap+'</td><td>'+r.rf+'</td><td>'+r.ra+'</td></tr>').join('')+'</tbody></table></div></div>').join('')+'</div>'+(m.pending.length?'<p class="tn-status">Official draw required to resolve a standings tie. Playoff assignments remain pending.</p>':'')+'<p class="tn-muted">2 points for a win, 1 for a tie. Top two in each pod advance to Championship; bottom two advance to Consolation.</p>'}
+function tables(m){return '<div class="tn-grid">'+Object.entries(m.tables).map(([p,rs])=>'<div class="tn-card"><h3>Pod '+(p==='A'?'1':'2')+' · Diamond '+(p==='A'?'1 • Near':'2 • Far')+'</h3><div class="tn-scroll"><table><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>T</th><th>PTS</th><th>RD±7</th><th>RF</th><th>RA</th></tr></thead><tbody>'+displayStandings(m,rs).map(r=>'<tr class="'+(m.seeded&&r.rank<=2?'tn-qualifier':'')+'"><td>'+(r.gp||m.rrComplete?r.rank+(r.tied?'=':''):'–')+'</td><td>'+teamMark(m,r.id)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.t+'</td><td class="tn-score">'+r.pts+'</td><td>'+r.cap+'</td><td>'+r.rf+'</td><td>'+r.ra+'</td></tr>').join('')+'</tbody></table></div></div>').join('')+'</div>'+(m.pending.length?'<p class="tn-status">Official draw required to resolve a standings tie. Playoff assignments remain pending.</p>':'')+'<p class="tn-muted">2 points for a win, 1 for a tie. Top two in each pod advance to the Championship; bottom two advance to the Consolation.</p>'}
 function bracketMatch(m,g,round){
  const row=i=>{const id=i===0?g.a:g.b,won=g.final&&g.winner!==null&&g.winner===id,lost=g.final&&!won;
  const fallback=placeholders[g.id]?.[i];
@@ -110,7 +110,11 @@ function displaySchedule(m,timing){
  return '<div class="tn-card tn-tv-schedule"><h3>Full Tournament Schedule</h3><table><thead><tr><th scope="col">Game Time (ET)</th><th scope="col">Diamond 1 • Near</th><th scope="col">Diamond 2 • Far</th></tr></thead><tbody>'+displayTimes.map((time,i)=>{
  const slotGames=m.games.filter(g=>g.slot===i).sort((a,b)=>a.diamond-b.diamond),done=slotGames.every(g=>g.final);
  const tag=i<6?'Round Robin':i===6?'Championship Semifinals':i===7?'Consolation Semifinals':'Finals';
- return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>'<td class="'+(timing.current.some(x=>x.id===g.id)?'tn-tv-current':timing.next.some(x=>x.id===g.id)?'tn-tv-next':'')+'"><div class="tn-tv-match"><span>'+sideMark(m,g,0)+'</span><strong class="tn-score">'+(g.final?g.sa+'–'+g.sb:'vs')+'</strong><span>'+sideMark(m,g,1)+'</span></div>'+(g.final?'<small>Final</small>':timing.current.some(x=>x.id===g.id)?'<small>Current Matchup</small>':timing.next.some(x=>x.id===g.id)?'<small>On Deck</small>':'')+'</td>').join('')+'</tr>';
+ return '<tr class="'+(done?'tn-tv-done':'')+'"><th scope="row"><strong>'+time+'</strong><small>'+tag+'</small></th>'+slotGames.map(g=>{
+  const current=timing.current.some(x=>x.id===g.id),next=timing.next.some(x=>x.id===g.id);
+  const scoreRow=i=>'<div class="tn-tv-team">'+sideMark(m,g,i)+'<strong class="tn-tv-team-score'+(g.final&&g.sa!==g.sb&&(i===0?g.sa>g.sb:g.sb>g.sa)?' is-winner':'')+'">'+(g.final?(i===0?g.sa:g.sb):'–')+'</strong></div>';
+  return '<td class="'+(current?'tn-tv-current':next?'tn-tv-next':'')+'"><div class="tn-tv-match">'+scoreRow(0)+scoreRow(1)+'</div>'+(g.final?'<small class="tn-tv-game-status">Final</small>':current?'<small class="tn-tv-game-status">Current Matchup</small>':next?'<small class="tn-tv-game-status">On Deck</small>':'')+'</td>';
+ }).join('')+'</tr>';
  }).join('')+'</tbody></table><p class="tn-muted tn-tv-note">Playoff teams populate when results are confirmed.</p></div>';
 }
 // Venue-only matchup cards, inspired by the approved diagonal SNL league cards.
@@ -166,9 +170,13 @@ function tickerMarkup(m){
   t.current.forEach(g=>match(g,'CURRENT'));
   t.next.forEach(g=>match(g,'ON DECK'));
  }
- m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,4).forEach(g=>match(g,'FINAL'));
- if(m.games.some(g=>g.final&&g.stage==='RR')){
-  Object.entries(m.tables).forEach(([p,rows])=>{displayStandings(m,rows).forEach(r=>add('Pod '+(p==='A'?'1':'2')+(m.seeded?' · #'+r.rank:' · provisional'),teamMark(m,r.id)+' <strong>'+r.w+'–'+r.l+'–'+r.t+'</strong> · '+r.pts+' pts'));});
+ m.games.filter(g=>g.final).sort((a,b)=>b.slot-a.slot||a.diamond-b.diamond).slice(0,2).forEach(g=>match(g,'FINAL'));
+ if(m.finals<18&&m.games.some(g=>g.final&&g.stage==='RR')){
+  Object.entries(m.tables).forEach(([p,rows])=>{
+   const played=displayStandings(m,rows).filter(r=>r.gp>0),pod='Pod '+(p==='A'?'1':'2');
+   if(m.seeded){played.filter(r=>r.rank<=2).forEach(r=>add(pod+' · Championship Qualifier',teamMark(m,r.id)));}
+   else if(played.length){const leaders=played.filter(r=>r.rank===played[0].rank);leaders.forEach(lead=>add(pod+(leaders.length>1?' · Joint Leader':' · Leader'),teamMark(m,lead.id)+' <strong>'+lead.pts+'</strong> pts'));}
+  });
  }
  if(m.seeded&&m.finals<18)m.games.filter(g=>g.stage!=='RR'&&!g.final&&Number.isInteger(g.a)&&Number.isInteger(g.b)&&!t.current.some(x=>x.id===g.id)&&!t.next.some(x=>x.id===g.id)).forEach(g=>match(g,label(g)));
  if(m.pending.length)add('Standings','Awaiting official tiebreaker draw');
@@ -179,8 +187,16 @@ function updateTicker(m){
  const ticker=root.querySelector('.tn-ticker-viewport'),markup=tickerMarkup(m);
  if(ticker.innerHTML===markup||ticker.dataset.content===markup)return;
  ticker.dataset.content=markup;ticker.innerHTML=markup;
- const track=ticker.firstElementChild,group=track.firstElementChild;
- const distance=group.scrollWidth;track.style.setProperty('--tn-ticker-duration',Math.max(20,distance/75)+'s');
+ fitTicker();
+}
+function fitTicker(){
+ const track=root?.querySelector('.tn-ticker-track'),group=track?.firstElementChild;
+ if(!group)return;
+ const distance=group.getBoundingClientRect().width,dpr=window.devicePixelRatio||1;
+ if(distance<=0)return;
+ // Step at physical-pixel intervals while maintaining continuous linear travel.
+ track.style.setProperty('--tn-ticker-steps',String(Math.max(1,Math.round(distance*dpr))));
+ track.style.setProperty('--tn-ticker-duration',Math.max(12,distance/55)+'s');
 }
 // Measure after every score refresh or panel change. Each column can use
 // the full width of its grid track even when its text needs scaling.
@@ -188,6 +204,7 @@ const displayObserver=mode==='scoreboard'?new ResizeObserver(fitScoreboard):null
 function fitScoreboard(){
  const layout=root.querySelector('.tn-tv-layout');
  if(!layout)return;
+ fitTicker();
  const columns=Array.from(layout.children);
  columns.forEach(el=>el.style.removeProperty('zoom'));
  const ticker=root.querySelector('.tn-ticker');
