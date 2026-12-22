@@ -60,7 +60,7 @@ function publicTeamChange(e){
 }
 
 function publicPage(){
- return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav><div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div><div class="tn-public-actions"><a href="assets/tournament/holiday-2026-schedule.pdf" download>Tournament Schedule (PDF)</a><a href="assets/tournament/holiday-2026-backup-scores.pdf" download>Backup Score Sheet (PDF)</a><a href="'+path+'?view=admin">League Admin Sign-In</a></div>';
+ return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav><div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div><div class="tn-public-actions"><a href="assets/tournament/holiday-2026-schedule.pdf?v=20261222-logos" download>Tournament Schedule (PDF)</a><a href="assets/tournament/holiday-2026-backup-scores.pdf?v=20261222-logos" download>Backup Score Sheet (PDF)</a><a href="'+path+'?view=admin">League Admin Sign-In</a></div>';
 }
 function showPublicTab(key,scroll=false){
  publicTab=publicTabs.some(([id])=>id===key)?key:'schedule';
@@ -151,7 +151,7 @@ function displayPage(m){
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized league administrators and scorekeepers</h3><form class="tn-form" id="tn-login"><label>Username<input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
-const nav=header(m)+'<div class="tn-nav"><button type="button" data-admin-scores aria-pressed="'+(!waiverAdminActive)+'">Scores</button>'+(W&&waiverAuthorized?'<button type="button" data-admin-waivers aria-pressed="'+waiverAdminActive+'">Waivers</button>':'')+'<button data-logout>Sign out</button><a href="'+path+'">Public tournament</a><a href="assets/tournament/holiday-2026-backup-scores.pdf" download>Backup Score Sheet (PDF)</a></div>';
+const nav=header(m)+'<div class="tn-nav"><button type="button" data-admin-scores aria-pressed="'+(!waiverAdminActive)+'">Scores</button>'+(W&&waiverAuthorized?'<button type="button" data-admin-waivers aria-pressed="'+waiverAdminActive+'">Waivers</button>':'')+'<button data-logout>Sign out</button><a href="'+path+'">Public tournament</a><a href="assets/tournament/holiday-2026-backup-scores.pdf?v=20261222-logos" download>Backup Score Sheet (PDF)</a></div>';
 if(waiverAdminActive&&W&&waiverAuthorized)return nav+W.adminMarkup();
 const stage=(title,games)=>'<section class="tn-section"><h3>'+title+'</h3><div class="tn-grid">'+games.map(g=>'<div class="tn-card">'+game(m,g)+(Number.isInteger(g.a)&&Number.isInteger(g.b)?'<form class="tn-form" data-game="'+g.id+'"><label>'+side(m,g,0)+'<input type="number" name="sa" min="0" max="999" required value="'+(g.final?g.sa:'')+'"></label><label>'+side(m,g,1)+'<input type="number" name="sb" min="0" max="999" required value="'+(g.final?g.sb:'')+'"></label>'+(g.homeFixed?'':'<label>Home team (coin toss)<select name="home" required><option value="">Select home team</option>'+[g.a,g.b].map(id=>'<option value="'+id+'" '+(g.home===id?'selected':'')+'>'+name(m,id)+'</option>').join('')+'</select></label>')+'<button class="tn-primary">Save final score</button>'+(g.final?'<button type="button" data-clear="'+g.id+'">Clear result</button>':'')+'</form>':'<p>Awaiting qualifying results.</p>')+'</div>').join('')+'</div></section>';
 const notice=m.pending.length?'<div class="tn-card tn-section" style="background:var(--tn-yellow);color:#071d33;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong role="status">'+(m.pending.length===1?'A standings tie needs an official draw.':m.pending.length+' standings ties need official draws.')+'</strong><button type="button" data-resolve-tie aria-controls="tn-draws" style="background:#071d33;color:white">Resolve Tie</button></div>':'';
@@ -240,7 +240,17 @@ function fitScoreboard(){
  const headings=columns.flatMap(el=>Array.from(el.querySelectorAll('h3')).map(note=>({note,scale:Number(el.style.zoom)||1})));
  if(headings.length){const size=Math.min(...headings.map(({note,scale})=>parseFloat(getComputedStyle(note).fontSize)*scale));for(const {note,scale} of headings)note.style.fontSize=(size/scale)+'px';}
 }
-function render(){if(!root)return;const m=E.model(data);if(mode==='scoreboard'){
+// Keep score entry and stored fixture positions in the engine's original order.
+function displayModel(model,view){
+ if(view==='admin')return model;
+ const games=model.games.map(g=>{
+  if(!Number.isInteger(g.a)||!Number.isInteger(g.b))return g;
+  if(model.names[g.a].localeCompare(model.names[g.b],'en',{sensitivity:'base'})<=0)return g;
+  return {...g,a:g.b,b:g.a,sa:g.sb,sb:g.sa};
+ });
+ return {...model,games};
+}
+function render(){if(!root)return;const m=displayModel(E.model(data),mode);if(mode==='scoreboard'){
  if(!root.querySelector('.tn-tv-content'))root.innerHTML='<div class="tn-tv-content"></div><div class="tn-ticker" role="region" aria-label="Tournament news ticker"><span class="tn-ticker-brand"><strong>SNL</strong><small>UPDATES</small></span><div class="tn-ticker-viewport"></div></div>';
  root.querySelector('.tn-tv-content').innerHTML=displayPage(m);updateTicker(m);
  displayObserver.disconnect();
