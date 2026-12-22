@@ -1182,8 +1182,8 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
   background-repeat:no-repeat;
 }
 .story.holiday-tournament .story-illustration::before{
-  height:46%;background-image:url("../assets/story-holiday-tournament.webp");
-  background-size:360% auto;background-position:center bottom;
+  height:43%;background-image:url("../assets/story-holiday-tournament.webp");
+  background-size:380% 950%;background-position:center bottom;
 }
 /* Keep the badge clear of the presenters and league logo. */
 .story.holiday-tournament > .story-tag{top:65%;}
