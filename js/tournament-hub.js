@@ -178,7 +178,7 @@ function displayPage(m){
  ];
  const panelIndex=screen%panels.length;
  const panel=panels[panelIndex].html;
- return '<div class="tn-tv-header tn-tv-dual-qr"><a class="tn-tv-qr tn-tv-qr-waiver" href="'+path+'#tn-waivers"><img src="assets/tournament/holiday-waiver-qr.svg" alt="QR code for tournament waiver" width="144" height="144"><span><strong>SCAN FOR WAIVER</strong><small>'+esc(W?W.statusLabel():'Review Waiver · Signing Closed')+'</small></span></a><div class="tn-tv-heading">'+header(m)+'</div><a class="tn-tv-qr tn-tv-qr-results" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for tournament results" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Scores · Standings · Brackets</small></span></a></div><div class="tn-nav"><div class="tn-tv-tabs" role="group" aria-label="Scoreboard panels"><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button></div><div class="tn-tv-controls" role="group" aria-label="Screen controls"><button data-fullscreen>Full Screen</button><a href="'+path+'">Exit Display</a></div></div><div class="tn-tv-layout"><aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside>'+displaySchedule(m,timing)+'</div>';
+ return '<div class="tn-tv-header tn-tv-dual-qr"><a class="tn-tv-qr tn-tv-qr-waiver" href="'+path+'#tn-waivers"><img src="assets/tournament/holiday-waiver-qr.svg" alt="QR code for tournament waiver" width="144" height="144"><span><strong>SCAN FOR WAIVER</strong><small>'+esc(W?W.statusLabel():'Review Waiver · Signing Closed')+'</small></span></a><div class="tn-tv-heading">'+header(m)+'</div><a class="tn-tv-qr tn-tv-qr-results" href="'+path+'"><img src="assets/tournament/tournament-qr.svg" alt="QR code for tournament results" width="144" height="144"><span><strong>SCAN FOR RESULTS</strong><small>Scores · Standings · Brackets</small></span></a></div><div class="tn-nav"><div class="tn-tv-tabs" role="group" aria-label="Scoreboard panels"><button data-panel="0" aria-pressed="'+(panelIndex===0)+'">Games</button><button data-panel="1" aria-pressed="'+(panelIndex===1)+'">Standings</button><button data-panel="2" aria-pressed="'+(panelIndex===2)+'">Brackets</button></div><div class="tn-tv-controls" role="group" aria-label="Screen controls"><button data-fullscreen>Full Screen</button><a href="'+path+'">Exit Display</a></div></div><div class="tn-tv-layout">'+displaySchedule(m,timing)+'<aside class="tn-tv-side" aria-label="Tournament updates">'+panel+'</aside></div>';
 }
 function adminPage(m){if(!config)return header(m)+'<div class="tn-card tn-section"><h3>Scorekeeper sign-in</h3><p>Secure score entry is not available until the tournament database is connected. No scores can be saved yet.</p><a href="'+path+'">Back to tournament</a></div>';
 if(!token)return header(m)+'<div class="tn-card tn-section"><h3>Authorized league administrators and scorekeepers</h3><form class="tn-form" id="tn-login"><label>Username<input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="tn-primary">Sign in</button></form></div>';
@@ -246,9 +246,17 @@ function fitTicker(){
 // Measure after every score refresh or panel change. Each column can use
 // the full width of its grid track even when its text needs scaling.
 const displayObserver=mode==='scoreboard'?new ResizeObserver(fitScoreboard):null;
+function arrangeScoreboard(layout,wide){
+ const tabs=root.querySelector('.tn-tv-tabs');
+ const target=wide?root.querySelector('.tn-tv-controls').parentElement:layout.querySelector('.tn-tv-side');
+ if(tabs.parentElement!==target)target.prepend(tabs);
+ tabs.classList.toggle('tn-nav',!wide);
+}
 function fitScoreboard(){
  const layout=root.querySelector('.tn-tv-layout');
  if(!layout)return;
+ const wide=matchMedia('(min-width:1050px), (orientation:landscape) and (min-width:700px) and (pointer:fine)').matches;
+ arrangeScoreboard(layout,wide);
  fitTicker();
  const columns=Array.from(layout.children);
  const scheduleTable=layout.querySelector('.tn-tv-schedule > table');
@@ -257,7 +265,6 @@ function fitScoreboard(){
  const ticker=root.querySelector('.tn-ticker');
  const top=layout.getBoundingClientRect().top+root.scrollTop+window.scrollY;
  const space=ticker.getBoundingClientRect().top-top-6;
- const wide=matchMedia('(min-width:1050px), (orientation:landscape) and (min-width:700px)').matches;
  if(!wide||space<=0)return;
  for(const el of columns){
   let scale=1;

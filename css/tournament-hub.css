@@ -100,8 +100,8 @@ body.tn-display .tn-card{padding:clamp(12px,1.2vw,22px)}
 
 #snl-tournament .tn-nav button[aria-pressed="true"]{background:#f5ce43;border-color:#f5ce43;color:#071d33}#snl-tournament .tn-rotation-indicator{align-self:center;font-size:.8em;color:#c1cedb;padding:4px 2px}
 
-/* Phones: place the changing panel directly beneath its controls, not offscreen below the schedule. */
-body.tn-display #snl-tournament .tn-tv-layout{grid-template-areas:"updates" "schedule"}
+/* Stacked scoreboard: schedule first, then panel controls and updates. */
+body.tn-display #snl-tournament .tn-tv-layout{grid-template-areas:"schedule" "updates"}
 body.tn-display #snl-tournament .tn-tv-side{grid-area:updates}
 body.tn-display #snl-tournament .tn-tv-schedule{grid-area:schedule}
 body.tn-display #snl-tournament:fullscreen{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;background:#071d33}
@@ -378,7 +378,7 @@ body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;lin
 @media(max-width:540px){body.tn-display #snl-tournament .tn-tv-heading .tn-tv-snl-logo{width:54px}body.tn-display #snl-tournament .tn-tv-heading-copy h2{font-size:clamp(19px,5vw,26px)}}
 
 /* Venue display: keep both columns above the fixed ticker. */
-@media (min-width:1050px), (orientation:landscape) and (min-width:700px) {
+@media (min-width:1050px), (orientation:landscape) and (min-width:700px) and (pointer:fine) {
  body.tn-display #snl-tournament{padding-block:1vh 0;--tn-ticker-height:clamp(42px,8vh,116px)}
  body.tn-display #snl-tournament .tn-tv-header.tn-tv-dual-qr{grid-template-columns:1fr 1.5fr 1fr;grid-template-areas:"waiver title results";gap:1vw;margin:0}
  body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-qr{padding:.5vh;gap:.6vw}
@@ -518,7 +518,7 @@ body.tn-display #snl-tournament .tn-nav .tn-tv-controls{margin-left:auto}
 }
 
 /* Distribute available height inside each TV panel, including the rotating views. */
-@media (min-width:1050px), (orientation:landscape) and (min-width:700px) {
+@media (min-width:1050px), (orientation:landscape) and (min-width:700px) and (pointer:fine) {
  body.tn-display #snl-tournament .tn-tv-layout :is(.tn-tv-side,.tn-tv-info,.tn-matchup,.tn-bracket-card,.tn-grid>.tn-card,.tn-prizes>.tn-card){
   display:flex;flex-direction:column
  }
@@ -558,3 +558,14 @@ body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > p.tn-muted {
 }
 
 body.tn-display #snl-tournament:fullscreen .tn-nav .tn-tv-controls [data-fullscreen]{display:none}
+
+body.tn-display #snl-tournament .tn-tv-side > .tn-tv-tabs.tn-nav {
+ position:sticky;top:0;z-index:4;display:flex;gap:5px;
+ margin:0 0 10px;padding:5px 0;background:#091f34
+}
+body.tn-display #snl-tournament .tn-tv-side > .tn-tv-tabs.tn-nav button {
+ flex:1 1 0;min-height:40px;font-size:clamp(12px,3vw,15px)
+}
+body.tn-display #snl-tournament .tn-tv-content > .tn-nav:has(> .tn-tv-controls:only-child) {
+ position:static
+}
