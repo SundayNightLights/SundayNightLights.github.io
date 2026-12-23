@@ -328,8 +328,8 @@ body.tn-display #snl-tournament{--tn-ticker-height:clamp(80px,9.5vh,116px)}
 #snl-tournament .tn-team-fixture-opponent .tn-score{margin-left:auto}
 #snl-tournament .tn-public-actions{gap:8px;flex-wrap:wrap}
 #snl-tournament .tn-pdf-footer{display:flex;justify-content:flex-end;margin-top:14px}
-#snl-tournament .tn-pdf-footer a{display:inline-flex;align-items:center;min-height:40px;background:transparent;border:0;padding:8px 0;color:#c1cedb;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#snl-tournament .tn-pdf-footer a:hover,#snl-tournament .tn-pdf-footer a:focus-visible{color:var(--tn-yellow)}
+#snl-tournament .tn-pdf-footer a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;padding:9px 11px}
+#snl-tournament .tn-pdf-footer a:is(:hover,:focus-visible){border-color:var(--tn-yellow)}
 @media(max-width:680px){#snl-tournament .tn-public-matchups,#snl-tournament .tn-team-fixtures{grid-template-columns:1fr}#snl-tournament .tn-public-matchups{gap:14px}#snl-tournament .tn-team-filter{width:100%}#snl-tournament .tn-team-filter select{flex:1;min-width:0}}
 
 /* Public matchups share the approved TV artwork and club colors. */
