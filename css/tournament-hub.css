@@ -527,3 +527,15 @@ body.tn-display #snl-tournament .tn-nav .tn-tv-controls{margin-left:auto}
  body.tn-display #snl-tournament .tn-tv-layout .tn-tv-side .tn-scroll>table{height:100%}
  body.tn-display #snl-tournament .tn-tv-layout .tn-prizes>.tn-card{justify-content:center}
 }
+
+/* Centre the transparent league artwork between the venue QR codes. */
+body.tn-display #snl-tournament .tn-tv-dual-qr .tn-tv-heading{
+ flex-direction:column;gap:0;text-align:center;align-self:center
+}
+body.tn-display #snl-tournament .tn-tv-heading img.tn-tv-brand{
+ display:block;width:min(100%,clamp(204px,30vh,450px));height:auto;object-fit:contain
+}
+body.tn-display #snl-tournament .tn-tv-header .tn-tv-heading h2{
+ color:#fff;margin:0;font:800 clamp(10px,min(1.1vw,1.5vh),21px)/1.15 Arial,Helvetica,sans-serif;
+ text-transform:uppercase;letter-spacing:.09em;text-align:center
+}
