@@ -82,13 +82,12 @@ function tournamentOverview(m){
   const team=m.prizes[i];
   return '<li><strong>'+['First Prize','Second Prize','Third Prize'][i]+'</strong><div>'+category+(Number.isInteger(team)?'<div class="tn-awarded">'+teamMark(m,team)+'</div>':'')+'</div></li>';
  }).join('');
- return '<div class="tn-overview-top tn-card"><div class="tn-event-copy">'+
+ return '<div class="tn-overview-top tn-card"><a class="tn-event-poster" href="assets/story-holiday-tournament.webp" target="_blank" rel="noopener" aria-label="Open the full-size tournament poster"><img src="assets/story-holiday-tournament.webp" alt="Third Annual Holiday Tournament poster" width="1200" height="1313"></a><div class="tn-event-copy">'+
  '<h3>Sunday, December 27, 2026 · 6:30 PM</h3><p>Markham Sports Dome · McCowan Road &amp; 14th Avenue</p>'+
  '<section class="tn-section"><h3>Tournament Format</h3><p><strong>8 teams · 18 games · 4 games guaranteed per team</strong></p><p>Each team plays the other three teams in its pod. The top two teams in each pod advance to the Championship Semifinals. The remaining teams play in the Consolation Semifinals.</p></section>'+
- '<section class="tn-section"><h3>Cash Prizes</h3><ol class="tn-awards">'+awards+'</ol></section></div>'+
- '<a class="tn-event-poster" href="assets/story-holiday-tournament.webp" target="_blank" rel="noopener" aria-label="Open the full-size tournament poster"><img src="assets/story-holiday-tournament.webp" alt="Third Annual Holiday Tournament poster" width="1200" height="1313"></a></div>'+
- '<section class="tn-section"><h3>Teams &amp; Pods</h3><div class="tn-grid">'+pods+'</div></section>'+
- '<div class="tn-section tn-tools"><a href="article.html?id=holiday-tournament">Tournament Announcement</a></div>';
+ '<section class="tn-section"><h3>Cash Prizes</h3><ol class="tn-awards">'+awards+'</ol></section></div></div>'+
+
+ '<section class="tn-section"><h3>Teams &amp; Pods</h3><div class="tn-grid">'+pods+'</div></section>';
 }
 function publicPage(){
  return '<div class="tn-public-heading"><div><p class="tn-muted">Third Annual Holiday Tournament</p><h2>TOURNAMENT CENTRAL</h2></div><div class="tn-tools"><a class="tn-primary tn-scoreboard-link" href="'+path+'?view=scoreboard">Full-Screen Scoreboard</a><a href="'+path+'?view=admin">League Admin Sign-In</a></div></div><div id="tn-public-warning" hidden></div><nav class="tn-public-tabs" aria-label="Tournament navigation">'+publicTabs.map(([key,title])=>'<a href="#tn-'+key+'" data-tn-tab="'+key+'">'+title+'</a>').join('')+'</nav><div class="tn-public-panels">'+publicTabs.map(([key,title])=>'<section id="tn-'+key+'" class="tn-public-panel" aria-label="'+title+'" hidden><div data-tn-content="'+key+'"></div></section>').join('')+'</div>';
