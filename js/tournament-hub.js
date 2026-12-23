@@ -251,7 +251,9 @@ function fitScoreboard(){
  if(!layout)return;
  fitTicker();
  const columns=Array.from(layout.children);
- columns.forEach(el=>{el.style.removeProperty('zoom');el.querySelectorAll('.tn-tv-note, :scope > p.tn-muted, h3').forEach(note=>note.style.removeProperty('font-size'));});
+ const scheduleTable=layout.querySelector('.tn-tv-schedule > table');
+ scheduleTable.style.removeProperty('height');
+ columns.forEach(el=>{el.style.removeProperty('height');el.style.removeProperty('zoom');el.querySelectorAll('.tn-tv-note, :scope > p.tn-muted, h3').forEach(note=>note.style.removeProperty('font-size'));});
  const ticker=root.querySelector('.tn-ticker');
  const top=layout.getBoundingClientRect().top+root.scrollTop+window.scrollY;
  const space=ticker.getBoundingClientRect().top-top-6;
@@ -271,6 +273,12 @@ function fitScoreboard(){
  if(notes.length){const size=Math.min(...notes.map(({note,scale})=>parseFloat(getComputedStyle(note).fontSize)*scale));for(const {note,scale} of notes)note.style.fontSize=(size/scale)+'px';}
  const headings=columns.flatMap(el=>Array.from(el.querySelectorAll('h3')).map(note=>({note,scale:Number(el.style.zoom)||1})));
  if(headings.length){const size=Math.min(...headings.map(({note,scale})=>parseFloat(getComputedStyle(note).fontSize)*scale));for(const {note,scale} of headings)note.style.fontSize=(size/scale)+'px';}
+ // CSS zoom changes rendered pixels. Convert the common bottom edge back to local units.
+ const target=Math.floor(space);
+ const scheduleColumn=scheduleTable.parentElement;
+ const extra=target-scheduleColumn.getBoundingClientRect().height;
+ if(extra>0)scheduleTable.style.height=(scheduleTable.getBoundingClientRect().height+extra)/(Number(scheduleColumn.style.zoom)||1)+'px';
+ for(const el of columns)el.style.height=target/(Number(el.style.zoom)||1)+'px';
 }
 // Keep score entry and stored fixture positions in the engine's original order.
 function displayModel(model,view){

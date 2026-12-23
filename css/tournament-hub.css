@@ -515,3 +515,15 @@ body.tn-display #snl-tournament .tn-nav .tn-tv-controls{margin-left:auto}
  #snl-tournament .tn-awards li{grid-template-columns:36% minmax(0,1fr);font-size:14px}
  #snl-tournament a.tn-event-poster{width:90%;max-width:none}
 }
+
+/* Distribute available height inside each TV panel, including the rotating views. */
+@media (min-width:1050px), (orientation:landscape) and (min-width:700px) {
+ body.tn-display #snl-tournament .tn-tv-layout :is(.tn-tv-side,.tn-tv-info,.tn-matchup,.tn-bracket-card,.tn-grid>.tn-card,.tn-prizes>.tn-card){
+  display:flex;flex-direction:column
+ }
+ body.tn-display #snl-tournament .tn-tv-layout :is(.tn-tv-info,.tn-tv-info>.tn-games:has(.tn-matchup),.tn-matchup-field,.tn-tv-side>.tn-grid,.tn-tv-side>.tn-brackets,.tn-bracket-tree,.tn-tv-side>.tn-prizes,.tn-tv-side .tn-scroll){flex:1 0 auto}
+ body.tn-display #snl-tournament .tn-tv-layout .tn-tv-info>.tn-games-current{flex-grow:2}
+ body.tn-display #snl-tournament .tn-tv-layout .tn-tv-info>.tn-games:last-child{margin-bottom:0}
+ body.tn-display #snl-tournament .tn-tv-layout .tn-tv-side .tn-scroll>table{height:100%}
+ body.tn-display #snl-tournament .tn-tv-layout .tn-prizes>.tn-card{justify-content:center}
+}
