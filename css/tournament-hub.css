@@ -556,3 +556,5 @@ body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > p.tn-muted {
 #snl-tournament [data-tn-content="standings"] > p.tn-muted {
  margin:10px 0 0;padding:8px 10px;background:#102b45;border-radius:5px
 }
+
+body.tn-display #snl-tournament:fullscreen .tn-nav .tn-tv-controls [data-fullscreen]{display:none}
