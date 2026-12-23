@@ -500,3 +500,17 @@ body.tn-display #snl-tournament .tn-nav .tn-tv-controls{margin-left:auto}
  #snl-tournament .tn-docs a{width:100%}
  body.tn-display #snl-tournament .tn-nav :is(button,a){padding:4px;font-size:11px;min-height:32px}
 }
+
+#snl-tournament .tn-overview-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(14px,2vw,26px)}
+#snl-tournament .tn-event-copy{min-width:0}
+#snl-tournament a.tn-event-poster{display:block;justify-self:center;width:100%;max-width:385px;padding:0;border:0;background:none}
+#snl-tournament .tn-event-poster img{display:block;width:100%;height:auto;border-radius:6px}
+#snl-tournament .tn-awards{list-style:none;margin:0;padding:0}
+#snl-tournament .tn-awards li{display:grid;grid-template-columns:8em 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #35516a}
+#snl-tournament .tn-awards strong{color:var(--tn-yellow)}
+#snl-tournament .tn-awarded{margin-top:5px;font-weight:700}
+@media(max-width:760px){
+ #snl-tournament .tn-overview-top{grid-template-columns:minmax(0,1fr)}
+ #snl-tournament .tn-awards li{grid-template-columns:36% minmax(0,1fr);font-size:14px}
+ #snl-tournament a.tn-event-poster{max-width:300px}
+}
