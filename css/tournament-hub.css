@@ -396,9 +396,10 @@ body.tn-display #snl-tournament .tn-tv-heading-copy .tn-muted{margin:0 0 5px;lin
  body.tn-display #snl-tournament .tn-bracket-champion{margin-top:.3vh}
 }
 
-/* Broadcast columns share one canvas: no outer schedule frame or side-panel box. */
+/* Keep each rotating panel and its notes inside the same frame. */
 body.tn-display #snl-tournament .tn-tv-layout > :is(.tn-tv-schedule,.tn-tv-side){
- background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0
+ box-sizing:border-box;background:#091f34;border:1px solid #39556d;border-radius:8px;
+ box-shadow:none;padding:clamp(5px,.7vh,10px);margin:0
 }
 body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-schedule > h3,
 body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > h3,
@@ -538,4 +539,20 @@ body.tn-display #snl-tournament .tn-tv-heading img.tn-tv-brand{
 body.tn-display #snl-tournament .tn-tv-header .tn-tv-heading h2{
  color:#fff;margin:0;font:800 clamp(10px,min(1.1vw,1.5vh),21px)/1.15 Arial,Helvetica,sans-serif;
  text-transform:uppercase;letter-spacing:.09em;text-align:center
+}
+
+body.tn-display #snl-tournament .tn-tv-layout > :is(.tn-tv-schedule,.tn-tv-side) > p.tn-muted {
+ box-sizing:border-box;flex:none;background:#102b45;color:#d5e1ee;
+ padding:.35em .6em;margin:0;line-height:1.25;border-radius:0 0 5px 5px
+}
+body.tn-display #snl-tournament .tn-tv-layout > .tn-tv-side > p.tn-muted {
+ border-top:1px solid #35516a
+}
+
+#snl-tournament [data-tn-content="standings"] {
+ border:1px solid #39556d;border-radius:8px;background:#091f34;padding:clamp(8px,1vw,14px)
+}
+#snl-tournament [data-tn-content="standings"] > h3 {margin-top:0}
+#snl-tournament [data-tn-content="standings"] > p.tn-muted {
+ margin:10px 0 0;padding:8px 10px;background:#102b45;border-radius:5px
 }
