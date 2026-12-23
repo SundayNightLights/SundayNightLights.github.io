@@ -60,10 +60,10 @@ function publicTeamChange(e){
 }
 
 const tournamentPDFs={
- schedule:['Tournament Schedule','holiday-2026-schedule.pdf?v=20261222-logos'],
+ schedule:['Tournament Schedule','holiday-2026-schedule.pdf?v=20261223-brush'],
  rules:['Tournament Rules','holiday-2026-rules.pdf'],
  waiver:['Participant Waiver','holiday-2026-waiver-v1.2.pdf?v=final'],
- backup:['Backup Score Sheet','holiday-2026-backup-scores.pdf?v=20261222-logos']
+ backup:['Backup Score Sheet','holiday-2026-backup-scores.pdf?v=20261223-brush']
 };
 function pdfLink(key){
  const [title,file]=tournamentPDFs[key];

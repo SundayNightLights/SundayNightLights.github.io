@@ -1282,3 +1282,14 @@ main{padding-bottom:30px}.hero{border:1px solid #43617a;background:#102f4d;margi
 .stories-viewport .stories > .story.week8-recap .story-illustration img.recap-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;filter:none;transform:none;-webkit-mask-image:none;mask-image:none;}
 .story.week8-recap .story-illustration video.recap-video{opacity:0;pointer-events:none;}
 .story.week8-recap.recap-playing .story-illustration video.recap-video{opacity:1;}
+
+/* Week 4 still artwork has an embedded masthead. Keep the replacement below the tag. */
+.story.week4:not(.week4-playing) .story-illustration::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    url("../assets/tournament/snl-brush-header.webp") center max(35px, 9%) / 81% auto no-repeat,
+    linear-gradient(#06192b 20%, transparent 28%);
+}
