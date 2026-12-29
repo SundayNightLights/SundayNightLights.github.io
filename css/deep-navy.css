@@ -1,0 +1,75 @@
+/* SNL Deep Navy. Keep team colours, photography and status badges independent. */
+:root {
+  --bg:#030d1c;
+  --nav:#061426;
+  --navy:#061426;
+  --panel:#0c2943;
+  --panel2:#081e35;
+  --heading:#113453;
+  --text:#fff;
+  --muted:#c6daeb;
+  --stroke:#617e99;
+}
+@media screen {
+  body,.utility {background:var(--bg);color:var(--text)}
+  .masthead,.scoreboard,.nav-more-menu,.match,.matchtime {background:var(--nav)}
+  .utility,.masthead,.scoreboard,.hero-banner,.logo-ribbon,.panel,.gc-table-wrap {border-color:var(--stroke)}
+  .logo-ribbon,.panel,.scorecard,.stat-box,.series,.notice,.join-choice,.about-numbers>div,
+  .rules-intro,.rules-end,.article-predictions,.spotlight-player,.gc-leader,.gc-filter-grid,
+  .gc-team,.snl-team-leader,.snl-team-performance-tile,.snl-rp-panel,.snl-official-feed {background:var(--panel)}
+  .panel-h,.gc-table th {background:var(--heading)}
+  .nav a:not(.active):not(.nav-join):not(:hover),.gc-faint,.gc-leader-note,.scorehead .right-text,
+  .scoretrack .scorecard .scoreteam span,.scoretrack .scorecard .scoremeta span,
+  .live-status-card small,.scoreboard .scoretrack .snl-ticker-field {color:var(--muted)}
+  .utility-in,.social-pill,.calendar-pill,.scorehead .right-text,.live-status-card small {font-size:11px}
+  .scoreboard .scoretrack .snl-ticker-field {font-size:10px;line-height:1.1}
+  .scoreboard .scoretrack>.scorecard .scoremeta {font-size:10px}
+  .scoreboard .scoretrack>.scorecard .scoreteam span {font-size:12px}
+  .scoreboard .scoretrack>.scorecard,.scoreboard .scoretrack>.gamecenter.live-status-card,
+  .scoreboard .snl-seasonbar,.scoreboard .snl-season-select-wrap,.scoreboard .snl-seasonbar select {
+    background:var(--panel)
+  }
+  .scoreboard .scoretrack>.gamecenter.live-status-card:hover {background:var(--heading)}
+  .scoreboard .scoretrack>.scorecard {border-color:var(--stroke)}
+  .standings th,.game-table th,.snl-expanded-table th,.snl-expanded-table th:nth-child(-n+2) {
+    background:var(--heading);color:var(--muted);font-size:12px
+  }
+  :is(.standings,.snl-expanded-table,.game-table,.gc-table) :is(td,th) {border-color:var(--stroke)}
+  :is(.standings,.snl-expanded-table,.game-table,.gc-table) tbody tr:nth-child(odd) td {background-color:var(--panel2)}
+  :is(.standings,.snl-expanded-table,.game-table,.gc-table) tbody tr:nth-child(even) td {background-color:var(--panel)}
+  :is(.standings,.snl-expanded-table,.game-table,.gc-table) tbody tr:is(:hover,:focus-within) td {background-color:#193d5d}
+  .standings td,.snl-expanded-table td,.snl-expanded-table .team-id {font-size:13px}
+  .snl-team-hub-nav a,.snl-week-control select,.snl-matchups-filter select {background-color:var(--panel2);border-color:#7996af}
+  #snl-tournament {--tn-navy:var(--nav);--tn-panel:var(--panel);--tn-text:var(--text)}
+  #snl-tournament .tn-card {border-color:var(--stroke)}
+  #snl-tournament .tn-nav button[aria-pressed=true] {text-decoration:underline;text-underline-offset:3px}
+  :is(a,button,select,input,textarea,[tabindex]):focus-visible {
+    outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)
+  }
+}
+@media screen and (max-width:480px) {
+  .standings th,.game-table th {font-size:11px}
+  .standings td {padding-inline:6px}
+}
+/* The season selector inserts its own styles after page load. */
+.scoreboard .scorehead .snl-seasonbar .snl-season-select-wrap,
+.scoreboard .scorehead .snl-seasonbar select {background:var(--panel)}
+.scoreboard .scoretrack>.scorecard .scoremeta span {font-size:10px}
+@media screen and (max-width:480px) {
+  .scoreboard .scorehead .snl-seasonbar label {font-size:10px;padding-inline:5px}
+  .scoreboard .scorehead .snl-seasonbar select {font-size:11px;width:32vw}
+  .scoreboard .scoretrack>.gamecenter.live-status-card {flex-basis:clamp(170px,calc(100vw - 208px),205px);padding-inline:7px}
+}
+@media screen and (max-width:385px) {
+  .scoreboard .scorehead {height:auto;flex-wrap:wrap;row-gap:7px}
+  .scoreboard .scorehead .snl-seasonbar {width:100%}
+  .scoreboard .scorehead .snl-season-select-wrap {flex:1}
+  .scoreboard .scorehead .snl-seasonbar select {width:100%;max-width:none;font-size:12px}
+}
+@media screen and (max-width:378px) {
+  .scoreboard .scoretrack>.gamecenter.live-status-card {flex-basis:calc(100vw - 182px);min-width:0;padding-inline:5px}
+  .scoreboard .scoretrack>.gamecenter.live-status-card strong {font-size:clamp(12px,3.75vw,14px)}
+  .scoreboard .scoretrack>.gamecenter.live-status-card .live-card-detail {font-size:11px}
+  .scoreboard .scoretrack>.scorecard.snl-ticker-today,
+  .scoreboard .scoretrack>.scorecard.snl-ticker-result {flex-basis:152px;min-width:0;padding-inline:6px}
+}
