@@ -1,8 +1,20 @@
-.story.holiday-recap {background:#061426;container-type:inline-size}
-.story.holiday-recap .story-illustration,.story.holiday-recap:hover .story-illustration {inset:0;overflow:hidden;transform:none}
-.story.holiday-recap .story-illustration img.story-poster {inset:9% 0 auto;width:100%;height:auto;object-fit:contain;mask-image:linear-gradient(transparent,#000 3%,#000 77%,transparent 98%)}
-.story.holiday-recap::after {background:linear-gradient(transparent 67%,#030d1c 96%)}
-.story.holiday-recap .story-bottom {background:none;text-shadow:0 2px 4px #000}
+/* The 3:4 team poster sits inside a 9:16 card. Carry the dome and turf
+   to the edges without stretching the lettering or the players. */
+.stories-viewport .stories > .story.holiday-recap .story-illustration {
+  container-type:inline-size;--art:url("../assets/holiday26/buffaloes.webp");
+  background:var(--art) center bottom / 100% 180% no-repeat;
+}
+.story.holiday-recap .story-illustration::before {
+  content:"";position:absolute;inset:-1% -1% auto;height:14%;filter:blur(.55cqw);
+  background:var(--art) top center / 100% 3800% no-repeat;
+}
+.stories-viewport .stories > .story.holiday-recap .story-illustration img.story-poster {
+  inset:10% 0 auto;width:100%;height:auto;object-fit:contain;
+  mask-image:linear-gradient(transparent,#000 2.5%,#000 87%,transparent 100%);
+}
+.stories-viewport .stories > .story.holiday-recap::after {
+  background:linear-gradient(rgba(3,12,22,.46),transparent 13%,transparent 54%,rgba(3,12,22,.23) 64%,rgba(3,12,22,.85) 86%,#030c16);
+}
 .holiday-links {display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 .snl-article .holiday-links a {display:block;flex:1 1 205px;padding:12px 8px;border:2px solid #ffde19;border-radius:7px;text-align:center;font-weight:800;color:#ffde19;text-decoration:none}
 .snl-article .holiday-links a:first-child {background:#ffde19;color:#061426}
@@ -12,6 +24,3 @@
 .holiday-photo figcaption {margin-top:8px;color:#c6daeb;font-size:15px;line-height:1.45}
 .holiday-team {overflow:hidden;border-radius:10px;aspect-ratio:1.35}
 .holiday-team img {transform:translateY(-42%)}
-.stories-viewport .stories > .story.holiday-recap .story-illustration img.story-poster {
-  inset:9% 0 auto!important;width:100%!important;height:auto!important;object-fit:contain!important;transform:none!important;mask-image:linear-gradient(transparent,#000 3%,#000 78%,transparent 100%)!important;
-}
